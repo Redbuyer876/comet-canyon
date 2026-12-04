@@ -1086,6 +1086,8 @@ const bannerEl=$('#banner');
 function banner(big,small){ bannerEl.firstElementChild.textContent=big; bannerEl.lastElementChild.textContent=small||''; bannerEl.classList.add('on'); bannerT=2.2; }
 
 /* ---------- bosses ---------- */
+// Every boss runs its pattern on a clock this much faster than the world's: the same moves, with shorter waits and quicker attacks.
+const BOSS_PACE=1.07;
 function makeBoss(){
   const a=L.arena, cx=(a.x0+a.x1)/2, fy=groundY(cx), k=a.kind;
   const b={kind:k,max:BOSS[k].hp,hp:BOSS[k].hp,x:cx,y:fy,vx:0,vy:0,r:44,st:'wait',t:0,inv:0,n:0,cd:0,flash:0,sq:0,face:-1,dead:false,fy,tx:cx};
@@ -1118,6 +1120,7 @@ function updateBoss(dt){
     return;
   }
   const rage=b.max-b.hp;
+  dt*=BOSS_PACE;
   if(b.kind===1){                       // Old Grumble: hops at you, lands with shockwaves, tires after three
     const rest=b.fy-40;
     if(b.st==='wait'){ b.y=rest; if(fight){ b.st='squat'; b.t=.9; } }
@@ -1130,7 +1133,7 @@ function updateBoss(dt){
       b.vy+=1400*dt; b.x=clamp(b.x+b.vx*dt,a.x0+60,a.x1-60); b.y+=b.vy*dt;
       if(b.y>=rest&&b.vy>0){
         b.y=rest; b.vy=0; b.vx=0; b.sq=.18;
-        if(b.st==='hop'){ const sp=270+rage*35;
+        if(b.st==='hop'){ const sp=(270+rage*35)*BOSS_PACE;
           shots.push({type:'wave',x:b.x-40,y:b.fy,vx:-sp},{type:'wave',x:b.x+40,y:b.fy,vx:sp});
           shake=.2; sfx.thud(); puff(b.x,b.fy,8,TH.strata,150,.4,5);
           b.n++; if(b.n>=3){ b.st='tired'; b.t=1.8-rage*.15; } else { b.st='squat'; b.t=.5-rage*.07; } }
@@ -1147,7 +1150,7 @@ function updateBoss(dt){
       b.cd-=dt;
       if(b.cd<=0){ b.cd=2-rage*.2;
         const xs=rage>=1?[h.x,h.x-115,h.x+115]:[h.x];
-        for(const x of xs) if(x>a.x0+20&&x<a.x1-20) shots.push({type:'strike',style:0,x,t:.8,T0:.8,hit:.22,top:b.y,seed:(x|0)%7});
+        for(const x of xs) if(x>a.x0+20&&x<a.x1-20) shots.push({type:'strike',style:0,x,t:.8/BOSS_PACE,T0:.8/BOSS_PACE,hit:.22,top:b.y,seed:(x|0)%7});
         sfx.charge(); }
     }
   }else{                                // Umbra: only a blazing comet gets through
@@ -1159,7 +1162,7 @@ function updateBoss(dt){
       b.t-=dt; b.cd-=dt;
       if(b.cd<=0&&b.n<2+Math.min(rage,3)){ b.cd=.42;
         // every shard is aimed at where Zuzu is standing right now, so the answer is to keep moving
-        shots.push({type:'strike',style:1,x:clamp(h.x,a.x0+40,a.x1-40),t:.85,T0:.85,hit:.16,sx:b.x,sy:b.y}); b.n++; }
+        shots.push({type:'strike',style:1,x:clamp(h.x,a.x0+40,a.x1-40),t:.85/BOSS_PACE,T0:.85/BOSS_PACE,hit:.16,sx:b.x,sy:b.y}); b.n++; }
       if(b.t<=0) b.st='fall';
     }
     else if(b.st==='fall'){ b.y+=300*dt; if(b.y>=low){ b.y=low; b.st='low'; b.t=3.4-rage*.3; } }
