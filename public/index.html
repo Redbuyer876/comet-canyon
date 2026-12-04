@@ -732,7 +732,7 @@ const LEVELS = [
   }),
 
   /* 3 · Sunrise Ridge: long sprints, crumbling slabs, more rain. Boss: Umbra. */
-  makeLevel(2,[56,74,105],b=>{
+  makeLevel(2,[87,115,163],b=>{
     const {flat,line,curve,bump,pit,trail,arc,row,plat,walker,hover,shower,thorn,vent,gate,lantern}=b; let a; const cr={crumble:true};
     flat(700);
     flat(560); trail(260,520);
@@ -751,6 +751,15 @@ const LEVELS = [
     vent(a+140); row(a+146,a+176,a+140,170,3);
     plat(a+250,190,290,3); plat(a+510,120,290,2,cr); plat(a+700,190,290,3); plat(a+960,120,290,2,cr); plat(a+1130,150,250,3);
     shower(a+470,135); shower(a+840,135);
+    // a second sprint: a tail-wind drop, a ramp, and a shorter crumbling stair
+    a=curve(1200,420); gate(a+30); trail(a+200,a+1140,76); walker(a+700,a+860);
+    a=bump(560,80); walker(a+220,a+340);
+    flat(200); line(240,-110);
+    a=pit(340,50); arc(a+20,a+330,a-4,80,80,6);
+    a=flat(552); lantern(a+200);
+    a=pit(580,-40);
+    plat(a+70,110,10,2,{ref:a-4,crumble:true}); plat(a+250,110,40,2,{ref:a-4,crumble:true}); plat(a+430,110,60,1,{ref:a-4,crumble:true});
+    a=flat(520); walker(a+200,a+440);
     // the climb, in the rain
     a=curve(900,-300); trail(a+120,a+800,68); shower(a+330,140); shower(a+650,140); walker(a+420,a+580);
     a=flat(520); lantern(a+200);
@@ -765,6 +774,16 @@ const LEVELS = [
     plat(a+150,140,90,3); plat(a+370,120,175,2,cr); plat(a+580,150,255,3);
     hover(a+820,236,0); row(a+800,a+850,a+800,300,2);
     thorn(a+480,a+760);
+    // one more push: a roller, a tail-wind ramp over crumbling slabs, and a last thorn garden
+    a=bump(600,90); walker(a+240,a+360);
+    a=curve(1000,360); gate(a+30); trail(a+200,a+940,76); walker(a+620,a+760);
+    flat(120); line(260,-120);
+    a=pit(620,80); plat(a+260,120,-60,0,{ref:a-4,crumble:true}); plat(a+440,120,-60,0,{ref:a-4,crumble:true}); arc(a+30,a+600,a-4,70,120,9);
+    a=flat(600); lantern(a+180);
+    a=flat(1100); thorn(a+280,a+320,a+640,a+680);
+    vent(a+140); row(a+146,a+176,a+140,170,3);
+    plat(a+250,190,290,3); plat(a+510,120,290,2,cr); plat(a+700,190,290,3); plat(a+930,150,250,3);
+    shower(a+470,135);
     a=curve(700,220); gate(a+30); trail(a+120,a+640,60);
     a=flat(480); lantern(a+170);
     b.arena(3);
