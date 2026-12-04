@@ -284,6 +284,11 @@ a.btn[aria-disabled="true"]{opacity:.6}
   .end .result{gap:16px}
   .end .stats{font-size:12px;gap:0 12px}
 }
+/* phones on their side: a one-line heading and tighter stats so the whole-run card clears the top bar */
+@media (max-height:400px) and (min-width:600px){
+  .end h2{font-size:26px}
+  .end .stats{font-size:13px;line-height:1.35}
+}
 /* very short screens (a small phone on its side with the browser bars showing):
    drop the story line and shrink the title so the card stays below the top buttons */
 @media (max-height:380px){
