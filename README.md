@@ -2,15 +2,19 @@
 
 A browser speed platformer. Zuzu the comet fell out of the night sky; run her home through three levels and three storm bosses before the sun comes up.
 
-The whole game is one file, `public/index.html`. There is nothing to build or install.
+Play it at https://playcometcanyon.com.
+
+The whole game is one file, `public/index.html`. There is nothing to build or install. A small Cloudflare worker, `src/worker.js`, keeps the world leaderboard and the notes for Zayn.
 
 ## Play it locally
 
-Open `public/index.html` in a browser.
+Open `public/index.html` in a browser. Everything works except the World leaderboard and the notes, which need the worker.
+
+To run the worker too, use `npx wrangler dev` and open http://localhost:8787. The first time, create the local test database with `npx wrangler d1 migrations apply comet-canyon --local`.
 
 ## Updating the live site
 
-The site is hosted on Cloudflare Workers as static files. Only the `public/` folder is published; nothing else in this repo is served. The settings are in `wrangler.jsonc`.
+The site is hosted on Cloudflare Workers. Only the `public/` folder is published as files; nothing else in this repo is served. Requests to `/api/*` run `src/worker.js`; everything else is a plain static file. The settings are in `wrangler.jsonc`.
 
 1. Change `public/index.html`.
 2. Commit and push to `main`.
@@ -22,30 +26,70 @@ To deploy by hand instead, run `npx wrangler deploy` from this folder. The first
 
 ## Chip in (tips)
 
-The game is free to play. The **Chip in** buttons on the title screen (top right and under Start run) and on the results screen open a panel where a player picks an amount (it starts at $1) and pays with Cash App or Venmo.
+The game is free to play. The **Chip in** buttons on the title screen (top right and under Start run) and on the results screen open a panel where a player picks an amount (it starts at $1) and pays with Cash App, Venmo or PayPal.
 
 The settings are near the top of the script in `public/index.html`, in the `TIP` block:
 
 | Setting | What it is |
 | --- | --- |
-| `live` | `false` = demo mode. The pay buttons open nothing and the panel is marked DEMO. Set to `true` once the real handles are in. |
+| `live` | `true` = the pay buttons open Cash App and Venmo. `false` = demo mode: they open nothing and the panel is marked DEMO. |
 | `cashtag` | Cash App $cashtag, with the `$` |
 | `venmo` | Venmo username, without the `@` |
+| `paypal` | PayPal.me name, the part after `paypal.me/`. Empty hides the PayPal button. |
 | `amounts` | The dollar choices offered |
 | `amount` | The choice selected when the panel opens |
 | `note` | The note filled in on Venmo |
 | `blurb` | The sentence shown at the top of the panel |
 
-The handles in the file right now are placeholders, and `live` is `false`, so no money can be sent anywhere yet.
+Tips are live with the real handles.
 
 Link formats used:
 
 - Cash App: `https://cash.app/$cashtag/AMOUNT`
 - Venmo: `https://venmo.com/USERNAME?txn=pay&amount=AMOUNT&note=NOTE`
+- PayPal: `https://paypal.me/NAME/AMOUNTUSD`
+
+## Notes for Zayn
+
+After a player taps Cash App, Venmo or PayPal, the Chip in panel invites them to leave Zayn a note. Everyone sees the newest notes under the pay buttons. Notes go up straight away; the worker refuses rude words, put-downs, links, email addresses, phone numbers and @handles, and allows four notes an hour from one visitor.
+
+To see the newest notes, with their numbers:
+
+```
+npx wrangler d1 execute comet-canyon --remote --command "SELECT id, name, body FROM messages ORDER BY id DESC LIMIT 20"
+```
+
+To take one down (replace 12 with its number):
+
+```
+npx wrangler d1 execute comet-canyon --remote --command "UPDATE messages SET hidden = 1 WHERE id = 12"
+```
+
+To add words to the filter, edit `BLOCK` in `src/worker.js` and push.
+
+## World leaderboard
+
+The results screen has World and Mine tabs. World shows the best time of each three-letter tag, from everyone. Mine shows the runs kept on this device. If the worker cannot be reached, the panel shows Mine.
+
+Times are reported by the player's browser, so the worker only rejects impossible ones; a determined cheat could still fake a time. To remove one:
+
+```
+npx wrangler d1 execute comet-canyon --remote --command "DELETE FROM scores WHERE tag = 'ABC'"
+```
+
+When the level layouts change, raise `SCORE_SEASON` in `public/index.html` and add the new number to `SEASONS` in `src/worker.js`, so old times do not mix with new ones.
+
+## Sharing
+
+- **Beat my time** on the results screen opens the phone's share sheet (or copies the link) with a dare link like `https://playcometcanyon.com/#beat=2.ZUZ.51.20`: level 2, tag ZUZ, 51.20 seconds. `all` in place of the level number means the whole run.
+- Opening a dare link shows the dare on the title screen and starts that level.
+- Link previews use `public/og.jpg`. The home-screen icons are `public/apple-touch-icon.png`, `icon-192.png` and `icon-512.png`, listed in `public/manifest.webmanifest`.
 
 ## What is saved, and where
 
-Best times, the leaderboard, the player's three-letter tag and the music setting are saved in the player's own browser. They are not shared between devices, and there is no server.
+The World leaderboard and the notes are kept in the `comet-canyon` D1 database on Cloudflare. Visitors' addresses are never stored; rate limits use a one-way hash that changes every hour.
+
+Best times, the Mine leaderboard, the player's three-letter tag and the music setting are saved in the player's own browser.
 
 ## Sound
 

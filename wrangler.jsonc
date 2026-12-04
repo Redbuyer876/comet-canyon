@@ -1,9 +1,20 @@
 // Cloudflare Workers settings for Comet Canyon.
-// Only the files inside ./public are published. Nothing else in this repo is served.
+// Only the files inside ./public are published as the site. Nothing else in this repo is served.
+// src/worker.js answers /api/* only (world leaderboard and messages); every other request is a plain static file.
 {
   "name": "comet-canyon",
+  "main": "src/worker.js",
   "compatibility_date": "2026-11-24",
   "assets": {
-    "directory": "./public"
-  }
+    "directory": "./public",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "comet-canyon",
+      "database_id": "393aaf64-f2d0-4275-8e82-bab8b189f7db",
+      "migrations_dir": "migrations"
+    }
+  ]
 }
