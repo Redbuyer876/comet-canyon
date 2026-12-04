@@ -585,7 +585,7 @@ function makeLevel(idx,par,script){
 
 const LEVELS = [
   /* 1 · Comet Canyon: rolling ground, ramps and one big canyon. Boss: Old Grumble. */
-  makeLevel(0,[62,80,115],b=>{
+  makeLevel(0,[96,124,178],b=>{
     const {flat,line,curve,bump,pit,trail,arc,row,plat,walker,hover,thorn,vent,gate,lantern}=b; let a,c,e;
     flat(700);
     flat(780); trail(320,720);
@@ -602,6 +602,18 @@ const LEVELS = [
     thorn(a+430,a+790,a+1100); walker(a+500,a+720);
     a=flat(940); vent(a+220); row(a+226,a+262,a+220,150,3); row(a+280,a+300,a+220,250,2);
     plat(a+400,320,300,6); hover(a+800,108,26); row(a+740,a+860,a+740,34,3);
+    // a second canyon run: rollers, a tail-wind dip, a ramp hop and another slab stair
+    a=bump(600,-80); trail(a+80,a+520);
+    a=flat(460); walker(a+160,a+400);
+    a=bump(560,75); trail(a+70,a+490,60);
+    a=curve(800,240); gate(a+30); trail(a+200,a+760,70);
+    flat(160); line(200,-90);
+    a=pit(240,30); arc(a+20,a+220,a-4,70,60,5);
+    a=flat(558); lantern(a+210);
+    a=flat(1200);
+    plat(a+180,150,92,3); plat(a+400,150,180,3); plat(a+620,320,262,6);
+    thorn(a+410,a+760); walker(a+480,a+700); hover(a+1040,110,26); row(a+980,a+1100,a+980,34,3);
+    a=bump(620,85); walker(a+250,a+370);
     a=curve(1000,360); gate(a+40); trail(a+180,a+960,72);
     a=bump(620,85); walker(a+250,a+370);
     a=bump(620,85); trail(a+100,a+520,60);
@@ -628,6 +640,25 @@ const LEVELS = [
     a=flat(1150);
     plat(a+170,140,90,3); plat(a+390,140,175,3); plat(a+610,150,255,3);
     hover(a+860,228,0); hover(a+1000,186,0); row(a+860,a+1000,a+860,300,3);
+    thorn(a+520,a+930); walker(a+600,a+820);
+    // the last stretch before the storm: hops, a climb, a second trench and a high road
+    flat(200);
+    a=pit(220); arc(a+30,a+190,a-4,60,50,4);
+    c=flat(260); hover(c+130,124,30);
+    a=pit(240); arc(a+30,a+210,a-4,60,50,4);
+    flat(260);
+    a=curve(800,-260); trail(a+120,a+700,68); walker(a+340,a+560);
+    a=flat(560); lantern(a+200); vent(a+380); row(a+386,a+416,a+380,160,3); arc(a+440,a+540,a+380,230,50,3);
+    a=curve(1000,400); gate(a+30); trail(a+200,a+940,76);
+    flat(120); line(240,-110);
+    a=line(24,300);
+    e=flat(380); thorn(e+140); vent(e+292); row(e+40,e+84,e+40,34,2);
+    line(24,-240);
+    c=flat(580);
+    arc(a+30,c-10,a-4,60,110,8);
+    a=flat(1100);
+    plat(a+170,140,90,3); plat(a+390,140,175,3); plat(a+610,150,255,3);
+    hover(a+860,228,0); row(a+840,a+880,a+860,300,2);
     thorn(a+520,a+930); walker(a+600,a+820);
     a=curve(700,200); gate(a+30); trail(a+120,a+640,60);
     a=flat(480); lantern(a+170);
