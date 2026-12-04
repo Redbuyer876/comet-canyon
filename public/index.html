@@ -668,7 +668,7 @@ const LEVELS = [
   }),
 
   /* 2 · Squall Steps: drifting slabs, lifts and rain. Boss: Madame Squall. */
-  makeLevel(1,[68,88,125],b=>{
+  makeLevel(1,[105,136,194],b=>{
     const {flat,line,curve,bump,pit,trail,arc,row,plat,walker,hover,shower,thorn,vent,gate,lantern}=b; let a;
     flat(700);
     flat(720); trail(300,660);
@@ -697,9 +697,30 @@ const LEVELS = [
     a=flat(440); shower(a+220,150); row(a+160,a+280,a+160,34,3);
     a=pit(280); arc(a+30,a+250,a-4,60,50,4);
     flat(300);
+    // a second set of steps: rollers in the rain, another drifting slab, a tail-wind ramp
+    a=bump(560,80); shower(a+280,170); trail(a+90,a+470,60);
+    a=flat(477); walker(a+170,a+400);
+    a=pit(440); plat(a+160,120,0,0,{ref:a-4,mx:110,per:4.2}); arc(a+70,a+370,a-4,64,36,5);
+    a=flat(520); lantern(a+200);
+    a=curve(800,260); gate(a+40); trail(a+180,a+740,70);
+    flat(200); line(240,-110);
+    a=pit(300,40); arc(a+20,a+290,a-4,80,70,6);
+    a=flat(420); shower(a+210,150); row(a+150,a+270,a+150,34,3);
+    a=pit(260); arc(a+30,a+230,a-4,60,50,4);
+    flat(220);
     // the climb
     a=curve(900,-280); trail(a+120,a+800,68); walker(a+300,a+520); shower(a+690,150);
     a=flat(560); lantern(a+200); vent(a+390); row(a+396,a+426,a+390,170,3);
+    // the upper steps: a second high road over thorns, a lift, and a last gap in the rain
+    a=flat(1400);
+    vent(a+160); row(a+166,a+196,a+160,170,3);
+    plat(a+300,200,290,4); plat(a+590,120,290,0,{mx:60,per:2.8}); plat(a+860,220,290,4);
+    thorn(a+430,a+770,a+1060); shower(a+610,150); walker(a+830,a+1000);
+    a=pit(520,-140); plat(a+195,130,70,0,{ref:a-4,my:80,per:3.6}); row(a+230,a+290,a-4,200,2);
+    a=flat(480); lantern(a+200);
+    a=bump(560,80); walker(a+220,a+340);
+    a=pit(280); arc(a+30,a+250,a-4,60,50,4);
+    a=flat(540); shower(a+270,150); row(a+210,a+330,a+210,34,3);
     // a deep valley, then a ramp over a wide gap with a drifting slab as the safety net
     a=bump(1100,-200); gate(a+30); trail(a+120,a+980,70);
     flat(140); line(220,-100);
