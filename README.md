@@ -26,7 +26,7 @@ To deploy by hand instead, run `npx wrangler deploy` from this folder. The first
 
 ## Chip in (tips)
 
-The game is free to play. The **Chip in** buttons on the title screen (top right and under Start run) and on the results screen open a panel where a player picks an amount (it starts at $1) and pays with Cash App or Venmo.
+The game is free to play. The **Chip in** buttons on the title screen (top right and under Start run) and on the results screen open a panel where a player picks an amount (it starts at $1) and pays with Cash App, Venmo or PayPal.
 
 The settings are near the top of the script in `public/index.html`, in the `TIP` block:
 
@@ -35,6 +35,7 @@ The settings are near the top of the script in `public/index.html`, in the `TIP`
 | `live` | `true` = the pay buttons open Cash App and Venmo. `false` = demo mode: they open nothing and the panel is marked DEMO. |
 | `cashtag` | Cash App $cashtag, with the `$` |
 | `venmo` | Venmo username, without the `@` |
+| `paypal` | PayPal.me name, the part after `paypal.me/`. Empty hides the PayPal button. |
 | `amounts` | The dollar choices offered |
 | `amount` | The choice selected when the panel opens |
 | `note` | The note filled in on Venmo |
@@ -46,10 +47,11 @@ Link formats used:
 
 - Cash App: `https://cash.app/$cashtag/AMOUNT`
 - Venmo: `https://venmo.com/USERNAME?txn=pay&amount=AMOUNT&note=NOTE`
+- PayPal: `https://paypal.me/NAME/AMOUNTUSD`
 
 ## Notes for Zayn
 
-After a player taps Cash App or Venmo, the Chip in panel invites them to leave Zayn a note. Everyone sees the newest notes under the pay buttons. Notes go up straight away; the worker refuses rude words, put-downs, links, email addresses, phone numbers and @handles, and allows four notes an hour from one visitor.
+After a player taps Cash App, Venmo or PayPal, the Chip in panel invites them to leave Zayn a note. Everyone sees the newest notes under the pay buttons. Notes go up straight away; the worker refuses rude words, put-downs, links, email addresses, phone numbers and @handles, and allows four notes an hour from one visitor.
 
 To see the newest notes, with their numbers:
 

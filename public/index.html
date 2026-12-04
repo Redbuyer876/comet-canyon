@@ -143,6 +143,7 @@ button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 .chip.amt[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
 a.btn{display:inline-block;text-decoration:none}
 a.btn[aria-disabled="true"]{opacity:.6}
+a.btn[hidden]{display:none}
 .demo{
   display:inline-block;margin-left:12px;padding:4px 8px 3px;vertical-align:middle;border-radius:4px;
   font-family:var(--mono);font-size:12px;font-weight:600;line-height:1;letter-spacing:.1em;color:var(--ink);background:var(--mustard);text-shadow:none;
@@ -513,6 +514,7 @@ body.is-touch.playing .touch{display:flex}
     <div class="actions">
       <a class="btn" id="tipCash" target="_blank" rel="noopener">Cash App</a>
       <a class="btn" id="tipVenmo" target="_blank" rel="noopener">Venmo</a>
+      <a class="btn" id="tipPayPal" target="_blank" rel="noopener" hidden>PayPal</a>
       <button class="btn quiet" id="tipClose">Back</button>
     </div>
     <span class="best" id="tipNote" aria-live="polite"></span>
@@ -552,6 +554,7 @@ const TIP = {
   live: true,
   cashtag: '$ZaynsCometCanyon',       // Cash App $cashtag, with the $
   venmo: 'ZaynsCometCanyon',          // Venmo username, without the @
+  paypal: '',                         // PayPal.me name (the part after paypal.me/); leave empty to hide the PayPal button
   amounts: [1, 2, 5],                 // choices offered, in dollars
   amount: 1,                          // the one picked when the panel opens
   note: 'Comet Canyon tip',           // note filled in on Venmo
@@ -1979,13 +1982,15 @@ function closePick(keep){
 /* chip in panel */
 const tip={open:false,amt:TIP.amount,from:null};
 function tipRender(){
-  const cash=$('#tipCash'), ven=$('#tipVenmo'), a=tip.amt;
+  const cash=$('#tipCash'), ven=$('#tipVenmo'), pp=$('#tipPayPal'), a=tip.amt;
   document.querySelectorAll('#tipAmts button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.a===a)));
   // both links open the app (or its website) with the amount filled in
   cash.href=TIP.live?'https://cash.app/'+TIP.cashtag+'/'+a:'#';
   ven.href=TIP.live?'https://venmo.com/'+encodeURIComponent(TIP.venmo)+'?txn=pay&amount='+a+'&note='+encodeURIComponent(TIP.note):'#';
-  for(const l of [cash,ven]){ if(TIP.live) l.removeAttribute('aria-disabled'); else l.setAttribute('aria-disabled','true'); }
-  const who='Cash App '+TIP.cashtag+'  ·  Venmo @'+TIP.venmo;
+  pp.hidden=!TIP.paypal;
+  pp.href=TIP.live&&TIP.paypal?'https://paypal.me/'+encodeURIComponent(TIP.paypal)+'/'+a+'USD':'#';
+  for(const l of [cash,ven,pp]){ if(TIP.live) l.removeAttribute('aria-disabled'); else l.setAttribute('aria-disabled','true'); }
+  const who='Cash App '+TIP.cashtag+'  ·  Venmo @'+TIP.venmo+(TIP.paypal?'  ·  PayPal '+TIP.paypal:'');
   $('#tipNote').textContent=TIP.live?'Opens the app with $'+a+' filled in.  '+who:'Demo: tips are not switched on yet. Placeholder handles:  '+who;
 }
 function openTip(from){
@@ -1993,7 +1998,7 @@ function openTip(from){
   $('#noteForm').hidden=!(TIP.live&&tipped); $('#noteMsg').textContent='';
   $('#oTip').hidden=false; $('#oTip').scrollTop=0; $('#tipAmts button[aria-pressed="true"]').focus({preventScroll:true}); notesLoad();
 }
-/* notes for Zayn: anyone who taps Cash App or Venmo gets the note form; everyone sees the notes */
+/* notes for Zayn: anyone who taps a pay button gets the note form; everyone sees the notes */
 let tipped=false; try{ tipped=localStorage.getItem('comet-canyon-tipped')==='1'; }catch(e){}
 function notesShow(list){
   const ul=$('#noteList'); ul.textContent='';
@@ -2031,7 +2036,7 @@ function tipSetup(){
   document.querySelectorAll('[data-tip]').forEach(b=>{ b.querySelector('b').textContent='$'+TIP.amount; b.setAttribute('aria-label','Chip in $'+TIP.amount); b.addEventListener('click',()=>openTip(b)); });
   $('#tipClose').addEventListener('click',closeTip);
   $('#noteForm').addEventListener('submit',noteSend);
-  for(const l of [$('#tipCash'),$('#tipVenmo')]) l.addEventListener('click',e=>{
+  for(const l of [$('#tipCash'),$('#tipVenmo'),$('#tipPayPal')]) l.addEventListener('click',e=>{
     if(TIP.live){ tipped=true; save('comet-canyon-tipped',1); $('#noteForm').hidden=false; return; }
     e.preventDefault();      // demo: point at the note instead of opening anything
     const n=$('#tipNote'); n.classList.add('flash'); setTimeout(()=>n.classList.remove('flash'),900); });
