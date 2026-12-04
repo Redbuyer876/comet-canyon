@@ -1,0 +1,15 @@
+{
+  "name": "Comet Canyon",
+  "short_name": "Comet Canyon",
+  "description": "Run Zuzu the comet home through three levels and three storm bosses before the sun comes up.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "background_color": "#17163a",
+  "theme_color": "#17163a",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
