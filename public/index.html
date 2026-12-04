@@ -927,7 +927,7 @@ function boardAdd(i,t){
 /* ---------- world leaderboard: everyone's best times, kept by the Cloudflare worker in src/worker.js ----------
    Bump SCORE_SEASON (here and SEASONS in src/worker.js) whenever level layouts change, so old times do not mix with new ones.
    If the server cannot be reached the panel quietly shows this device's runs instead. */
-const SCORE_SEASON=1;
+const SCORE_SEASON=2;
 const world={ok:false,rows:[[],[],[],[]],now:[null,null,null,null],queue:[],busy:false,blocked:false};
 board.scope='world';
 async function api(path,opts){

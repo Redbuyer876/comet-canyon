@@ -8,7 +8,7 @@
 // Times are reported by the player's browser, so a determined cheat can still fake one. The checks below keep out
 // impossible times, junk and floods; they are not proof of a real run.
 
-const SEASONS = [1];                       // bump in step with SCORE_SEASON in public/index.html when level layouts change
+const SEASONS = [1, 2];                       // bump in step with SCORE_SEASON in public/index.html when level layouts change
 const BOARD_LIMITS = [                     // [fastest, slowest] believable time in ms
   [20000, 1800000], [20000, 1800000], [20000, 1800000], [60000, 5400000]
 ];
