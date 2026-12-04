@@ -151,6 +151,26 @@ a.btn[aria-disabled="true"]{opacity:.6}
 .tipsheet .best{max-width:44ch;opacity:.85;transition:color .2s}
 .tipsheet .best.flash{color:var(--mustard);opacity:1}
 
+/* notes for Zayn, on the Chip in panel */
+.overlay.tipsheet{overflow-y:auto;touch-action:pan-y;align-items:flex-start}
+.tipsheet .card{margin-top:auto}
+.tipsheet h3{margin:0;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.05;text-transform:uppercase;color:var(--mustard)}
+.note{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:2px solid rgba(247,237,218,.2)}
+.note[hidden],.notes[hidden]{display:none}
+.note input,.note textarea{
+  width:100%;font-family:var(--mono);font-size:16px;line-height:1.4;color:var(--paper);background:rgba(247,237,218,.06);
+  border:2px solid rgba(247,237,218,.55);border-radius:6px;padding:10px 12px;resize:none;
+  -webkit-user-select:text;user-select:text;touch-action:auto;
+}
+.note input:focus,.note textarea:focus{outline:3px solid var(--mint);outline-offset:1px}
+.note input::placeholder,.note textarea::placeholder{color:rgba(247,237,218,.45)}
+.note .actions{gap:10px 14px}
+.note .btn{font-size:17px;padding:11px 18px 9px}
+.notes{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:2px solid rgba(247,237,218,.2)}
+.notes ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.notes li{padding:2px 0 2px 12px;border-left:3px solid var(--mint);font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.notes li b{display:block;margin-top:2px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mustard)}
+
 /* share and challenges */
 .lede.chal{color:var(--mustard);font-weight:600}
 .lede.chal[hidden]{display:none}
@@ -176,7 +196,10 @@ a.btn[aria-disabled="true"]{opacity:.6}
   background:rgba(15,14,43,.82);border:2px solid rgba(247,237,218,.55);border-radius:6px;
   font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums;pointer-events:auto;
 }
-.board h3{margin:0;font-family:var(--display);font-weight:400;font-size:15px;line-height:1;text-transform:uppercase;letter-spacing:.03em;color:var(--mustard)}
+.board h3{margin:0;display:flex;gap:12px;font-family:var(--display);font-weight:400;font-size:15px;line-height:1;text-transform:uppercase;letter-spacing:.03em;color:var(--mustard)}
+.board h3 button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;opacity:.4}
+.board h3 button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.board h3 button:disabled{display:none}
 .b-tabs{display:flex;gap:4px}
 .b-tabs button{
   flex:1;min-width:0;height:30px;padding:1px 0 0;cursor:pointer;
@@ -448,7 +471,7 @@ body.is-touch.playing .touch{display:flex}
       </div>
     </div>
     <aside class="board" id="board" aria-label="Leaderboard">
-      <h3>Leaderboard</h3>
+      <h3><button id="bWorld" data-s="world" aria-pressed="true" aria-label="World leaderboard">World</button><button data-s="mine" aria-pressed="false" aria-label="Your runs on this device">Mine</button></h3>
       <div class="b-tabs" id="bTabs">
         <button data-b="0" aria-pressed="true" aria-label="Level 1, Comet Canyon">1</button>
         <button data-b="1" aria-pressed="false" aria-label="Level 2, Squall Steps">2</button>
@@ -493,6 +516,17 @@ body.is-touch.playing .touch{display:flex}
       <button class="btn quiet" id="tipClose">Back</button>
     </div>
     <span class="best" id="tipNote" aria-live="polite"></span>
+    <form class="note" id="noteForm" hidden>
+      <h3>Thank you! Leave Zayn a note</h3>
+      <p class="best">Zayn made Comet Canyon and reads every note. Tell him your favorite level, your best time, or just say hi.</p>
+      <input id="noteName" maxlength="24" placeholder="Your first name (optional)" autocomplete="off" aria-label="Your first name">
+      <textarea id="noteBody" maxlength="200" rows="3" placeholder="Great game, Zayn! My favorite part was..." aria-label="Your note"></textarea>
+      <div class="actions"><button class="btn" type="submit" id="noteSend">Send to Zayn</button><span class="best" id="noteMsg" aria-live="polite"></span></div>
+    </form>
+    <section class="notes" id="notes" hidden>
+      <h3>Notes for Zayn</h3>
+      <ul id="noteList"></ul>
+    </section>
   </div>
 </section>
 
@@ -814,6 +848,44 @@ function boardAdd(i,t){
   list.push(row); list.sort((a,b)=>a.t-b.t);
   const at=list.indexOf(row); if(list.length>10) list.length=10;
   board.now[i]={row,place:at<10?at+1:0};      // place 0: outside the ten that are kept
+}
+
+/* ---------- world leaderboard: everyone's best times, kept by the Cloudflare worker in src/worker.js ----------
+   Bump SCORE_SEASON (here and SEASONS in src/worker.js) whenever level layouts change, so old times do not mix with new ones.
+   If the server cannot be reached the panel quietly shows this device's runs instead. */
+const SCORE_SEASON=1;
+const world={ok:false,rows:[[],[],[],[]],now:[null,null,null,null],queue:[],busy:false,blocked:false};
+board.scope='world';
+async function api(path,opts){
+  const r=await fetch('/api/'+path,opts), d=await r.json().catch(()=>({}));
+  if(!r.ok||d.error){ const e=new Error(d.error||String(r.status)); e.status=r.status; e.code=d.error; throw e; }
+  return d;
+}
+const postJSON=o=>({method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)});
+function worldTake(boards){
+  if(!Array.isArray(boards)||boards.length!==4) return;
+  world.rows=boards.map(l=>(Array.isArray(l)?l:[]).map(r=>({n:r.tag,t:r.ms/1000}))); world.ok=true;
+}
+async function worldLoad(){
+  try{ worldTake((await api('scores?season='+SCORE_SEASON)).boards); }catch(e){ world.ok=false; }
+  renderBoard();
+}
+function worldQueue(b,t){ world.queue.push({b,t}); worldFlush(); }
+async function worldFlush(){
+  if(!board.tag||world.busy) return;              // no tag yet: these go up once one is picked
+  world.busy=true;
+  while(world.queue.length){
+    const q=world.queue[0], ms=Math.round(q.t*1000);
+    try{
+      const d=await api('scores',postJSON({season:SCORE_SEASON,board:q.b,tag:board.tag,ms}));
+      worldTake(d.boards); world.now[q.b]={tag:board.tag,t:ms/1000,place:d.place};
+    }catch(e){
+      if(e.code==='tag not allowed'){ world.blocked=true; break; }   // keep the run until the tag changes
+      if(!e.status) world.ok=false;                       // offline
+    }
+    world.queue.shift();
+  }
+  world.busy=false; renderBoard();
 }
 
 /* ---------- input ---------- */
@@ -1853,6 +1925,7 @@ function showResults(){
   $('#eBest').textContent=best[li]!=null?'Best on this level '+fmtTime(best[li]):'';
   $('#bNext').textContent=last?'Play again':'Next level';
   board.now=[null,null,null,null]; boardAdd(li,runT); if(whole) boardAdd(3,chain[0]+chain[1]+chain[2]);
+  world.now=[null,null,null,null]; worldQueue(li,runT); if(whole) worldQueue(3,chain[0]+chain[1]+chain[2]);
   board.view=whole?3:li; saveBoard(); renderBoard();
   shareSet(whole?3:li,whole?chain[0]+chain[1]+chain[2]:runT);
   showOnly('end'); syncChrome(); $('#bNext').focus({preventScroll:true});
@@ -1862,9 +1935,17 @@ function showResults(){
 /* leaderboard panel: five rows, this run picked out, and a three-letter tag picker */
 const pick={open:false,l:[0,0,0],i:0}, slotEls=[...document.querySelectorAll('#bPick .slot b')];
 function renderBoard(){
-  const list=board.rows[board.view], now=board.now[board.view], ol=$('#bList');
-  const lines=list.slice(0,5).map((r,k)=>({p:k+1,r,now:!!now&&now.row===r}));
-  if(now&&!lines.some(l=>l.now)){ lines.length=Math.min(lines.length,4); lines.push({p:now.place||'–',r:now.row,now:true}); }
+  const ol=$('#bList'), v=board.view, useWorld=board.scope==='world'&&world.ok;
+  let lines;
+  if(useWorld){                                    // everyone's best time per tag, from the server
+    const list=world.rows[v], now=world.now[v], isNow=r=>!!now&&r.n===now.tag&&Math.abs(r.t-now.t)<.0005;
+    lines=list.slice(0,5).map((r,k)=>({p:k+1,r,now:isNow(r)}));
+    if(now&&!lines.some(l=>l.now)){ lines.length=Math.min(lines.length,4); lines.push({p:now.place||'–',r:{n:now.tag,t:now.t},now:true}); }
+  } else {                                         // runs kept on this device
+    const list=board.rows[v], now=board.now[v];
+    lines=list.slice(0,5).map((r,k)=>({p:k+1,r,now:!!now&&now.row===r}));
+    if(now&&!lines.some(l=>l.now)){ lines.length=Math.min(lines.length,4); lines.push({p:now.place||'–',r:now.row,now:true}); }
+  }
   ol.textContent='';
   for(let k=0;k<5;k++){
     const l=lines[k], row=document.createElement('li'), cells=l?[l.p,l.r.n||board.tag||'YOU',fmtTime(l.r.t)]:[k+1,'···','–:––.––'];
@@ -1873,7 +1954,10 @@ function renderBoard(){
     ol.appendChild(row);
   }
   document.querySelectorAll('#bTabs button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.b===board.view)));
-  const who=$('#bWho'); who.textContent=board.tag||'No tag yet'; who.toggleAttribute('data-has',!!board.tag);
+  document.querySelectorAll('.board h3 button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===(useWorld?'world':'mine'))));
+  $('#bWorld').disabled=!world.ok;
+  const who=$('#bWho'), blocked=world.blocked&&useWorld;
+  who.textContent=blocked?'Pick another tag':board.tag||'No tag yet'; who.toggleAttribute('data-has',!!board.tag&&!blocked);
 }
 function drawPick(){ slotEls.forEach((s,k)=>{ s.textContent=String.fromCharCode(65+pick.l[k]); }); }
 function openPick(){
@@ -1890,7 +1974,7 @@ function closePick(keep){
   board.tag=t;
   for(const list of board.rows) for(const r of list) if(r.n==null) r.n=t;
   for(const n of board.now) if(n) n.row.n=t;
-  saveBoard(); renderBoard(); sfx.lantern(); $('#bNext').focus({preventScroll:true});
+  saveBoard(); world.blocked=false; renderBoard(); worldFlush(); sfx.lantern(); $('#bNext').focus({preventScroll:true});
 }
 /* chip in panel */
 const tip={open:false,amt:TIP.amount,from:null};
@@ -1906,7 +1990,35 @@ function tipRender(){
 }
 function openTip(from){
   tip.open=true; tip.from=from||null; tip.amt=TIP.amount; tipRender();
-  $('#oTip').hidden=false; $('#tipAmts button[aria-pressed="true"]').focus({preventScroll:true});
+  $('#noteForm').hidden=!(TIP.live&&tipped); $('#noteMsg').textContent='';
+  $('#oTip').hidden=false; $('#oTip').scrollTop=0; $('#tipAmts button[aria-pressed="true"]').focus({preventScroll:true}); notesLoad();
+}
+/* notes for Zayn: anyone who taps Cash App or Venmo gets the note form; everyone sees the notes */
+let tipped=false; try{ tipped=localStorage.getItem('comet-canyon-tipped')==='1'; }catch(e){}
+function notesShow(list){
+  const ul=$('#noteList'); ul.textContent='';
+  for(const m of list){
+    const li=document.createElement('li'), name=document.createElement('b');
+    li.textContent=m.body; name.textContent='— '+(m.name||'A friend'); li.appendChild(name); ul.appendChild(li);
+  }
+  $('#notes').hidden=!list.length;
+}
+let notes=[];
+async function notesLoad(){ try{ notes=(await api('messages')).messages||[]; notesShow(notes); }catch(e){} }
+const NOTE_ERR={empty:'Write a few words first.',long:'That one is a bit long. 200 letters at most.',
+  contact:'Notes can\'t include links, emails, phone numbers or @handles.',kind:'Let\'s keep it kind. Try different words?',
+  'slow down':'Thank you! You\'ve sent a few already. Try again in a little while.'};
+async function noteSend(e){
+  e.preventDefault();
+  const body=$('#noteBody').value.trim(), name=$('#noteName').value.trim(), msg=$('#noteMsg'), btn=$('#noteSend');
+  if(body.length<2){ msg.textContent=NOTE_ERR.empty; return; }
+  btn.disabled=true; msg.textContent='Sending...';
+  try{
+    const d=await api('messages',postJSON({name,body}));
+    $('#noteBody').value=''; msg.textContent='Sent! Thanks for cheering Zayn on.'; sfx.lantern();
+    notes.unshift(d.message); notesShow(notes);
+  }catch(err){ msg.textContent=NOTE_ERR[err.code]||'That didn\'t go through. Check your connection and try again.'; }
+  btn.disabled=false;
 }
 function closeTip(){
   if(!tip.open) return;
@@ -1918,7 +2030,10 @@ function tipSetup(){
     b.addEventListener('click',()=>{ tip.amt=a; tipRender(); sfx.tick(); }); $('#tipAmts').appendChild(b); }
   document.querySelectorAll('[data-tip]').forEach(b=>{ b.querySelector('b').textContent='$'+TIP.amount; b.setAttribute('aria-label','Chip in $'+TIP.amount); b.addEventListener('click',()=>openTip(b)); });
   $('#tipClose').addEventListener('click',closeTip);
-  for(const l of [$('#tipCash'),$('#tipVenmo')]) l.addEventListener('click',e=>{ if(TIP.live) return; e.preventDefault();      // demo: point at the note instead of opening anything
+  $('#noteForm').addEventListener('submit',noteSend);
+  for(const l of [$('#tipCash'),$('#tipVenmo')]) l.addEventListener('click',e=>{
+    if(TIP.live){ tipped=true; save('comet-canyon-tipped',1); $('#noteForm').hidden=false; return; }
+    e.preventDefault();      // demo: point at the note instead of opening anything
     const n=$('#tipNote'); n.classList.add('flash'); setTimeout(()=>n.classList.remove('flash'),900); });
 }
 
@@ -1980,6 +2095,7 @@ document.querySelectorAll('[data-music]').forEach(b=>b.addEventListener('click',
 $('#bTag').addEventListener('click',openPick);
 $('#bTagOk').addEventListener('click',()=>closePick(true));
 document.querySelectorAll('#bTabs button').forEach(b=>b.addEventListener('click',()=>{ board.view=+b.dataset.b; renderBoard(); }));
+document.querySelectorAll('.board h3 button').forEach(b=>b.addEventListener('click',()=>{ board.scope=b.dataset.s; renderBoard(); }));
 document.querySelectorAll('#bPick .slot button').forEach(btn=>{
   const k=+btn.dataset.i, d=+btn.dataset.d; let wait=0, rep=0;
   const stop=()=>{ clearTimeout(wait); clearInterval(rep); wait=rep=0; };
@@ -2020,7 +2136,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){ pause(); if(A.ctx) A.ctx.suspend().catch(()=>{}); }
   else if(A.ctx) A.ctx.resume().catch(()=>{});
 });
-document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textarea')) e.preventDefault(); });
 
 // touch
 function touchMode(){ document.body.classList.add('is-touch'); }
@@ -2069,7 +2185,7 @@ function loop(now){
 
 function boot(){
   makePatterns(); loadLevel(0); resetWorld(); resize(); placeHero(L.startX); hero.inv=0; snapCam(); camY0=cam.y;
-  syncTitle(); setMusic(M.on); tipSetup(); readChallenge();
+  syncTitle(); setMusic(M.on); tipSetup(); readChallenge(); worldLoad();
   requestAnimationFrame(t=>{ last=t; requestAnimationFrame(loop); });
 }
 
