@@ -1991,33 +1991,13 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 
-function boot(data){
+function boot(){
   makePatterns(); loadLevel(0); resetWorld(); resize(); placeHero(L.startX); hero.inv=0; snapCam(); camY0=cam.y;
   syncTitle(); setMusic(M.on); tipSetup();
-  // pick a run back up after the page is republished
-  if(data&&data.v===2&&(data.state==='play'||data.state==='pause')&&data.li>=0&&data.li<3){
-    loadLevel(data.li); state='pause'; resetWorld();
-    (data.got||[]).forEach(i=>{ if(L.sparks[i]){ L.sparks[i].got=true; got++; } });
-    (data.pop||[]).forEach(i=>{ if(L.enemies[i]){ L.enemies[i].alive=false; pops++; } });
-    cp=Math.min(data.cp==null?-1:data.cp,L.lanterns.length-1); for(let i=0;i<=cp;i++) L.lanterns[i].lit=true;
-    runT=data.t||0; falls=data.falls||0; chain=Array.isArray(data.chain)?data.chain.slice(0,3):[];
-    if(data.bossDead){ boss.dead=true; }
-    placeHero(data.bossDead?L.arena.x1+60:(cp>=0?L.lanterns[cp].x:L.startX)); snapCam(); camY0=cam.y;
-    showOnly('pause'); syncChrome();
-  }
-  try{
-    window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>({
-      v:2, li, state, cp, t:runT, falls, chain, bossDead:!!(boss&&boss.dead),
-      got:L.sparks.map((s,i)=>s.got?i:-1).filter(i=>i>=0),
-      pop:L.enemies.map((e,i)=>e.alive?-1:i).filter(i=>i>=0)
-    }));
-  }catch(e){}
   requestAnimationFrame(t=>{ last=t; requestAnimationFrame(loop); });
 }
 
-
-const hot=window.claude&&window.claude.hot;
-if(hot&&hot.ready) hot.ready(boot); else boot((hot&&hot.data)||{});
+boot();
 })();
 </script>
 </body>
