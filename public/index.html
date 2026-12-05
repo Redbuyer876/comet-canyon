@@ -669,7 +669,7 @@ function makeLevel(idx,par,script){
 
 const LEVELS = [
   /* 1 · Comet Canyon: rolling ground, ramps and one big canyon. Boss: Old Grumble. */
-  makeLevel(0,[62,80,115],b=>{
+  makeLevel(0,[96,124,178],b=>{
     const {flat,line,curve,bump,pit,trail,arc,row,plat,walker,hover,thorn,vent,gate,lantern}=b; let a,c,e;
     flat(700);
     flat(780); trail(320,720);
@@ -686,6 +686,18 @@ const LEVELS = [
     thorn(a+430,a+790,a+1100); walker(a+500,a+720);
     a=flat(940); vent(a+220); row(a+226,a+262,a+220,150,3); row(a+280,a+300,a+220,250,2);
     plat(a+400,320,300,6); hover(a+800,108,26); row(a+740,a+860,a+740,34,3);
+    // a second canyon run: rollers, a tail-wind dip, a ramp hop and another slab stair
+    a=bump(600,-80); trail(a+80,a+520);
+    a=flat(460); walker(a+160,a+400);
+    a=bump(560,75); trail(a+70,a+490,60);
+    a=curve(800,240); gate(a+30); trail(a+200,a+760,70);
+    flat(160); line(200,-90);
+    a=pit(240,30); arc(a+20,a+220,a-4,70,60,5);
+    a=flat(558); lantern(a+210);
+    a=flat(1200);
+    plat(a+180,150,92,3); plat(a+400,150,180,3); plat(a+620,320,262,6);
+    thorn(a+410,a+760); walker(a+480,a+700); hover(a+1040,110,26); row(a+980,a+1100,a+980,34,3);
+    a=bump(620,85); walker(a+250,a+370);
     a=curve(1000,360); gate(a+40); trail(a+180,a+960,72);
     a=bump(620,85); walker(a+250,a+370);
     a=bump(620,85); trail(a+100,a+520,60);
@@ -713,6 +725,25 @@ const LEVELS = [
     plat(a+170,140,90,3); plat(a+390,140,175,3); plat(a+610,150,255,3);
     hover(a+860,228,0); hover(a+1000,186,0); row(a+860,a+1000,a+860,300,3);
     thorn(a+520,a+930); walker(a+600,a+820);
+    // the last stretch before the storm: hops, a climb, a second trench and a high road
+    flat(200);
+    a=pit(220); arc(a+30,a+190,a-4,60,50,4);
+    c=flat(260); hover(c+130,124,30);
+    a=pit(240); arc(a+30,a+210,a-4,60,50,4);
+    flat(260);
+    a=curve(800,-260); trail(a+120,a+700,68); walker(a+340,a+560);
+    a=flat(560); lantern(a+200); vent(a+380); row(a+386,a+416,a+380,160,3); arc(a+440,a+540,a+380,230,50,3);
+    a=curve(1000,400); gate(a+30); trail(a+200,a+940,76);
+    flat(120); line(240,-110);
+    a=line(24,300);
+    e=flat(380); thorn(e+140); vent(e+292); row(e+40,e+84,e+40,34,2);
+    line(24,-240);
+    c=flat(580);
+    arc(a+30,c-10,a-4,60,110,8);
+    a=flat(1100);
+    plat(a+170,140,90,3); plat(a+390,140,175,3); plat(a+610,150,255,3);
+    hover(a+860,228,0); row(a+840,a+880,a+860,300,2);
+    thorn(a+520,a+930); walker(a+600,a+820);
     a=curve(700,200); gate(a+30); trail(a+120,a+640,60);
     a=flat(480); lantern(a+170);
     b.arena(1);
@@ -721,7 +752,7 @@ const LEVELS = [
   }),
 
   /* 2 · Squall Steps: drifting slabs, lifts and rain. Boss: Madame Squall. */
-  makeLevel(1,[68,88,125],b=>{
+  makeLevel(1,[105,136,194],b=>{
     const {flat,line,curve,bump,pit,trail,arc,row,plat,walker,hover,shower,thorn,vent,gate,lantern}=b; let a;
     flat(700);
     flat(720); trail(300,660);
@@ -750,9 +781,30 @@ const LEVELS = [
     a=flat(440); shower(a+220,150); row(a+160,a+280,a+160,34,3);
     a=pit(280); arc(a+30,a+250,a-4,60,50,4);
     flat(300);
+    // a second set of steps: rollers in the rain, another drifting slab, a tail-wind ramp
+    a=bump(560,80); shower(a+280,170); trail(a+90,a+470,60);
+    a=flat(477); walker(a+170,a+400);
+    a=pit(440); plat(a+160,120,0,0,{ref:a-4,mx:110,per:4.2}); arc(a+70,a+370,a-4,64,36,5);
+    a=flat(520); lantern(a+200);
+    a=curve(800,260); gate(a+40); trail(a+180,a+740,70);
+    flat(200); line(240,-110);
+    a=pit(300,40); arc(a+20,a+290,a-4,80,70,6);
+    a=flat(420); shower(a+210,150); row(a+150,a+270,a+150,34,3);
+    a=pit(260); arc(a+30,a+230,a-4,60,50,4);
+    flat(220);
     // the climb
     a=curve(900,-280); trail(a+120,a+800,68); walker(a+300,a+520); shower(a+690,150);
     a=flat(560); lantern(a+200); vent(a+390); row(a+396,a+426,a+390,170,3);
+    // the upper steps: a second high road over thorns, a lift, and a last gap in the rain
+    a=flat(1400);
+    vent(a+160); row(a+166,a+196,a+160,170,3);
+    plat(a+300,200,290,4); plat(a+590,120,290,0,{mx:60,per:2.8}); plat(a+860,220,290,4);
+    thorn(a+430,a+770,a+1060); shower(a+610,150); walker(a+830,a+1000);
+    a=pit(520,-140); plat(a+195,130,70,0,{ref:a-4,my:80,per:3.6}); row(a+230,a+290,a-4,200,2);
+    a=flat(480); lantern(a+200);
+    a=bump(560,80); walker(a+220,a+340);
+    a=pit(280); arc(a+30,a+250,a-4,60,50,4);
+    a=flat(540); shower(a+270,150); row(a+210,a+330,a+210,34,3);
     // a deep valley, then a ramp over a wide gap with a drifting slab as the safety net
     a=bump(1100,-200); gate(a+30); trail(a+120,a+980,70);
     flat(140); line(220,-100);
@@ -764,7 +816,7 @@ const LEVELS = [
   }),
 
   /* 3 · Sunrise Ridge: long sprints, crumbling slabs, more rain. Boss: Umbra. */
-  makeLevel(2,[56,74,105],b=>{
+  makeLevel(2,[87,115,163],b=>{
     const {flat,line,curve,bump,pit,trail,arc,row,plat,walker,hover,shower,thorn,vent,gate,lantern}=b; let a; const cr={crumble:true};
     flat(700);
     flat(560); trail(260,520);
@@ -783,6 +835,15 @@ const LEVELS = [
     vent(a+140); row(a+146,a+176,a+140,170,3);
     plat(a+250,190,290,3); plat(a+510,120,290,2,cr); plat(a+700,190,290,3); plat(a+960,120,290,2,cr); plat(a+1130,150,250,3);
     shower(a+470,135); shower(a+840,135);
+    // a second sprint: a tail-wind drop, a ramp, and a shorter crumbling stair
+    a=curve(1200,420); gate(a+30); trail(a+200,a+1140,76); walker(a+700,a+860);
+    a=bump(560,80); walker(a+220,a+340);
+    flat(200); line(240,-110);
+    a=pit(340,50); arc(a+20,a+330,a-4,80,80,6);
+    a=flat(552); lantern(a+200);
+    a=pit(580,-40);
+    plat(a+70,110,10,2,{ref:a-4,crumble:true}); plat(a+250,110,40,2,{ref:a-4,crumble:true}); plat(a+430,110,60,1,{ref:a-4,crumble:true});
+    a=flat(520); walker(a+200,a+440);
     // the climb, in the rain
     a=curve(900,-300); trail(a+120,a+800,68); shower(a+330,140); shower(a+650,140); walker(a+420,a+580);
     a=flat(520); lantern(a+200);
@@ -797,6 +858,16 @@ const LEVELS = [
     plat(a+150,140,90,3); plat(a+370,120,175,2,cr); plat(a+580,150,255,3);
     hover(a+820,236,0); row(a+800,a+850,a+800,300,2);
     thorn(a+480,a+760);
+    // one more push: a roller, a tail-wind ramp over crumbling slabs, and a last thorn garden
+    a=bump(600,90); walker(a+240,a+360);
+    a=curve(1000,360); gate(a+30); trail(a+200,a+940,76); walker(a+620,a+760);
+    flat(120); line(260,-120);
+    a=pit(620,80); plat(a+260,120,-60,0,{ref:a-4,crumble:true}); plat(a+440,120,-60,0,{ref:a-4,crumble:true}); arc(a+30,a+600,a-4,70,120,9);
+    a=flat(600); lantern(a+180);
+    a=flat(1100); thorn(a+280,a+320,a+640,a+680);
+    vent(a+140); row(a+146,a+176,a+140,170,3);
+    plat(a+250,190,290,3); plat(a+510,120,290,2,cr); plat(a+700,190,290,3); plat(a+930,150,250,3);
+    shower(a+470,135);
     a=curve(700,220); gate(a+30); trail(a+120,a+640,60);
     a=flat(480); lantern(a+170);
     b.arena(3);
@@ -857,7 +928,7 @@ function boardAdd(i,t){
 /* ---------- world leaderboard: everyone's best times, kept by the Cloudflare worker in src/worker.js ----------
    Bump SCORE_SEASON (here and SEASONS in src/worker.js) whenever level layouts change, so old times do not mix with new ones.
    If the server cannot be reached the panel quietly shows this device's runs instead. */
-const SCORE_SEASON=1;
+const SCORE_SEASON=2;
 const world={ok:false,rows:[[],[],[],[]],now:[null,null,null,null],queue:[],busy:false,blocked:false};
 board.scope='world';
 async function api(path,opts){
@@ -1137,6 +1208,8 @@ const bannerEl=$('#banner');
 function banner(big,small){ bannerEl.firstElementChild.textContent=big; bannerEl.lastElementChild.textContent=small||''; bannerEl.classList.add('on'); bannerT=2.2; }
 
 /* ---------- bosses ---------- */
+// Every boss runs its pattern on a clock this much faster than the world's: the same moves, with shorter waits and quicker attacks.
+const BOSS_PACE=1.07;
 function makeBoss(){
   const a=L.arena, cx=(a.x0+a.x1)/2, fy=groundY(cx), k=a.kind;
   const b={kind:k,max:BOSS[k].hp,hp:BOSS[k].hp,x:cx,y:fy,vx:0,vy:0,r:44,st:'wait',t:0,inv:0,n:0,cd:0,flash:0,sq:0,face:-1,dead:false,fy,tx:cx};
@@ -1169,6 +1242,7 @@ function updateBoss(dt){
     return;
   }
   const rage=b.max-b.hp;
+  dt*=BOSS_PACE;
   if(b.kind===1){                       // Old Grumble: hops at you, lands with shockwaves, tires after three
     const rest=b.fy-40;
     if(b.st==='wait'){ b.y=rest; if(fight){ b.st='squat'; b.t=.9; } }
@@ -1181,7 +1255,7 @@ function updateBoss(dt){
       b.vy+=1400*dt; b.x=clamp(b.x+b.vx*dt,a.x0+60,a.x1-60); b.y+=b.vy*dt;
       if(b.y>=rest&&b.vy>0){
         b.y=rest; b.vy=0; b.vx=0; b.sq=.18;
-        if(b.st==='hop'){ const sp=270+rage*35;
+        if(b.st==='hop'){ const sp=(270+rage*35)*BOSS_PACE;
           shots.push({type:'wave',x:b.x-40,y:b.fy,vx:-sp},{type:'wave',x:b.x+40,y:b.fy,vx:sp});
           shake=.2; sfx.thud(); puff(b.x,b.fy,8,TH.strata,150,.4,5);
           b.n++; if(b.n>=3){ b.st='tired'; b.t=1.8-rage*.15; } else { b.st='squat'; b.t=.5-rage*.07; } }
@@ -1198,7 +1272,7 @@ function updateBoss(dt){
       b.cd-=dt;
       if(b.cd<=0){ b.cd=2-rage*.2;
         const xs=rage>=1?[h.x,h.x-115,h.x+115]:[h.x];
-        for(const x of xs) if(x>a.x0+20&&x<a.x1-20) shots.push({type:'strike',style:0,x,t:.8,T0:.8,hit:.22,top:b.y,seed:(x|0)%7});
+        for(const x of xs) if(x>a.x0+20&&x<a.x1-20) shots.push({type:'strike',style:0,x,t:.8/BOSS_PACE,T0:.8/BOSS_PACE,hit:.22,top:b.y,seed:(x|0)%7});
         sfx.charge(); }
     }
   }else{                                // Umbra: only a blazing comet gets through
@@ -1210,7 +1284,7 @@ function updateBoss(dt){
       b.t-=dt; b.cd-=dt;
       if(b.cd<=0&&b.n<2+Math.min(rage,3)){ b.cd=.42;
         // every shard is aimed at where Zuzu is standing right now, so the answer is to keep moving
-        shots.push({type:'strike',style:1,x:clamp(h.x,a.x0+40,a.x1-40),t:.85,T0:.85,hit:.16,sx:b.x,sy:b.y}); b.n++; }
+        shots.push({type:'strike',style:1,x:clamp(h.x,a.x0+40,a.x1-40),t:.85/BOSS_PACE,T0:.85/BOSS_PACE,hit:.16,sx:b.x,sy:b.y}); b.n++; }
       if(b.t<=0) b.st='fall';
     }
     else if(b.st==='fall'){ b.y+=300*dt; if(b.y>=low){ b.y=low; b.st='low'; b.t=3.4-rage*.3; } }
