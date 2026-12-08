@@ -41,7 +41,7 @@ The settings are near the top of the script in `public/index.html`, in the `TIP`
 | `note` | The note filled in on Venmo |
 | `blurb` | The sentence shown at the top of the panel |
 
-Tips are live with the real handles.
+Tips are live with the real handles: `$ZaynsCometCanyon` on Cash App, `@ZaynsCometCanyon` on Venmo and `paypal.me/ZaynsCometCanyon` on PayPal.
 
 Link formats used:
 
@@ -51,7 +51,7 @@ Link formats used:
 
 ## Notes for Zayn
 
-After a player taps Cash App, Venmo or PayPal, the Chip in panel invites them to leave Zayn a note. Everyone sees the newest notes under the pay buttons. Notes go up straight away; the worker refuses rude words, put-downs, links, email addresses, phone numbers and @handles, and allows four notes an hour from one visitor.
+After a player taps Cash App, Venmo or PayPal, the Chip in panel invites them to leave Zayn a note. The pay apps cannot send anyone back, so the game does it: when its tab shows again, or reloads, within 30 minutes of the tap, the Chip in panel opens at the note form. Sending a note or closing the panel stops it. Everyone sees the newest notes under the pay buttons. Notes go up straight away; the worker refuses rude words, put-downs, links, email addresses, phone numbers and @handles, and allows four notes an hour from one visitor.
 
 To see the newest notes, with their numbers:
 
@@ -83,6 +83,7 @@ When the level layouts change, raise `SCORE_SEASON` in `public/index.html` and a
 
 - **Beat my time** on the results screen opens the phone's share sheet (or copies the link) with a dare link like `https://playcometcanyon.com/#beat=2.ZUZ.51.20`: level 2, tag ZUZ, 51.20 seconds. `all` in place of the level number means the whole run.
 - Opening a dare link shows the dare on the title screen and starts that level.
+- `VIDEO`, just under the `TIP` block, is Zayn's YouTube link. When it is set, the Beat my time message starts with "Watch how Zayn made it:" and the link. Empty leaves it out.
 - Link previews use `public/og.jpg`. The home-screen icons are `public/apple-touch-icon.png`, `icon-192.png` and `icon-512.png`, listed in `public/manifest.webmanifest`.
 
 ## What is saved, and where

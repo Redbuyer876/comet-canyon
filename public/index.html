@@ -555,12 +555,14 @@ const TIP = {
   live: true,
   cashtag: '$ZaynsCometCanyon',       // Cash App $cashtag, with the $
   venmo: 'ZaynsCometCanyon',          // Venmo username, without the @
-  paypal: '',                         // PayPal.me name (the part after paypal.me/); leave empty to hide the PayPal button
+  paypal: 'ZaynsCometCanyon',         // PayPal.me name (the part after paypal.me/); leave empty to hide the PayPal button
   amounts: [1, 2, 5],                 // choices offered, in dollars
   amount: 1,                          // the one picked when the panel opens
   note: 'Comet Canyon tip',           // note filled in on Venmo
-  blurb: 'Comet Canyon is free to play. If you had fun, you can chip in to support the game.'
+  blurb: 'Comet Canyon is free to play. If you had fun, you can chip in to support Zayn\'s mission to get his R2-D2 \u{1F60A}'
 };
+/* Zayn's YouTube video. When set, the Beat my time message links to it. Leave empty to leave it out. */
+const VIDEO = '';
 
 const COL = { ink:'#17163a', plum:'#472a5c', persimmon:'#ff6a3d', mustard:'#f6b93b', mint:'#7de2c3', paper:'#f7edda',
   cloud:'#e8e0f2', cloudShade:'#b3a1cd', night:'#0b0a1e' };
@@ -2095,13 +2097,25 @@ async function noteSend(e){
   btn.disabled=true; msg.textContent='Sending...';
   try{
     const d=await api('messages',postJSON({name,body}));
-    $('#noteBody').value=''; msg.textContent='Sent! Thanks for cheering Zayn on.'; sfx.lantern();
+    $('#noteBody').value=''; msg.textContent='Sent! Thanks for cheering Zayn on.'; sfx.lantern(); paidClear();
     notes.unshift(d.message); notesShow(notes);
   }catch(err){ msg.textContent=NOTE_ERR[err.code]||'That didn\'t go through. Check your connection and try again.'; }
   btn.disabled=false;
 }
+/* after paying in Cash App, Venmo or PayPal, the player comes back to the game: bring them to the note form.
+   Those apps cannot send anyone back, so the game does it when its tab shows again, or when it reloads soon after. */
+const PAID_FOR=30*60*1000;                     // how long after tapping pay the game still offers the note
+function paidRecently(){ try{ const t=+localStorage.getItem('comet-canyon-paid-at'); return t>0&&Date.now()-t<PAID_FOR; }catch(e){ return false; } }
+function paidClear(){ try{ localStorage.removeItem('comet-canyon-paid-at'); }catch(e){} }
+function toNote(){
+  if(!TIP.live) return;
+  if(!tip.open){ if(state!=='title') return; openTip(null); }
+  $('#noteForm').hidden=false; $('#noteForm').scrollIntoView({block:'center'});
+}
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&paidRecently()) toNote(); });
 function closeTip(){
   if(!tip.open) return;
+  paidClear();
   tip.open=false; $('#oTip').hidden=true; if(tip.from) tip.from.focus({preventScroll:true});
 }
 function tipSetup(){
@@ -2112,7 +2126,7 @@ function tipSetup(){
   $('#tipClose').addEventListener('click',closeTip);
   $('#noteForm').addEventListener('submit',noteSend);
   for(const l of [$('#tipCash'),$('#tipVenmo'),$('#tipPayPal')]) l.addEventListener('click',e=>{
-    if(TIP.live){ tipped=true; save('comet-canyon-tipped',1); $('#noteForm').hidden=false; return; }
+    if(TIP.live){ tipped=true; save('comet-canyon-tipped',1); save('comet-canyon-paid-at',Date.now()); $('#noteForm').hidden=false; return; }
     e.preventDefault();      // demo: point at the note instead of opening anything
     const n=$('#tipNote'); n.classList.add('flash'); setTimeout(()=>n.classList.remove('flash'),900); });
 }
@@ -2146,7 +2160,8 @@ function shareLink(){
 }
 function shareFlash(msg){ const n=$('#eBest'); n.textContent=msg; n.classList.add('flash'); setTimeout(()=>n.classList.remove('flash'),1400); }
 async function shareRun(){
-  const url=shareLink(), text='I ran '+(shared.b<3?'level '+(shared.b+1)+' of Comet Canyon':'all of Comet Canyon')+' in '+fmtTime(shared.t)+'. Beat my time:';
+  const url=shareLink(), video=VIDEO?'Watch how Zayn made it: '+VIDEO+'\n\n':'',
+    text=video+'I ran '+(shared.b<3?'level '+(shared.b+1)+' of Comet Canyon':'all of Comet Canyon')+' in '+fmtTime(shared.t)+'. Beat my time:';
   if(navigator.share){
     try{ await navigator.share({title:'Comet Canyon',text,url}); return; }
     catch(e){ if(e&&e.name==='AbortError') return; }
@@ -2266,6 +2281,7 @@ function loop(now){
 function boot(){
   makePatterns(); loadLevel(0); resetWorld(); resize(); placeHero(L.startX); hero.inv=0; snapCam(); camY0=cam.y;
   syncTitle(); setMusic(M.on); tipSetup(); readChallenge(); worldLoad();
+  if(paidRecently()) toNote();              // came back to a reloaded tab after paying
   requestAnimationFrame(t=>{ last=t; requestAnimationFrame(loop); });
 }
 
