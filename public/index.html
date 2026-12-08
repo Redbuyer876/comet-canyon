@@ -2160,16 +2160,16 @@ function shareLink(){
 }
 function shareFlash(msg){ const n=$('#eBest'); n.textContent=msg; n.classList.add('flash'); setTimeout(()=>n.classList.remove('flash'),1400); }
 async function shareRun(){
-  // the whole message, both links included, goes in the text: many apps (and iOS Copy) keep only
-  // a separate url and drop the text, which lost the video link
+  // the dare link goes as the share url, so iMessage and others show the game preview card;
+  // the video link rides in the text. Copying falls back to one text with both links.
   const url=shareLink(),
-    text='I ran '+(shared.b<3?'level '+(shared.b+1)+' of Comet Canyon':'all of Comet Canyon')+' in '+fmtTime(shared.t)+'. Beat my time: '+url+
-      (VIDEO?'\n\nWatch how Zayn made it: '+VIDEO:'');
+    text=(VIDEO?'Watch how 9-year-old Zayn made the game: '+VIDEO+'\n\n':'')+
+      'I ran '+(shared.b<3?'level '+(shared.b+1)+' of Comet Canyon':'all of Comet Canyon')+' in '+fmtTime(shared.t)+'. Beat my time:';
   if(navigator.share){
-    try{ await navigator.share({title:'Comet Canyon',text}); return; }
+    try{ await navigator.share({title:'Comet Canyon',text,url}); return; }
     catch(e){ if(e&&e.name==='AbortError') return; }
   }
-  try{ await navigator.clipboard.writeText(text); shareFlash('Link copied. Paste it to a friend.'); }
+  try{ await navigator.clipboard.writeText(text+' '+url); shareFlash('Link copied. Paste it to a friend.'); }
   catch(e){ shareFlash(url); }
 }
 $('#bShare').addEventListener('click',shareRun);
