@@ -83,7 +83,7 @@ When the level layouts change, raise `SCORE_SEASON` in `public/index.html` and a
 
 - **Beat my time** on the results screen opens the phone's share sheet (or copies the link) with a dare link like `https://playcometcanyon.com/#beat=2.ZUZ.51.20`: level 2, tag ZUZ, 51.20 seconds. `all` in place of the level number means the whole run.
 - Opening a dare link shows the dare on the title screen and starts that level.
-- `VIDEO`, just under the `TIP` block, is Zayn's YouTube link. When it is set, the Beat my time message starts with "Watch how Zayn made it:" and the link. Empty leaves it out.
+- `VIDEO`, just under the `TIP` block, is Zayn's YouTube link (now https://youtu.be/DwAuxwb1lHs). When it is set, the Beat my time message starts with "Watch how Zayn made it:" and the link. Empty leaves it out.
 - Link previews use `public/og.jpg`. The home-screen icons are `public/apple-touch-icon.png`, `icon-192.png` and `icon-512.png`, listed in `public/manifest.webmanifest`.
 
 ## What is saved, and where
