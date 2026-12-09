@@ -7,6 +7,7 @@ Designed by Zayn (the game's creator) with his dad. This brief is the hand-off f
 Chapter 1 ends with Zuzu home before sunrise. In Chapter 2, Zuzu travels to new planets to **save his friends**. Each level has one friend to rescue, freed by beating that level's boss.
 
 - Zuzu is **he / him** everywhere (story text, hints, banners, comments).
+- Zuzu is Zayn's in-game self. Zayn does not appear as a separate character; when the brief or the owner says Zayn rescues someone, it means Zuzu.
 - Zuzu never dies in the story. Losing a life in play works as it does now.
 - Both bosses are bad guys; the friends are good guys.
 
@@ -42,14 +43,14 @@ Draft lines (the wording can be polished, but keep the Jamaica line close to thi
 
 Notes:
 - Each speaker gets their own bubble colour from the `:root` palette, with a small drawn face beside it (no image files). Zuzu's bubbles sit on one side and the friend's on the other, as in a messaging app.
-- The flag emoji shows as letters ("JM") on some Windows computers. That is acceptable, but if it is easy, draw a small flag in the same flat style instead.
+- Draw the Jamaican flag in the bubbles as a small flat shape (black, green and gold, built from simple shapes like everything else) instead of using the 🇯🇲 emoji, which shows as the letters "JM" on some computers. The flag's own colours are the one exception to the six-colour palette.
 
 ## Chapter 2 ending screen
 
 Chapter 2 gets its own finale after level 5, separate from the Chapter 1 sunrise ending:
 - Zuzu, Samir and Aron together on screen, in the flat poster style.
 - A "Chapter 2 complete" title with the run's time, sparks, Chapter 2 rank, and the usual Next, Retry, Beat my time and Chip in buttons.
-- A short teaser line, for example "Next stop: Jamaica?", that ties back to Samir's line without promising a level.
+- A short, open teaser line such as "More adventures coming soon". Do **not** mention Jamaica or any next destination; where the game goes next is Zayn's call.
 
 ## Star Form (new power-up, every level from now on)
 
