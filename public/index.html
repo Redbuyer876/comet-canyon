@@ -728,7 +728,7 @@ function makeLevel(idx,par,script){
     gem(x,up){ d.gems.push({x,up}); },
     arena(kind){ const x0=X;
       if(kind===3){ b.curve(420,220); b.flat(60); b.curve(420,-220); b.gate(x0+60,1); b.gate(X-60,-1); }
-      else if(kind>3){ b.flat(960); d.gems.push({x:x0+300,up:118,arena:true}); }      // a wider floor, with a Star Form gem a full jump up
+      else if(kind>3){ b.flat(960); d.gems.push({x:x0+300,up:96,arena:true}); }       // a wider floor, with a Star Form gem a jump up
       else{ b.flat(720); if(kind===2){ b.vent(x0+170); b.vent(X-170); } }
       d.arena={kind,x0,x1:X,cp:d.lanterns.length-1}; },
     finish(x){ d.finish=x; }
@@ -768,12 +768,13 @@ function pieces(b){
     ramp(w,dy){ flat(140); line(220,-100); a=pit(w,dy); arc(a+20,a+w-10,a-4,80,70,6); },
     leap(){ flat(120); line(260,-120); a=pit(620,80); plat(a+260,120,-60,0,{ref:a-4,crumble:true}); plat(a+440,120,-60,0,{ref:a-4,crumble:true}); arc(a+30,a+600,a-4,70,120,9); },
     climb(n,dy,rain){ a=curve(n,-dy); trail(a+120,a+n-100,68); walker(a+n*.4,a+n*.4+220); if(rain) shower(a+n*.75,150); },
-    stair(top){ a=flat(1200); plat(a+180,150,92,3); plat(a+400,150,180,3); plat(a+620,320,262,6,top);
+    // the high pieces (stair, road, garden) end with room to land, so a leap off the top never carries into the next gap
+    stair(top){ a=flat(1500); plat(a+180,150,92,3); plat(a+400,150,180,3); plat(a+620,320,262,6,top);
       thorn(a+410,a+760); walker(a+480,a+700); hover(a+1040,110,26); row(a+980,a+1100,a+980,34,3); },
-    road(rain){ a=flat(1500); vent(a+160); row(a+166,a+196,a+160,170,3);               // vent up to a high road; thorns below
+    road(rain){ a=flat(1800); vent(a+160); row(a+166,a+196,a+160,170,3);               // vent up to a high road; thorns below
       plat(a+300,200,290,4); plat(a+590,120,290,0,{mx:60,per:2.8}); plat(a+860,220,290,4); arc(a+1100,a+1260,a+1100,60,170,4);
       thorn(a+430,a+770,a+1060); if(rain) shower(a+610,150); walker(a+830,a+1000); },
-    garden(){ a=flat(1300); thorn(a+280,a+320,a+640,a+680,a+1000,a+1040); vent(a+140); row(a+146,a+176,a+140,170,3);
+    garden(){ a=flat(1600); thorn(a+280,a+320,a+640,a+680,a+1000,a+1040); vent(a+140); row(a+146,a+176,a+140,170,3);
       plat(a+250,190,290,3); plat(a+510,120,290,2,cr); plat(a+700,190,290,3); plat(a+960,120,290,2,cr); plat(a+1130,150,250,3);
       shower(a+470,135); shower(a+840,135); },
     drift(){ a=pit(440); plat(a+160,120,0,0,{ref:a-4,mx:110,per:4.2}); arc(a+70,a+370,a-4,64,36,5); },   // a drifting slab over a gap too wide to jump
@@ -1022,9 +1023,9 @@ const LEVELS = [
     k.road(true); k.lift(); flat(480); k.dip(800,130); k.stair({crumble:true}); k.rest();
     k.slide(1000,400); k.trench(); k.rest(); k.climb(900,300); k.rest();
     k.garden(); k.crumble(4); a=flat(520); walker(a+200,a+440); k.rollers(2,85); k.slide(900,300); k.ramp(300,40); k.rest();
-    k.drift(); flat(300); k.drift(); k.rest(); k.road(); k.hop(220); k.hop(240,true); k.hop(260); k.rest();
+    k.drift(); flat(420); k.drift(); k.rest(); k.road(); k.hop(220); k.hop(240,true); k.hop(260); k.rest();
     k.climb(1000,340,true); k.rest(); k.slide(1400,560); k.leap(); k.rest(600);
-    k.stair(); k.lift(); a=flat(440); shower(a+220,150); row(a+160,a+280,a+160,34,3); k.rollers(2,80,true);
+    k.lift(); a=flat(440); shower(a+220,150); row(a+160,a+280,a+160,34,3); k.rollers(2,80,true);
     k.boss(4);
   }),
 
@@ -1039,13 +1040,13 @@ const LEVELS = [
     k.rollers(3,85,true); k.lift(); a=flat(440); shower(a+220,150); row(a+160,a+280,a+160,34,3); k.stair(); k.rest();
     k.slide(1400,560); k.leap(); k.rest(600); k.dip(800,130); k.hop(240); k.hop(280); k.rest();
     k.starRun(); k.rest();
-    k.climb(1000,320,true); k.rest(); k.road(); k.drift(); flat(300); k.drift(); k.rest();
+    k.climb(1000,320,true); k.rest(); k.road(); k.drift(); flat(420); k.drift(); k.rest();
     k.crumble(4); a=flat(520); walker(a+200,a+440); k.garden(); k.slide(900,300); k.ramp(340,50); k.rest();
     k.rollers(2,80); k.stair({crumble:true}); k.lift(); flat(480); k.hop(240,true); k.rest();
     k.slide(1100,460); k.trench(); k.rest(); k.climb(900,300); k.rest();
     k.road(true); k.dip(760,120); k.rollers(3,75,true); k.drift(); k.rest();
     k.slide(1400,560); k.leap(); k.rest(600); k.garden(); k.crumble(3); a=flat(520); walker(a+200,a+440); k.rest();
-    k.stair(); k.hop(220); k.hop(260,true); k.lift(); a=flat(440); shower(a+220,150); row(a+160,a+280,a+160,34,3); k.climb(900,280,true); k.rest();
+    k.hop(220); k.hop(260,true); k.lift(); a=flat(440); shower(a+220,150); row(a+160,a+280,a+160,34,3); k.climb(900,280,true); k.rest();
     k.rollers(2,85,true);
     k.boss(5);
   })
@@ -1564,7 +1565,7 @@ function updateBoss(dt){
         if(b.st==='leap'){
           if(Math.abs(h.x-b.x)<74&&h.y>b.fy-70) hurt(b.x);      // smooshed
           if(p2){ const sp=(300+rage*10)*BOSS_PACE; shots.push({type:'wave',x:b.x-50,y:b.fy,vx:-sp},{type:'wave',x:b.x+50,y:b.fy,vx:sp}); }
-          b.n++; if(b.n>=(p2?4:3)){ b.st='tired'; b.t=1.9-rage*.06; } else { b.st='squat'; b.t=.42-rage*.012; }
+          b.n++; if(b.n>=3){ b.st='tired'; b.t=2.1-rage*.06; } else { b.st='squat'; b.t=(p2?.85:.5)-rage*.012; }      // a longer breath when there are shockwaves to jump
         }else{ b.st='squat'; b.t=.7; b.n=0; }
       }
     }
@@ -1687,7 +1688,8 @@ function step(dt){
   if(h.inv>0) h.inv-=dt; if(h.squash>0) h.squash-=dt; if(h.hurtLock>0) h.hurtLock-=dt;
   h.jbuf-=dt; h.coy-=dt; comboT-=dt; if(comboT<=0) combo=0;
   if(h.star>0){ const was=h.star; h.star-=dt;
-    if(h.star<=0){ h.star=0; sfx.starEnd(); } else if(h.star<2&&Math.floor(was*4)!==Math.floor(h.star*4)) sfx.tick(); }
+    if(h.star<=0){ h.star=0; h.inv=Math.max(h.inv,1.2); sfx.starEnd(); }      // a moment's grace to get clear of whatever he was running through
+    else if(h.star<2&&Math.floor(was*4)!==Math.floor(h.star*4)) sfx.tick(); }
   const run=h.star>0?STAR_RUN:RUN, acc=h.star>0?ACC*1.7:ACC;
 
   let dir = state==='finish' ? 1 : (input.right?1:0)-(input.left?1:0);
