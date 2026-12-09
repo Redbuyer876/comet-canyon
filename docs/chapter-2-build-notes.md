@@ -35,7 +35,7 @@ What was built from `docs/chapter-2-brief.md`, the choices made where the brief 
 
 ## Sizes
 
-Levels 4 and 5 are 69,886 and 69,706 px from start to the end of the ground (Chapter 1: 33,544, 24,557 and 25,432). Each has 21 lanterns, the last one right before the arena.
+Levels 4 and 5 are 71,146 and 70,966 px long, measured the same way (Chapter 1: 33,544, 24,557 and 25,432). Each has 21 lanterns, the last one right before the arena.
 
 ## One thing to know before this goes live
 

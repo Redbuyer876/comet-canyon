@@ -370,6 +370,9 @@ a.btn[hidden]{display:none}
 #star u{display:block;width:64px;height:6px;border-radius:3px;overflow:hidden;background:rgba(247,237,218,.2)}
 #star u i{display:block;height:100%;background:var(--mint);transform-origin:0 50%}
 #star b{min-width:2.2em;text-align:right;color:var(--paper)}
+@media (max-height:520px){
+  #star{top:60px;left:16px;transform:none}      /* sideways: tucked under the spark count, clear of the banner */
+}
 
 /* rescue chats: text bubbles, like a chat on a phone. Zuzu on the right, his friends on the left. */
 .overlay.chat{
@@ -385,7 +388,7 @@ a.btn[hidden]{display:none}
 .say.me p{border-radius:16px 16px 4px 16px;background:var(--persimmon)}
 .say.w2 p{background:var(--mustard)}
 .say p b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
-.flag{display:inline-block;width:26px;height:13px;margin-left:7px;vertical-align:-1px;border-radius:2px}
+.flag{display:inline-block;width:26px;height:13px;margin-left:2px;vertical-align:-1px;border-radius:2px}
 .chatfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
 .chatfoot span{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mustard)}
 @media (max-height:520px){
@@ -2549,7 +2552,7 @@ function talkNext(){
   talk.at=performance.now();
   const ln=talk.lines[talk.i++]; if(!ln){ endTalk(); return; }
   const [who,text,flag]=ln, row=document.createElement('div'), p=document.createElement('p'), name=document.createElement('b');
-  row.className='say'+(who===0?' me':' w'+who); name.textContent=PALS[who].name; p.appendChild(name); p.appendChild(document.createTextNode(text));
+  row.className='say'+(who===0?' me':' w'+who); name.textContent=PALS[who].name; p.appendChild(name); p.appendChild(document.createTextNode(text+(flag?'\u00a0':'')));      // the flag stays on the line with the last word
   if(flag){                             // the Jamaican flag, drawn: gold cross, green above and below, black at the sides
     const f=document.createElement('span');
     f.innerHTML='<svg class="flag" viewBox="0 0 24 12" role="img" aria-label="the Jamaican flag"><rect width="24" height="12" fill="#009b3a"/><path d="M0 0 12 6 0 12zM24 0 12 6 24 12z" fill="#000"/><path d="M0 0 24 12M24 0 0 12" stroke="#fed100" stroke-width="2.4"/></svg>';
