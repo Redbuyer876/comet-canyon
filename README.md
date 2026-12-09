@@ -1,6 +1,6 @@
 # Comet Canyon
 
-A browser speed platformer. Zuzu the comet fell out of the night sky; run her home through three levels and three storm bosses before the sun comes up.
+A browser speed platformer. Zuzu the comet fell out of the night sky; run him home through three levels and three storm bosses before the sun comes up.
 
 Play it at https://playcometcanyon.com.
 
