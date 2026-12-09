@@ -8,6 +8,7 @@ Chapter 1 ends with Zuzu home before sunrise. In Chapter 2, Zuzu travels to new 
 
 - Zuzu is **he / him** everywhere (story text, hints, banners, comments).
 - Zuzu never dies in the story. Losing a life in play works as it does now.
+- Both bosses are bad guys; the friends are good guys.
 
 ## Level 4: the Crystal Planet
 
@@ -17,9 +18,38 @@ Chapter 1 ends with Zuzu home before sunrise. In Chapter 2, Zuzu travels to new 
 
 ## Level 5: Pizza World
 
-- **Friend to save:** not named yet. Ask the owner before final text goes in; use "your friend" until then.
+- **Friend to save:** Aron.
 - **Boss:** a big gorilla with black fur, **not** a cyborg. Its attack is to leap and slam down to smoosh Zuzu, so the player must read the jump and get out from under it.
 - **Look:** a pizza world: cheesy, saucy, crust-like terrain in the flat poster style.
+
+## Rescue conversations
+
+After each boss is beaten, Zuzu and the rescued friend talk in **text bubbles**, like a chat on a phone. Keep each one bite-size: **3 to 4 back-and-forths at most**, a tap (or key press) to move on, and a way to skip.
+
+Draft lines (the wording can be polished, but keep the Jamaica line close to this):
+
+**Level 4: Zuzu saves Samir**
+> **Zuzu:** Samir! You okay?
+> **Samir:** Zuzu! That robot froze me in a crystal!
+> **Zuzu:** Not anymore. Aron's next.
+> **Samir:** Let's go! And after this, let's go to Jamaica 🇯🇲
+
+**Level 5: Zuzu saves Aron**
+> **Zuzu:** Aron! We're here!
+> **Aron:** That gorilla almost smooshed me flat!
+> **Samir:** We got you. Now... Jamaica? 🇯🇲
+> **Aron:** JAMAICA!
+
+Notes:
+- Each speaker gets their own bubble colour from the `:root` palette, with a small drawn face beside it (no image files). Zuzu's bubbles sit on one side and the friend's on the other, as in a messaging app.
+- The flag emoji shows as letters ("JM") on some Windows computers. That is acceptable, but if it is easy, draw a small flag in the same flat style instead.
+
+## Chapter 2 ending screen
+
+Chapter 2 gets its own finale after level 5, separate from the Chapter 1 sunrise ending:
+- Zuzu, Samir and Aron together on screen, in the flat poster style.
+- A "Chapter 2 complete" title with the run's time, sparks, Chapter 2 rank, and the usual Next, Retry, Beat my time and Chip in buttons.
+- A short teaser line, for example "Next stop: Jamaica?", that ties back to Samir's line without promising a level.
 
 ## Star Form (new power-up, every level from now on)
 
@@ -58,5 +88,4 @@ Chapter 1 ends with Zuzu home before sunrise. In Chapter 2, Zuzu travels to new 
 
 ## Still open
 
-- The name of the friend saved in level 5.
-- Whether the Chapter 2 ending gets its own short finale screen.
+- Nothing at the moment. Ask the owner before adding story beyond what is written here.
