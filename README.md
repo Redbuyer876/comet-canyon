@@ -1,6 +1,9 @@
 # Comet Canyon
 
-A browser speed platformer. Zuzu the comet fell out of the night sky; run him home through three levels and three storm bosses before the sun comes up.
+A browser speed platformer in two chapters, five levels and five bosses.
+
+- **Chapter 1** (levels 1 to 3): Zuzu the comet fell out of the night sky; run him home through three storm bosses before the sun comes up.
+- **Chapter 2** (levels 4 and 5): Zuzu travels to the Crystal Planet and Pizza World to save his friends Samir and Aron. Each level is about two and a half times as long as a Chapter 1 level, and each has a Star Form gem: for 8 seconds Zuzu runs faster, nothing can hurt him, and touching the boss hurts it. Chapter 2 opens on the title screen once level 3 is finished.
 
 Play it at https://playcometcanyon.com.
 
@@ -71,6 +74,8 @@ To add words to the filter, edit `BLOCK` in `src/worker.js` and push.
 
 The results screen has World and Mine tabs. World shows the best time of each three-letter tag, from everyone. Mine shows the runs kept on this device. If the worker cannot be reached, the panel shows Mine.
 
+There are seven boards. The worker and the game number them the same way: 0, 1, 2 are levels 1 to 3, 3 is the whole Chapter 1 run, 4 and 5 are levels 4 and 5, and 6 is the Chapter 2 run (levels 4 and 5 played back to back). The panel shows one chapter's boards at a time; the `Ch2` / `Ch1` tab flips between them.
+
 Times are reported by the player's browser, so the worker only rejects impossible ones; a determined cheat could still fake a time. To remove one:
 
 ```
@@ -81,7 +86,7 @@ When the level layouts change, raise `SCORE_SEASON` in `public/index.html` and a
 
 ## Sharing
 
-- **Beat my time** on the results screen opens the phone's share sheet (or copies the link) with a dare link like `https://playcometcanyon.com/#beat=2.ZUZ.51.20`: level 2, tag ZUZ, 51.20 seconds. `all` in place of the level number means the whole run.
+- **Beat my time** on the results screen opens the phone's share sheet (or copies the link) with a dare link like `https://playcometcanyon.com/#beat=2.ZUZ.51.20`: level 2, tag ZUZ, 51.20 seconds. The level number runs from 1 to 5; `all` in its place means the whole Chapter 1 run and `ch2` means the Chapter 2 run.
 - Opening a dare link shows the dare on the title screen and starts that level.
 - `VIDEO`, just under the `TIP` block, is Zayn's YouTube link (now https://youtu.be/DwAuxwb1lHs). When it is set, the Beat my time message starts with "Watch how 9-year-old Zayn made the game:" and the link. The dare link is sent as the share link, so messaging apps show the game preview card. Empty leaves it out.
 - Link previews use `public/og.jpg`. The home-screen icons are `public/apple-touch-icon.png`, `icon-192.png` and `icon-512.png`, listed in `public/manifest.webmanifest`.

@@ -319,6 +319,10 @@ a.btn[hidden]{display:none}
 @media (max-height:380px){
   #oTitle .lede:not(.chal){display:none}
 }
+/* sideways phones once the Chapter 2 picker shows: its extra row takes the story line's place */
+@media (max-height:520px){
+  #oTitle .card:has(#tJump2:not([hidden])) .lede:not(.chal){display:none}
+}
 @media (max-height:340px){
   .overlay{padding-top:56px;padding-bottom:10px}
   #oTitle .card{gap:8px}
@@ -1551,8 +1555,10 @@ function updateBoss(dt){
     if(b.st==='wait'){ b.y=rest; if(fight){ b.st='squat'; b.t=1; b.n=0; } }
     else if(b.st==='squat'||b.st==='tired'){
       b.t-=dt; b.y=rest; b.face=h.x<b.x?-1:1;
-      if(b.t<=0){ if(b.st==='tired') b.n=0;
-        b.lx=clamp(h.x,a.x0+70,a.x1-70); b.vy=-760; b.air=0; b.st='leap'; sfx.leap(); }
+      if(b.t<=0){
+        if(b.st==='tired'){ b.n=0; b.st='squat'; b.t=.45; }      // back on its feet: a crouch before the next leap, so a late stomp still lands
+        else{ b.lx=clamp(h.x,a.x0+70,a.x1-70); b.vy=-760; b.air=0; b.st='leap'; sfx.leap(); }
+      }
     }else{
       b.air+=dt; b.vy+=1700*dt; b.y+=b.vy*dt;
       if(b.st==='leap'){
@@ -1564,7 +1570,8 @@ function updateBoss(dt){
         b.y=rest; b.vy=0; b.sq=.18; shake=.25; sfx.thud(); puff(b.x,b.fy,10,TH.strata,170,.4,5);
         if(b.st==='leap'){
           if(Math.abs(h.x-b.x)<74&&h.y>b.fy-70) hurt(b.x);      // smooshed
-          if(p2){ const sp=(300+rage*10)*BOSS_PACE; shots.push({type:'wave',x:b.x-50,y:b.fy,vx:-sp},{type:'wave',x:b.x+50,y:b.fy,vx:sp}); }
+          // shockwaves that die out after a short run: a thing to jump if Zuzu is close, gone before the next leap
+          if(p2){ const sp=(300+rage*10)*BOSS_PACE; shots.push({type:'wave',x:b.x-50,y:b.fy,vx:-sp,life:.6},{type:'wave',x:b.x+50,y:b.fy,vx:sp,life:.6}); }
           b.n++; if(b.n>=3){ b.st='tired'; b.t=2.1-rage*.06; } else { b.st='squat'; b.t=(p2?.85:.5)-rage*.012; }      // a longer breath when there are shockwaves to jump
         }else{ b.st='squat'; b.t=.7; b.n=0; }
       }
@@ -1671,7 +1678,7 @@ function step(dt){
   if(state==='play'){
     updateBoss(dt);
     for(let i=shots.length-1;i>=0;i--){ const s=shots[i];
-      if(s.type==='wave'){ s.x+=s.vx*dt; if(s.x<L.arena.x0+12||s.x>L.arena.x1-12) shots.splice(i,1); }
+      if(s.type==='wave'){ s.x+=s.vx*dt; if(s.x<L.arena.x0+12||s.x>L.arena.x1-12||(s.life!=null&&(s.life-=dt)<=0)) shots.splice(i,1); }
       else if(s.type==='strike'){
         if(s.t>0){ s.t-=dt; if(s.t<=0){ sfx.zap(); if(s.style) puff(s.x,groundY(s.x)-6,8,COL.persimmon,200,.35,4); } }
         else{ s.hit-=dt; if(s.hit<=0) shots.splice(i,1); }
@@ -2312,11 +2319,15 @@ function drawPal(g,x,y,who,face,ph,sc){
 }
 // the friends Zuzu has with him: Samir once he is free, and through all of level 5; Aron once he is free
 function pals(){ return li===3?(freed?[1]:[]):li===4?(freed?[1,2]:[1]):[]; }
+let palSit=0;                    // 0..1: the friends settle onto the ground when Zuzu stops, even if he stopped right after a jump
 function drawPals(){
   const list=pals(), n=path.length; if(!list.length||hero.hidden||!n) return;
+  const still=state==='talk'||state==='results'||(hero.grounded&&hero.spd<40);
+  palSit=clamp(palSit+(still?.1:-.25),0,1);
   list.forEach((who,i)=>{
     const k=Math.max(0,n-1-12*(i+1)), p=path[k], q=path[Math.min(k+2,n-1)];
     let x=p.x, y=p.y;
+    if(palSit>0&&!p.g){ const g=groundY(x); if(isFinite(g)&&g>y&&g-y<400) y=lerp(y,g,palSit); }
     if(joinT>0&&i===list.length-1&&state!=='title'){ const t=clamp(1-joinT/.7,0,1); x=lerp(joinAt.x,x,t); y=lerp(joinAt.y,y,t)-Math.sin(t*Math.PI)*46; }   // hopping over from where he was held
     drawPal(ctx,x,y,who,q.x<p.x?-1:q.x>p.x?1:hero.face,p.g&&hero.spd>20?x/13:null,1);
   });
@@ -2345,8 +2356,9 @@ function drawShots(){
       ctx.fillStyle=COL.mustard; star4(s.x,s.y-8,16,reduceMotion?0:T*9); ctx.fillStyle=COL.paper; circle(s.x,s.y-8,5);
     }else if(s.type==='wave'){
       const d=s.vx>0?1:-1;
+      if(s.life!=null) ctx.globalAlpha=clamp(s.life/.2,0,1);
       ctx.fillStyle=TH.rim; ctx.beginPath(); ctx.moveTo(s.x-16*d,s.y+1); ctx.quadraticCurveTo(s.x-2*d,s.y-4,s.x+8*d,s.y-24); ctx.quadraticCurveTo(s.x+12*d,s.y-8,s.x+16*d,s.y+1); ctx.closePath(); ctx.fill();
-      ctx.fillStyle=COL.paper; circle(s.x+8*d,s.y-23,3);
+      ctx.fillStyle=COL.paper; circle(s.x+8*d,s.y-23,3); ctx.globalAlpha=1;
     }else if(s.type==='strike'){
       const g=groundY(s.x); if(!isFinite(g)) continue;
       const q=clamp(1-s.t/s.T0,0,1);
