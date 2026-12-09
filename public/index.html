@@ -896,7 +896,13 @@ const cam={x:0,y:0}; let camY0=0;
 let W=0,H=0,DPR=1,SC=1,VW=720,VH=400,ANCH=.64;
 const anch=()=>state==='title'?(VW<600?.2:.34):ANCH;
 
+/* Bump SCORE_SEASON (here and SEASONS in src/worker.js) whenever level layouts change, so old times do not mix with new ones.
+   It resets the World board and, on each device, the best times and the Mine board. The tag and unlocked levels are kept. */
+const SCORE_SEASON=2;
+let mineStale=false;
 try{
+  mineStale=localStorage.getItem('comet-canyon-season')!==String(SCORE_SEASON);
+  if(mineStale){ for(let i=0;i<3;i++) localStorage.removeItem('comet-canyon-best-'+i); }
   const u=parseInt(localStorage.getItem('comet-canyon-unlocked'),10); if(u>=1&&u<=3) unlocked=u;
   for(let i=0;i<3;i++){ const v=parseFloat(localStorage.getItem('comet-canyon-best-'+i)); if(v>0) best[i]=v; }
 }catch(e){}
@@ -910,7 +916,7 @@ const board={tag:null,rows:[[],[],[],[]],view:0,now:[null,null,null,null]};
   try{ saved=JSON.parse(localStorage.getItem(BOARD_KEY)||'null'); }catch(e){}
   if(saved&&typeof saved==='object'){
     if(isTag(saved.tag)) board.tag=saved.tag;
-    if(Array.isArray(saved.rows)) for(let i=0;i<4;i++){
+    if(!mineStale&&Array.isArray(saved.rows)) for(let i=0;i<4;i++){
       const src=Array.isArray(saved.rows[i])?saved.rows[i]:[];
       board.rows[i]=src.filter(r=>r&&typeof r.t==='number'&&isFinite(r.t)&&r.t>0)
         .map(r=>({n:isTag(r.n)?r.n:null,t:r.t})).sort((a,b)=>a.t-b.t).slice(0,10);
@@ -918,6 +924,7 @@ const board={tag:null,rows:[[],[],[],[]],view:0,now:[null,null,null,null]};
   }
   // best times from before the leaderboard existed still count
   for(let i=0;i<3;i++) if(!board.rows[i].length&&best[i]!=null) board.rows[i].push({n:null,t:best[i]});
+  if(mineStale){ saveBoard(); save('comet-canyon-season',SCORE_SEASON); }
 })();
 function saveBoard(){ save(BOARD_KEY,JSON.stringify({tag:board.tag,rows:board.rows})); }
 function boardAdd(i,t){
@@ -928,9 +935,8 @@ function boardAdd(i,t){
 }
 
 /* ---------- world leaderboard: everyone's best times, kept by the Cloudflare worker in src/worker.js ----------
-   Bump SCORE_SEASON (here and SEASONS in src/worker.js) whenever level layouts change, so old times do not mix with new ones.
+   SCORE_SEASON is set near the storage code above.
    If the server cannot be reached the panel quietly shows this device's runs instead. */
-const SCORE_SEASON=2;
 const world={ok:false,rows:[[],[],[],[]],now:[null,null,null,null],queue:[],busy:false,blocked:false};
 board.scope='world';
 async function api(path,opts){
