@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comet Canyon</title>
-<meta name="description" content="Comet Canyon: run Zuzu the comet home through three levels and three storm bosses before the sun comes up. Free to play in your browser.">
+<meta name="description" content="Comet Canyon: run Zuzu the comet home before the sun comes up, then help him save his friends. Five levels and five bosses. Free to play in your browser.">
 <meta name="theme-color" content="#17163a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Comet Canyon">
 <meta property="og:title" content="Comet Canyon">
-<meta property="og:description" content="Run Zuzu the comet home through three levels and three storm bosses before the sun comes up. Free to play in your browser.">
+<meta property="og:description" content="Run Zuzu the comet home before the sun comes up, then help him save his friends. Five levels and five bosses. Free to play in your browser.">
 <meta property="og:url" content="https://playcometcanyon.com/">
 <meta property="og:image" content="https://playcometcanyon.com/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -319,6 +319,10 @@ a.btn[hidden]{display:none}
 @media (max-height:380px){
   #oTitle .lede:not(.chal){display:none}
 }
+/* sideways phones once the Chapter 2 picker shows: its extra row takes the story line's place */
+@media (max-height:520px){
+  #oTitle .card:has(#tJump2:not([hidden])) .lede:not(.chal){display:none}
+}
 @media (max-height:340px){
   .overlay{padding-top:56px;padding-bottom:10px}
   #oTitle .card{gap:8px}
@@ -353,6 +357,62 @@ a.btn[hidden]{display:none}
   .board h3{font-size:13px}
   .b-list li{grid-template-columns:1.2em 2.7em 1fr;padding:0 4px}
   .slot b,.slot button{width:32px}
+}
+
+/* Star Form timer: shows under the top bar while the power-up lasts */
+#star{
+  position:absolute;top:66px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:8px;padding:5px 10px 4px;
+  pointer-events:none;white-space:nowrap;border-radius:6px;background:rgba(23,22,58,.72);border:2px solid var(--mustard);
+  font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mustard);font-variant-numeric:tabular-nums;
+}
+#star[hidden]{display:none}
+#star svg{width:14px;height:14px;flex:none}
+#star u{display:block;width:64px;height:6px;border-radius:3px;overflow:hidden;background:rgba(247,237,218,.2)}
+#star u i{display:block;height:100%;background:var(--mint);transform-origin:0 50%}
+#star b{min-width:2.2em;text-align:right;color:var(--paper)}
+@media (max-height:520px){
+  #star{top:60px;left:16px;transform:none}      /* sideways: tucked under the spark count, clear of the banner */
+}
+
+/* rescue chats: text bubbles, like a chat on a phone. Zuzu on the right, his friends on the left. */
+.overlay.chat{
+  align-items:flex-end;justify-content:center;cursor:pointer;
+  background:linear-gradient(0deg,rgba(15,14,43,.95) 0%,rgba(15,14,43,.82) 50%,rgba(15,14,43,0) 92%);
+}
+.chat .card{width:min(440px,100%);max-width:none;gap:10px}
+.says{display:flex;flex-direction:column;gap:10px}
+.say{display:flex;align-items:flex-end;gap:8px;max-width:92%}
+.say.me{align-self:flex-end;flex-direction:row-reverse}
+.say canvas{width:40px;height:44px;flex:none}
+.say p{margin:0;padding:8px 13px 8px;border-radius:16px 16px 16px 4px;color:var(--ink);font-size:15px;font-weight:600;line-height:1.35;background:var(--mint)}
+.say.me p{border-radius:16px 16px 4px 16px;background:var(--persimmon)}
+.say.w2 p{background:var(--mustard)}
+.say p b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.flag{display:inline-block;width:26px;height:13px;margin-left:2px;vertical-align:-1px;border-radius:2px}
+.chatfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.chatfoot span{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mustard)}
+@media (max-height:520px){
+  .chat .card,.says{gap:6px}
+  .say canvas{width:32px;height:35px}
+  .say p{padding:5px 11px 5px;font-size:13px}
+  .say p b{font-size:10px}
+}
+
+/* Chapter 2 ending: the three friends together, and a teaser line under the heading */
+.end h2 .tease{display:block;margin-top:10px;font-family:var(--mono);font-size:13px;font-weight:600;line-height:1.3;letter-spacing:.1em;color:var(--mustard);text-shadow:none}
+.end .trio{display:none}
+.card.end.ch2{grid-template-areas:"trio trio" "head head" "res res" "acts board"}
+.end.ch2 .trio{display:block;grid-area:trio;width:min(260px,100%);height:auto}
+@media (min-width:600px), (max-height:520px) and (min-width:480px){
+  .card.end.ch2{grid-template-areas:"head board" "res board" "acts board"}
+  .end.ch2 .trio{grid-area:res;justify-self:end;align-self:center;width:150px}
+}
+@media (max-height:520px){
+  .end.ch2 .trio{width:104px}
+  .end h2 .tease{margin-top:5px;font-size:12px}
+}
+@media (max-height:520px) and (max-width:599px){
+  .end.ch2 .trio{display:none}
 }
 
 /* thumb controls */
@@ -394,6 +454,7 @@ body.is-touch.playing .touch{display:flex}
     <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4" height="14" fill="currentColor"/><rect x="12" y="3" width="4" height="14" fill="currentColor"/></svg>
   </button>
 </header>
+<div id="star" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 12.6 7.4 20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z" fill="currentColor"/></svg><span>Star Form</span><u><i></i></u><b id="starT">8.0</b></div>
 
 <div id="banner" aria-live="polite"><b></b><span></span></div>
 
@@ -401,7 +462,7 @@ body.is-touch.playing .touch{display:flex}
   <button class="tog tip" id="bTipTitle" data-tip><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.5 2.9 10.6a4.4 4.4 0 0 1 6.2-6.3l.9.9.9-.9a4.4 4.4 0 0 1 6.2 6.3z" fill="currentColor"/></svg><span><i>Chip in </i><b>$1</b></span></button>
   <div class="card">
     <h1>Comet Canyon</h1>
-    <p class="lede" id="tLede">Zuzu fell out of the night sky. Run him home through three levels and three storm bosses before the sun comes up.</p>
+    <p class="lede" id="tLede">Zuzu fell out of the night sky. Run him home before the sun comes up, then help him save his friends. Five levels, five bosses.</p>
     <p class="lede chal" id="tChal" hidden></p>
     <dl class="keys key-only">
       <dt>Run</dt><dd>Arrow keys or A / D</dd>
@@ -427,6 +488,11 @@ body.is-touch.playing .touch{display:flex}
         <button class="chip" data-lv="1" aria-label="Level 2, Squall Steps">2</button>
         <button class="chip" data-lv="2" aria-label="Level 3, Sunrise Ridge">3</button>
       </div>
+      <div class="jump" id="tJump2" hidden>
+        <span>Chapter 2</span>
+        <button class="chip" data-lv="3" aria-label="Chapter 2, level 4, Crystal Planet">4</button>
+        <button class="chip" data-lv="4" aria-label="Chapter 2, level 5, Pizza World">5</button>
+      </div>
     </div>
     <span class="best" id="tBest"></span>
   </div>
@@ -450,6 +516,7 @@ body.is-touch.playing .touch{display:flex}
 <section class="overlay" id="oEnd" hidden>
   <div class="card end">
     <h2 id="eHead"></h2>
+    <canvas class="trio" id="eTrio" width="520" height="200" role="img" aria-label="Zuzu, Samir and Aron together"></canvas>
     <div class="result">
       <div class="rank" id="eRank" aria-label="Rank">A</div>
       <dl class="stats">
@@ -475,12 +542,7 @@ body.is-touch.playing .touch{display:flex}
     </div>
     <aside class="board" id="board" aria-label="Leaderboard">
       <h3><button id="bWorld" data-s="world" aria-pressed="true" aria-label="World leaderboard">World</button><button data-s="mine" aria-pressed="false" aria-label="Your runs on this device">Mine</button></h3>
-      <div class="b-tabs" id="bTabs">
-        <button data-b="0" aria-pressed="true" aria-label="Level 1, Comet Canyon">1</button>
-        <button data-b="1" aria-pressed="false" aria-label="Level 2, Squall Steps">2</button>
-        <button data-b="2" aria-pressed="false" aria-label="Level 3, Sunrise Ridge">3</button>
-        <button data-b="3" aria-pressed="false" aria-label="Whole run, all three levels">All</button>
-      </div>
+      <div class="b-tabs" id="bTabs"></div>
       <ol class="b-list" id="bList"></ol>
       <button class="b-foot" id="bTag"><span id="bWho"></span><u>Change</u></button>
       <div class="b-pick" id="bPick">
@@ -505,6 +567,13 @@ body.is-touch.playing .touch{display:flex}
         <button class="btn" id="bTagOk">Save tag</button>
       </div>
     </aside>
+  </div>
+</section>
+
+<section class="overlay chat" id="oChat" hidden>
+  <div class="card">
+    <div class="says" id="cSays" aria-live="polite"></div>
+    <div class="chatfoot"><span id="cHint">Tap to go on</span><button class="tog" id="bSkip">Skip</button></div>
   </div>
 </section>
 
@@ -581,13 +650,32 @@ const THEMES = [
   { name:'Sunrise Ridge',
     sky0:['#2b2558','#3d2a5e','#5a2f60','#8a3b5c','#c4495a','#e8663f'], sky1:['#3d3c80','#6b4c88','#b25c7c','#ee7a5c','#ff9a4d','#ffc15e'],
     far:['#7a3a66','#c05a62'], mid:['#4a2458','#7a3458'], deep:'#22102e', dot:'#3a1c44', strata:'#6b2f5b', rim:'#ffc2a8', slab:'#5a2a5c',
-    shape:2, star:[.4,0], moon:false, sun:true }
+    shape:2, star:[.4,0], moon:false, sun:true },
+  // Chapter 2
+  { name:'Crystal Planet',
+    sky0:['#0b1034','#0f1846','#14245a','#1a336e','#23487e','#2f6090'], sky1:['#181250','#261a66','#3a257c','#543490','#7246a2','#9860b0'],
+    far:['#2a4c88','#66489e'], mid:['#182c62','#3a2874'], deep:'#0a0f2e', dot:'#172158', strata:'#3c5cae', rim:'#a8f0ff', slab:'#2a3c88',
+    shape:3, star:[1,.8], moon:true, sun:false, decor:1 },
+  { name:'Pizza World',
+    sky0:['#2e1430','#4a1a34','#6e2436','#983234','#c24a30','#e07636'], sky1:['#3a1632','#5c1e36','#862c36','#b03e32','#d65e30','#f0943e'],
+    far:['#8e3428','#b24c2a'], mid:['#5e2020','#7c2c22'], deep:'#3a1a12', dot:'#592616', strata:'#d9482b', rim:'#ffd257', slab:'#8a4a22',
+    shape:4, star:[.5,.3], moon:false, sun:false, pie:true, decor:2 }
 ];
 const BOSS = [null,
   { name:'Old Grumble',   hp:4, hint:'Jump the shockwaves. Stomp his head.', done:'Storm broken' },
   { name:'Madame Squall', hp:5, hint:'Ride a vent and land on her.',         done:'Storm broken' },
-  { name:'Umbra',         hp:5, hint:'Blaze straight through.',              done:'The night is over' }
+  { name:'Umbra',         hp:5, hint:'Blaze straight through.',              done:'The night is over' },
+  // Chapter 2: twice Umbra's hit points, and each holds a friend
+  { name:'The Crystal Robot', hp:10, hint:'Dodge the lasers. Stomp its head when it powers down.', done:'Samir is free' },
+  { name:'The Big Gorilla',   hp:10, hint:'Watch the shadow. Stomp its head when it is worn out.', done:'Aron is free' }
 ];
+/* The friends. Each has his own colour from the palette, used for his body and his chat bubbles. */
+const PALS=[{name:'Zuzu',c:COL.persimmon,f:COL.mustard},{name:'Samir',c:COL.mint,f:COL.paper},{name:'Aron',c:COL.mustard,f:COL.persimmon}];
+/* Rescue chats, by level: [who, line, flag]. flag adds the drawn Jamaican flag after the line. */
+const TALK={
+  3:[[0,'Samir! You okay?'],[1,'Zuzu! That robot froze me in a crystal!'],[0,'Not anymore. Aron\'s next.'],[1,'Let\'s go! And after this, let\'s go to Jamaica',1]],
+  4:[[0,'Aron! We\'re here!'],[2,'That gorilla almost smooshed me flat!'],[1,'We got you. Now... Jamaica?',1],[2,'JAMAICA!']]
+};
 
 /* ---------- small helpers ---------- */
 const clamp = (v,a,b) => v<a?a:v>b?b:v;
@@ -601,6 +689,7 @@ function fmtTime(t){ const m=Math.floor(t/60), s=t-m*60; return m+':'+(s<10?'0':
 /* ---------- physics constants (world px, seconds) ---------- */
 const R=15, G=2000, ACC=560, BRAKE=2400, FRIC=460, RUN=520, MAXS=1100, SLOPE=900, DRAG=70;
 const JUMP=700, JCUT=260, AIRACC=720, BLAZE=800, STEEP=2.1, TOL=1.0, STEP=1/120;
+const STAR=8, STAR_RUN=760;                     // Star Form: how long it lasts, and Zuzu's running speed while it does
 
 /* ---------- terrain lookup ---------- */
 let PTS = [];
@@ -624,7 +713,7 @@ function groundAng(x){ const i=seg(x), a=PTS[i], b=PTS[i+1]; if(b[2]) return 0; 
 // Terrain calls return the x where that piece starts, so props can be placed relative to it.
 function makeLevel(idx,par,script){
   const pts=[[-700,0]]; let X=-700, Y=0;
-  const d={sparks:[],plats:[],en:[],thorns:[],vents:[],gates:[],lanterns:[],arena:null,finish:0};
+  const d={sparks:[],plats:[],en:[],thorns:[],vents:[],gates:[],lanterns:[],gems:[],arena:null,finish:0};
   const to=(x,y,gap)=>{ pts.push(gap?[x,y,1]:[x,y]); X=x; Y=y; };
   const row=(x0,x1,ref,up,n)=>{ for(let i=0;i<n;i++) d.sparks.push({x:lerp(x0,x1,n===1?.5:i/(n-1)),ref,up}); };
   const b={
@@ -644,8 +733,10 @@ function makeLevel(idx,par,script){
     vent(x){ d.vents.push({x}); },
     gate(x,dir){ d.gates.push({x,dir:dir||1}); },
     lantern(x){ d.lanterns.push({x}); },
+    gem(x,up){ d.gems.push({x,up}); },
     arena(kind){ const x0=X;
       if(kind===3){ b.curve(420,220); b.flat(60); b.curve(420,-220); b.gate(x0+60,1); b.gate(X-60,-1); }
+      else if(kind>3){ b.flat(960); d.gems.push({x:x0+300,up:96,arena:true}); }       // a wider floor, with a Star Form gem a jump up
       else{ b.flat(720); if(kind===2){ b.vent(x0+170); b.vent(X-170); } }
       d.arena={kind,x0,x1:X,cp:d.lanterns.length-1}; },
     finish(x){ d.finish=x; }
@@ -664,10 +755,53 @@ function makeLevel(idx,par,script){
     vents:d.vents.map(v=>({x:v.x,y:gy(v.x),t:0})),
     gates:d.gates.map(g=>({x:g.x,y:gy(g.x),dir:g.dir,cool:0})),
     lanterns:d.lanterns.map(l=>({x:l.x,y:gy(l.x),lit:false})),
+    gems:d.gems.map(m=>({x:m.x,y:gy(m.x)-m.up,arena:!!m.arena,got:false})),
     arena:d.arena,
     finish:{x:d.finish,y:gy(d.finish)}
   };
   return Lv;
+}
+
+/* Course pieces for Chapter 2. Each is a stretch that Chapter 1 lays out by hand (a ramp over a gap, a slab stair,
+   a trench with a vent...), wrapped up so the two long levels can be laid out by name. */
+function pieces(b){
+  const {flat,line,curve,bump,pit,trail,arc,row,plat,walker,hover,shower,thorn,vent,gate,lantern,gem}=b; let a,c,e;
+  const cr={crumble:true};
+  const k={
+    rest(n){ a=flat(n||560); lantern(a+210); },
+    rollers(n,amp,foes){ for(let i=0;i<n;i++){ a=bump(600,amp); if(foes&&!(i&1)) walker(a+240,a+360); else trail(a+90,a+510,60); } },
+    dip(n,amp){ a=bump(n,-amp); trail(a+90,a+n-80,62); },
+    hop(w,foe){ a=pit(w); arc(a+30,a+w-30,a-4,60,50,4); c=flat(250); if(foe) hover(c+125,124,30); },
+    slide(n,dy){ a=curve(n,dy); gate(a+30); trail(a+200,a+n-40,72); },                 // a tail-wind drop
+    ramp(w,dy){ flat(140); line(220,-100); a=pit(w,dy); arc(a+20,a+w-10,a-4,80,70,6); },
+    leap(){ flat(120); line(260,-120); a=pit(620,80); plat(a+260,120,-60,0,{ref:a-4,crumble:true}); plat(a+440,120,-60,0,{ref:a-4,crumble:true}); arc(a+30,a+600,a-4,70,120,9); },
+    climb(n,dy,rain){ a=curve(n,-dy); trail(a+120,a+n-100,68); walker(a+n*.4,a+n*.4+220); if(rain) shower(a+n*.75,150); },
+    // the high pieces (stair, road, garden) end with room to land, so a leap off the top never carries into the next gap
+    stair(top){ a=flat(1500); plat(a+180,150,92,3); plat(a+400,150,180,3); plat(a+620,320,262,6,top);
+      thorn(a+410,a+760); walker(a+480,a+700); hover(a+1040,110,26); row(a+980,a+1100,a+980,34,3); },
+    road(rain){ a=flat(1800); vent(a+160); row(a+166,a+196,a+160,170,3);               // vent up to a high road; thorns below
+      plat(a+300,200,290,4); plat(a+590,120,290,0,{mx:60,per:2.8}); plat(a+860,220,290,4); arc(a+1100,a+1260,a+1100,60,170,4);
+      thorn(a+430,a+770,a+1060); if(rain) shower(a+610,150); walker(a+830,a+1000); },
+    garden(){ a=flat(1600); thorn(a+280,a+320,a+640,a+680,a+1000,a+1040); vent(a+140); row(a+146,a+176,a+140,170,3);
+      plat(a+250,190,290,3); plat(a+510,120,290,2,cr); plat(a+700,190,290,3); plat(a+960,120,290,2,cr); plat(a+1130,150,250,3);
+      shower(a+470,135); shower(a+840,135); },
+    drift(){ a=pit(440); plat(a+160,120,0,0,{ref:a-4,mx:110,per:4.2}); arc(a+70,a+370,a-4,64,36,5); },   // a drifting slab over a gap too wide to jump
+    lift(){ a=pit(520,-140); plat(a+195,130,70,0,{ref:a-4,my:80,per:3.6}); row(a+230,a+290,a-4,200,2); },   // a lift up to a higher ledge
+    crumble(n){ a=pit(40+n*180,-n*15); for(let i=0;i<n;i++) plat(a+70+i*180,110,[10,40,70,90][i],i<n-1?2:1,{ref:a-4,crumble:true}); },
+    trench(){ flat(120); line(240,-110); a=line(24,300); e=flat(380); thorn(e+140); vent(e+292); row(e+40,e+84,e+40,34,2);
+      line(24,-240); c=flat(580); arc(a+30,c-10,a-4,60,110,8); },
+    // the Star Form gem, then a crowded stretch to tear through while it lasts. No gaps here: Star Form does not save Zuzu from a fall.
+    starRun(){ a=flat(380); lantern(a+80); gem(a+250,34);
+      a=bump(600,70); walker(a+160,a+300); walker(a+340,a+480); trail(a+60,a+540,60);
+      a=flat(1000); thorn(a+160,a+200,a+480,a+520,a+800,a+840); trail(a+60,a+960,75); shower(a+340,150); shower(a+660,150);
+      a=bump(700,-90); walker(a+200,a+330); walker(a+380,a+520); trail(a+80,a+620,60);
+      a=curve(800,220); thorn(a+300,a+520); walker(a+600,a+740); trail(a+60,a+760,70);
+      a=flat(700); walker(a+100,a+260); thorn(a+340,a+380); walker(a+440,a+620); trail(a+60,a+660,60); },
+    // the run-in, a lantern, the arena and the way out
+    boss(kind){ a=curve(700,200); gate(a+30); trail(a+120,a+640,60); a=flat(480); lantern(a+170); b.arena(kind);
+      a=flat(900); b.finish(a+440); trail(a+90,a+360,60); flat(800); }
+  };
+  return k;
 }
 
 const LEVELS = [
@@ -876,6 +1010,53 @@ const LEVELS = [
     b.arena(3);
     a=flat(1000); b.finish(a+540); trail(a+100,a+460,60);
     flat(900);
+  }),
+
+  /* Chapter 2. Each level is about two and a half times as long as a Chapter 1 level. */
+
+  /* 4 · Crystal Planet: glassy slabs, crumbling stairs and lifts. Boss: the Crystal Robot. Friend to save: Samir. */
+  makeLevel(3,[240,312,445],b=>{
+    const k=pieces(b), {flat,trail,row,walker,shower}=b; let a;
+    flat(700); flat(780); trail(320,720);
+    k.rollers(3,75); k.hop(240); k.slide(900,280); k.ramp(240,30); k.rest();
+    k.stair(); k.crumble(4); k.rest();
+    k.climb(900,300); k.rest(); k.slide(1100,460); k.trench(); k.rest();
+    k.drift(); k.rest(); k.road(); k.rollers(2,85,true);
+    k.lift(); a=flat(440); shower(a+220,150); row(a+160,a+280,a+160,34,3); k.hop(260); k.rest();
+    k.dip(760,120); k.stair(); k.slide(1000,360); k.ramp(340,50); k.rest();
+    k.starRun(); k.rest();
+    k.crumble(3); a=flat(520); walker(a+200,a+440); k.garden(); k.climb(900,280,true); k.rest();
+    k.slide(1400,560); k.leap(); k.rest(600);
+    k.rollers(3,80,true); k.hop(220,true); k.hop(240); k.drift(); k.rest();
+    k.road(true); k.lift(); flat(480); k.dip(800,130); k.stair({crumble:true}); k.rest();
+    k.slide(1000,400); k.trench(); k.rest(); k.climb(900,300); k.rest();
+    k.garden(); k.crumble(4); a=flat(520); walker(a+200,a+440); k.rollers(2,85); k.slide(900,300); k.ramp(300,40); k.rest();
+    k.drift(); flat(420); k.drift(); k.rest(); k.road(); k.hop(220); k.hop(240,true); k.hop(260); k.rest();
+    k.climb(1000,340,true); k.rest(); k.slide(1400,560); k.leap(); k.rest(600);
+    k.lift(); a=flat(440); shower(a+220,150); row(a+160,a+280,a+160,34,3); k.rollers(2,80,true);
+    k.boss(4);
+  }),
+
+  /* 5 · Pizza World: cheesy rollers, saucy drops and crumbling crust. Boss: the Big Gorilla. Friend to save: Aron. */
+  makeLevel(4,[240,312,445],b=>{
+    const k=pieces(b), {flat,trail,row,walker,shower}=b; let a;
+    flat(700); flat(780); trail(320,720);
+    k.dip(640,90); k.rollers(2,70,true); k.hop(220); k.hop(260,true); k.rest();
+    k.road(true); k.slide(1000,340); k.ramp(300,40); k.rest();
+    k.garden(); k.drift(); k.rest(); k.climb(900,280); k.rest();
+    k.slide(1200,420); k.trench(); k.rest(); k.crumble(3); a=flat(520); walker(a+200,a+440);
+    k.rollers(3,85,true); k.lift(); a=flat(440); shower(a+220,150); row(a+160,a+280,a+160,34,3); k.stair(); k.rest();
+    k.slide(1400,560); k.leap(); k.rest(600); k.dip(800,130); k.hop(240); k.hop(280); k.rest();
+    k.starRun(); k.rest();
+    k.climb(1000,320,true); k.rest(); k.road(); k.drift(); flat(420); k.drift(); k.rest();
+    k.crumble(4); a=flat(520); walker(a+200,a+440); k.garden(); k.slide(900,300); k.ramp(340,50); k.rest();
+    k.rollers(2,80); k.stair({crumble:true}); k.lift(); flat(480); k.hop(240,true); k.rest();
+    k.slide(1100,460); k.trench(); k.rest(); k.climb(900,300); k.rest();
+    k.road(true); k.dip(760,120); k.rollers(3,75,true); k.drift(); k.rest();
+    k.slide(1400,560); k.leap(); k.rest(600); k.garden(); k.crumble(3); a=flat(520); walker(a+200,a+440); k.rest();
+    k.hop(220); k.hop(260,true); k.lift(); a=flat(440); shower(a+220,150); row(a+160,a+280,a+160,34,3); k.climb(900,280,true); k.rest();
+    k.rollers(2,85,true);
+    k.boss(5);
   })
 ];
 
@@ -887,38 +1068,43 @@ let T=0, runT=0, deadT=0, finT=0, shake=0, comboT=0, combo=0, bannerT=0;
 let got=0, pops=0, falls=0, cp=-1;
 let boss=null, fight=false, minX=20, maxX=L.end-60;
 const shots=[];
-let chain=[];                 // level times for a run played straight through from level 1
-let unlocked=1; const best=[null,null,null];
+let chain=[];                 // {t, g, n}: time, sparks got and sparks there, for each level of a chapter played straight through from its first level
+let unlocked=1; const best=[null,null,null,null,null];
 const hero={x:L.startX,y:0,vx:0,vy:0,gsp:0,spd:0,grounded:true,plat:null,face:1,inv:0,glow:3,jbuf:0,coy:0,jumping:false,
-  squash:0,hurtLock:0,safeY:0,walk:0,hidden:false};
+  squash:0,hurtLock:0,safeY:0,walk:0,hidden:false,star:0};
 const tail=[]; let tailTick=0;
 const parts=[];
+const path=[];                // where Zuzu has just been: the friends he has saved run along it behind him
+let freed=false, talkWait=false, joinT=0; const joinAt={x:0,y:0};
 const cam={x:0,y:0}; let camY0=0;
 let W=0,H=0,DPR=1,SC=1,VW=720,VH=400,ANCH=.64;
 const anch=()=>state==='title'?(VW<600?.2:.34):ANCH;
 
 try{
-  const u=parseInt(localStorage.getItem('comet-canyon-unlocked'),10); if(u>=1&&u<=3) unlocked=u;
-  for(let i=0;i<3;i++){ const v=parseFloat(localStorage.getItem('comet-canyon-best-'+i)); if(v>0) best[i]=v; }
+  const u=parseInt(localStorage.getItem('comet-canyon-unlocked'),10); if(u>=1&&u<=5) unlocked=u;
+  for(let i=0;i<5;i++){ const v=parseFloat(localStorage.getItem('comet-canyon-best-'+i)); if(v>0) best[i]=v; }
 }catch(e){}
+if(best[2]!=null&&unlocked<4) unlocked=4;      // finished Chapter 1 before Chapter 2 existed
 function save(k,v){ try{ localStorage.setItem(k,String(v)); }catch(e){} }
 
-/* ---------- leaderboard: the ten fastest runs per level and for the whole run, kept on this device ---------- */
+/* ---------- leaderboard: the ten fastest runs per level and for the whole run, kept on this device ----------
+   Boards: 0, 1, 2 = levels 1 to 3, 3 = the whole Chapter 1 run, 4, 5 = levels 4 and 5, 6 = the Chapter 2 run. */
+const NB=7, blank=()=>new Array(NB).fill(null), boardOf=i=>i<3?i:i+1;
 const BOARD_KEY='comet-canyon-board', isTag=s=>typeof s==='string'&&/^[A-Z]{3}$/.test(s);
-const board={tag:null,rows:[[],[],[],[]],view:0,now:[null,null,null,null]};
+const board={tag:null,rows:blank().map(()=>[]),view:0,now:blank()};
 (()=>{
   let saved=null;
   try{ saved=JSON.parse(localStorage.getItem(BOARD_KEY)||'null'); }catch(e){}
   if(saved&&typeof saved==='object'){
     if(isTag(saved.tag)) board.tag=saved.tag;
-    if(Array.isArray(saved.rows)) for(let i=0;i<4;i++){
+    if(Array.isArray(saved.rows)) for(let i=0;i<NB;i++){
       const src=Array.isArray(saved.rows[i])?saved.rows[i]:[];
       board.rows[i]=src.filter(r=>r&&typeof r.t==='number'&&isFinite(r.t)&&r.t>0)
         .map(r=>({n:isTag(r.n)?r.n:null,t:r.t})).sort((a,b)=>a.t-b.t).slice(0,10);
     }
   }
   // best times from before the leaderboard existed still count
-  for(let i=0;i<3;i++) if(!board.rows[i].length&&best[i]!=null) board.rows[i].push({n:null,t:best[i]});
+  for(let i=0;i<5;i++){ const r=board.rows[boardOf(i)]; if(!r.length&&best[i]!=null) r.push({n:null,t:best[i]}); }
 })();
 function saveBoard(){ save(BOARD_KEY,JSON.stringify({tag:board.tag,rows:board.rows})); }
 function boardAdd(i,t){
@@ -932,7 +1118,7 @@ function boardAdd(i,t){
    Bump SCORE_SEASON (here and SEASONS in src/worker.js) whenever level layouts change, so old times do not mix with new ones.
    If the server cannot be reached the panel quietly shows this device's runs instead. */
 const SCORE_SEASON=2;
-const world={ok:false,rows:[[],[],[],[]],now:[null,null,null,null],queue:[],busy:false,blocked:false};
+const world={ok:false,rows:blank().map(()=>[]),now:blank(),queue:[],busy:false,blocked:false};
 board.scope='world';
 async function api(path,opts){
   const r=await fetch('/api/'+path,opts), d=await r.json().catch(()=>({}));
@@ -941,8 +1127,8 @@ async function api(path,opts){
 }
 const postJSON=o=>({method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)});
 function worldTake(boards){
-  if(!Array.isArray(boards)||boards.length!==4) return;
-  world.rows=boards.map(l=>(Array.isArray(l)?l:[]).map(r=>({n:r.tag,t:r.ms/1000}))); world.ok=true;
+  if(!Array.isArray(boards)||boards.length<4) return;
+  world.rows=blank().map((_,i)=>(Array.isArray(boards[i])?boards[i]:[]).map(r=>({n:r.tag,t:r.ms/1000}))); world.ok=true;
 }
 async function worldLoad(){
   try{ worldTake((await api('scores?season='+SCORE_SEASON)).boards); }catch(e){ world.ok=false; }
@@ -1020,7 +1206,11 @@ const sfx={
   bossIn(){ tone(110,.5,'sawtooth',.3,70); tone(165,.5,'sawtooth',.22,105,.08); },
   bossHit(){ tone(200,.12,'square',.4,420); tone(520,.18,'square',.35,260,.1); },
   bossDie(){ [784,659,523,392,262].forEach((f,i)=>tone(f,.2,'square',.3,f*.7,i*.12)); hiss(.9,.3); },
-  tick(){ tone(700,.04,'square',.18); }
+  tick(){ tone(700,.04,'square',.18); },
+  star(){ [523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.14,'triangle',.5,null,i*.06)); tone(2093,.45,'triangle',.3,null,.36); },
+  starEnd(){ tone(880,.3,'triangle',.35,330); },
+  leap(){ tone(130,.28,'square',.28,330); },
+  free(){ hiss(.3,.25); [659,784,988,1319].forEach((f,i)=>tone(f,.2,'triangle',.5,null,i*.09)); }
 };
 
 /* ---------- music: a small step sequencer with one original theme per place ----------
@@ -1108,6 +1298,44 @@ const SONGS={
     'b5 . d6 . g6 . d6 . b5 . d6 . g6 - - .',
     'e6 - - d6 c6 - - g5 c6 - - d6 e6 - - -',
     'd6 - - - b5 - g5 - d5 . g5 . b5 . d6 .']}),
+  /* level 4, Crystal Planet: bright and glassy, falling like light through a prism */
+  lv3:makeSong({bpm:136,wave:'triangle',lv:1.15,echo:.4,up:12,chords:'Em Em C C G G D D Em Em C C Am Am B B',
+    bass:'r...R...r..rR...',arp:'0.2.4.2.3.2.4.2.',drums:'k...h.h.s...h.hh',lead:[
+    'b5 . . g5 . . e5 . b5 . . g5 . . e5 .',
+    'b5 . . g5 . . e5 . f#5 - g5 - a5 - - .',
+    'c6 . . g5 . . e5 . c6 . . g5 . . e5 .',
+    'c6 . . g5 . . e5 . d5 - e5 - g5 - - .',
+    'd6 . . b5 . . g5 . d6 . . b5 . . g5 .',
+    'd6 . . b5 . . g5 . a5 - b5 - d6 - - .',
+    'a5 . . f#5 . . d5 . a5 . . f#5 . . d5 .',
+    'a5 - f#5 - d5 - f#5 - a5 - - - . . b5 a5',
+    'g5 - - - e5 - b5 - - - g5 - e5 - - -',
+    'g5 - - - b5 - e6 - - - d6 - b5 - - -',
+    'e6 - - - c6 - g5 - - - e5 - g5 - - -',
+    'c6 - - - e6 - g6 - - - e6 - c6 - - .',
+    'a5 . c6 . e6 . c6 . a5 . c6 . e6 - - .',
+    'a5 . c6 . e6 . a6 . g6 - e6 - c6 - a5 -',
+    'b5 . d#6 . f#6 . d#6 . b5 . f#5 . b5 - - .',
+    'b5 - - - d#6 - - - f#6 - - - . . . .']}),
+  /* level 5, Pizza World: a bouncy, cheerful strut */
+  lv4:makeSong({bpm:150,echo:.2,chords:'F F Bb Bb C C F F Dm Dm Bb Bb C C F C',
+    bass:'r..Rr..Rr..Rr.R.',arp:'0.3.2.3.0.3.2.3.',drums:'k.hhs.h.k.hhs.hk',lead:[
+    'f5 . a5 . c6 . a5 . f5 . a5 c6 . a5 . .',
+    'f5 . a5 . c6 . d6 . c6 - a5 - f5 - - .',
+    'bb4 . d5 . f5 . d5 . bb4 . d5 f5 . d5 . .',
+    'bb5 . a5 . g5 . f5 . d5 - f5 - bb5 - - .',
+    'c5 . e5 . g5 . e5 . c5 . e5 g5 . e5 . .',
+    'c6 . bb5 . g5 . e5 . g5 - bb5 - c6 - - .',
+    'a5 . c6 . f6 . c6 . a5 . c6 f6 . c6 . .',
+    'f6 - e6 - d6 - c6 - a5 - - - . . c5 e5',
+    'd5 - - f5 a5 - - d6 - - a5 - f5 - - -',
+    'd5 - - f5 a5 - - c6 - - a5 - f5 - - -',
+    'bb4 - - d5 f5 - - bb5 - - f5 - d5 - - -',
+    'bb5 . bb5 a5 . g5 . f5 - . d5 . f5 . g5 .',
+    'e5 . g5 . c6 . g5 . e5 . g5 . c6 - - .',
+    'e6 . c6 . g5 . e5 . g5 . bb5 . c6 - - .',
+    'f5 a5 c6 f6 . c6 . a5 f5 a5 c6 f6 . c6 . a5',
+    'g5 - e5 - c5 - e5 - g5 - c6 - . . . .']}),
   /* storm bosses: fast and tense */
   boss:makeSong({bpm:172,echo:.18,bv:.27,lv:1.15,chords:'Em Em C D Em Em C B',
     bass:'rrRrrrRrrrRrrrRr',arp:'0.2.0.2.0.2.0.2.',drums:'k.h.s.hkk.h.s.hs',lead:[
@@ -1218,7 +1446,9 @@ function makeBoss(){
   const b={kind:k,max:BOSS[k].hp,hp:BOSS[k].hp,x:cx,y:fy,vx:0,vy:0,r:44,st:'wait',t:0,inv:0,n:0,cd:0,flash:0,sq:0,face:-1,dead:false,fy,tx:cx};
   if(k===1){ b.x=a.x1-170; b.y=fy-40; }
   else if(k===2){ b.r=46; b.y=fy-200; }
-  else { b.r=40; b.y=fy-48; }
+  else if(k===3){ b.r=40; b.y=fy-48; }
+  else if(k===4){ b.x=a.x1-200; b.h=150; b.r=75; b.y=fy-75; }      // h: how tall the robot stands right now
+  else { b.x=a.x1-200; b.r=52; b.y=fy-52; b.lx=b.x; b.air=0; }     // lx: where the gorilla's leap will land
   return b;
 }
 function startFight(){
@@ -1233,7 +1463,15 @@ function hitBoss(b){
   const a=L.arena;
   if(b.kind===1){ b.st='recoil'; b.vy=-430; b.vx=(b.x<hero.x?-1:1)*210; b.n=0; }
   else if(b.kind===2){ b.st='dash'; b.tx=hero.x<(a.x0+a.x1)/2?a.x1-100:a.x0+100; }
-  else b.st='rise';
+  else if(b.kind===3) b.st='rise';
+  else if(b.kind===4){ b.st='dash'; b.tx=hero.x<(a.x0+a.x1)/2?a.x1-110:a.x0+110; }
+  else { b.st='recoil'; b.vy=-620; b.vx=(b.x<hero.x?-1:1)*330; }
+}
+// a Chapter 2 boss is beaten: its prisoner is free, and the chat starts once Zuzu is back on his feet
+function setFree(){
+  const px=L.arena.x0+480, g=groundY(px);
+  freed=true; talkWait=true; joinAt.x=px; joinAt.y=g; joinT=.7; shake=.2; sfx.free();
+  puff(px,g-60,18,TH.rim,260,.7,6); puff(px,g-60,10,COL.paper,180,.6,4);
 }
 function updateBoss(dt){
   const b=boss; if(!b||b.dead) return;
@@ -1241,7 +1479,8 @@ function updateBoss(dt){
   if(b.inv>0) b.inv-=dt; if(b.flash>0) b.flash-=dt; if(b.sq>0) b.sq-=dt;
   if(b.st==='dying'){
     b.t-=dt; if(Math.random()<.45) puff(b.x+(Math.random()-.5)*80,b.y+(Math.random()-.5)*60,2,b.kind===3?COL.plum:COL.cloud,160,.5,7);
-    if(b.t<=0){ b.dead=true; fight=false; minX=20; maxX=L.end-60; banner(BOSS[b.kind].done,li===2?'Run home':'Run for the exit'); }
+    if(b.t<=0){ b.dead=true; fight=false; minX=20; maxX=L.end-60;
+      if(b.kind>3) setFree(); else banner(BOSS[b.kind].done,li===2?'Run home':'Run for the exit'); }
     return;
   }
   const rage=b.max-b.hp;
@@ -1278,7 +1517,7 @@ function updateBoss(dt){
         for(const x of xs) if(x>a.x0+20&&x<a.x1-20) shots.push({type:'strike',style:0,x,t:.8/BOSS_PACE,T0:.8/BOSS_PACE,hit:.22,top:b.y,seed:(x|0)%7});
         sfx.charge(); }
     }
-  }else{                                // Umbra: only a blazing comet gets through
+  }else if(b.kind===3){                 // Umbra: only a blazing comet gets through
     const cx=(a.x0+a.x1)/2, low=b.fy-48, high=b.fy-330;
     if(b.st==='wait'){ b.y=low; if(fight){ b.st='low'; b.t=3.4; } }
     else if(b.st==='low'){ b.t-=dt; b.x=cx+Math.sin(T*1.3)*60; b.y=low+(reduceMotion?0:Math.sin(T*2.4)*5); if(b.t<=0) b.st='rise'; }
@@ -1291,13 +1530,64 @@ function updateBoss(dt){
       if(b.t<=0) b.st='fall';
     }
     else if(b.st==='fall'){ b.y+=300*dt; if(b.y>=low){ b.y=low; b.st='low'; b.t=3.4-rage*.3; } }
+  }else if(b.kind===4){                 // The Crystal Robot: walks after Zuzu firing its eye lasers, then powers down to cool off
+    const p2=b.hp*2<=b.max;             // second half of the fight: three beams at a time, and a laser that sweeps the floor
+    b.h+=clamp((b.st==='cool'?90:150)-b.h,-300*dt,300*dt); b.r=b.h/2; b.y=b.fy-b.r;
+    if(b.st==='wait'){ if(fight){ b.st='track'; b.cd=1.3; b.n=0; } }
+    else if(b.st==='dash'){ b.x+=clamp(b.tx-b.x,-560*dt,560*dt); if(Math.abs(b.tx-b.x)<4){ b.st='track'; b.cd=.8; b.n=0; } }
+    else if(b.st==='track'){
+      const d=h.x-b.x; b.face=d<0?-1:1;
+      if(Math.abs(d)>170) b.x=clamp(b.x+b.face*(70+rage*5)*dt,a.x0+80,a.x1-80);
+      b.cd-=dt;
+      if(b.cd<=0){
+        if(p2&&b.n>=2){ b.st='sweep'; b.t=.8; sfx.charge(); }
+        else{
+          // one beam where Zuzu stands, one where he is heading (or just behind him if he is standing still)
+          const lead=clamp((h.grounded?h.gsp:h.vx)*.45,-200,200);
+          const xs=p2?[h.x,h.x-115,h.x+115]:[h.x,h.x+(Math.abs(lead)>60?lead:b.face*90)];
+          xs.forEach((x,i)=>{ if(x>a.x0+20&&x<a.x1-20) shots.push({type:'strike',style:2,x,t:.7/BOSS_PACE,T0:.7/BOSS_PACE,hit:.2,eye:i&1?1:-1}); });
+          sfx.charge(); b.n++; b.cd=1.05-rage*.03;
+          if(!p2&&b.n>=3){ b.st='hot'; b.t=1; }
+        }
+      }
+    }
+    else if(b.st==='sweep'){ b.t-=dt; if(b.t<=0){ shots.push({type:'wave',style:1,x:b.x+b.face*60,y:b.fy,vx:b.face*430*BOSS_PACE}); sfx.zap(); b.st='hot'; b.t=.9; } }
+    else if(b.st==='hot'){ b.t-=dt; if(b.t<=0){ b.st='cool'; b.t=2-rage*.05; sfx.vent(); } }
+    else if(b.st==='cool'){ b.t-=dt; if(b.t<=0){ b.st='track'; b.cd=.7; b.n=0; } }
+  }else{                                // The Big Gorilla: leaps up and slams down where Zuzu stands. Its shadow shows where.
+    const rest=b.fy-52, p2=b.hp*2<=b.max, AIR=2*760/1700;      // second half of the fight: every slam sends out shockwaves
+    if(b.st==='wait'){ b.y=rest; if(fight){ b.st='squat'; b.t=1; b.n=0; } }
+    else if(b.st==='squat'||b.st==='tired'){
+      b.t-=dt; b.y=rest; b.face=h.x<b.x?-1:1;
+      if(b.t<=0){
+        if(b.st==='tired'){ b.n=0; b.st='squat'; b.t=.45; }      // back on its feet: a crouch before the next leap, so a late stomp still lands
+        else{ b.lx=clamp(h.x,a.x0+70,a.x1-70); b.vy=-760; b.air=0; b.st='leap'; sfx.leap(); }
+      }
+    }else{
+      b.air+=dt; b.vy+=1700*dt; b.y+=b.vy*dt;
+      if(b.st==='leap'){
+        // the landing spot follows Zuzu for the first half of the leap, then it is locked in
+        if(b.air<AIR*.5) b.lx+=clamp(clamp(h.x,a.x0+70,a.x1-70)-b.lx,-220*dt,220*dt);
+        b.x+=clamp((b.lx-b.x)/Math.max(AIR-b.air,dt)*dt,-1000*dt,1000*dt);
+      }else b.x=clamp(b.x+b.vx*dt,a.x0+70,a.x1-70);
+      if(b.y>=rest&&b.vy>0){
+        b.y=rest; b.vy=0; b.sq=.18; shake=.25; sfx.thud(); puff(b.x,b.fy,10,TH.strata,170,.4,5);
+        if(b.st==='leap'){
+          if(Math.abs(h.x-b.x)<74&&h.y>b.fy-70) hurt(b.x);      // smooshed
+          // shockwaves that die out after a short run: a thing to jump if Zuzu is close, gone before the next leap
+          if(p2){ const sp=(300+rage*10)*BOSS_PACE; shots.push({type:'wave',x:b.x-50,y:b.fy,vx:-sp,life:.6},{type:'wave',x:b.x+50,y:b.fy,vx:sp,life:.6}); }
+          b.n++; if(b.n>=3){ b.st='tired'; b.t=2.1-rage*.06; } else { b.st='squat'; b.t=(p2?.85:.5)-rage*.012; }      // a longer breath when there are shockwaves to jump
+        }else{ b.st='squat'; b.t=.7; b.n=0; }
+      }
+    }
   }
 }
 
 /* ---------- run control ---------- */
 function placeHero(x){
   const h=hero; h.x=x; h.y=groundY(x); h.vx=h.vy=h.gsp=h.spd=0; h.grounded=true; h.plat=null; h.face=1; h.glow=3; h.inv=1.2;
-  h.jbuf=h.coy=0; h.jumping=false; h.hurtLock=0; h.safeY=h.y; h.hidden=false; h.squash=0; tail.length=0;
+  h.jbuf=h.coy=0; h.jumping=false; h.hurtLock=0; h.safeY=h.y; h.hidden=false; h.squash=0; h.star=0; tail.length=0;
+  path.length=0; for(let j=30;j>=0;j--){ const g=groundY(x-j*6); path.push({x:x-j*6,y:isFinite(g)&&Math.abs(g-h.y)<60?g:h.y,g:true}); }
 }
 function snapCam(){ cam.x=camTargetX(); cam.y=camTargetY(); }
 function loadLevel(i){ li=i; L=LEVELS[i]; TH=THEMES[i]; PTS=L.pts; segCache=0; el.total.textContent='/'+L.sparks.length; }
@@ -1307,6 +1597,7 @@ function resetWorld(){
   L.lanterns.forEach(l=>l.lit=false);
   L.gates.forEach(g=>g.cool=0);
   L.vents.forEach(v=>v.t=0);
+  L.gems.forEach(m=>m.got=false); freed=false; talkWait=false; joinT=0;
   L.plats.forEach(p=>{ p.ct=0; p.falling=false; p.x=p.px=p.x0; p.y=p.py=p.y0; p.dx=p.dy=0; });
   got=0; pops=0; falls=0; cp=-1; runT=0; combo=0; parts.length=0; shots.length=0;
   boss=makeBoss(); fight=false; minX=20; maxX=L.end-60;
@@ -1314,12 +1605,13 @@ function resetWorld(){
 function startLevel(i){
   closePick(false); closeTip();
   loadLevel(i); state='play'; resetWorld(); placeHero(L.startX); snapCam(); camY0=cam.y;
-  showOnly(null); syncChrome(); banner(TH.name,'Level '+(i+1)+' of 3');
+  showOnly(null); syncChrome(); banner(TH.name,i<3?'Level '+(i+1)+' of 3':'Chapter 2 \u00b7 Level '+(i+1));
 }
 function startGame(){ chain=[]; startLevel(0); }
 function respawn(){
   if(boss&&!boss.dead) boss=makeBoss();
   fight=false; minX=20; maxX=L.end-60; shots.length=0;
+  L.gems.forEach(m=>m.got=false);                 // the gems come back, so a fall never costs Zuzu his Star Form
   placeHero(cp>=0?L.lanterns[cp].x:L.startX); state='play';
 }
 function die(){
@@ -1328,7 +1620,7 @@ function die(){
   puff(hero.x,hero.y-R,16,COL.persimmon,260,.7,6); puff(hero.x,hero.y-R,10,COL.mustard,180,.6,4);
 }
 function hurt(srcX){
-  const h=hero; if(h.inv>0||state!=='play') return;
+  const h=hero; if(h.inv>0||h.star>0||state!=='play') return;
   h.glow--; shake=.25;
   if(h.glow<=0){ die(); return; }
   sfx.hurt(); h.inv=1.6; h.hurtLock=.35; h.grounded=false; h.plat=null; h.jumping=false;
@@ -1339,12 +1631,13 @@ function popEnemy(e){ e.alive=false; pops++; sfx.pop(); puff(e.x,e.y,12,COL.clou
 function finishRun(){
   state='finish'; finT=1.4; sfx.finish();
   if(best[li]==null||runT<best[li]){ best[li]=runT; save('comet-canyon-best-'+li,runT); }
-  if(chain.length>=li){ chain[li]=runT; chain.length=li+1; }
-  if(li<2&&unlocked<li+2){ unlocked=li+2; save('comet-canyon-unlocked',unlocked); }
+  const k=li>2?li-3:li;                           // place in its chapter
+  if(chain.length>=k){ chain[k]={t:runT,g:got,n:L.sparks.length}; chain.length=k+1; }
+  if(li<4&&unlocked<li+2){ unlocked=li+2; save('comet-canyon-unlocked',unlocked); }
   puff(L.finish.x,L.finish.y-80,24,COL.mustard,300,.9,5);
 }
-function rankFor(t,share){
-  const p=L.par;
+function rankFor(t,share,p){
+  p=p||L.par;
   if(t<=p[0]&&share>=.6) return 'S';
   if(t<=p[1]) return 'A';
   if(t<=p[2]) return 'B';
@@ -1380,6 +1673,7 @@ function step(dt){
   for(const v of L.vents) if(v.t>0) v.t-=dt;
   for(const g of L.gates) if(g.cool>0) g.cool-=dt;
   if(shake>0) shake-=dt;
+  if(joinT>0) joinT-=dt;
 
   if(state==='dead'){ deadT-=dt; if(deadT<=0) respawn(); return; }
   if(state!=='play'&&state!=='finish') return;
@@ -1388,9 +1682,9 @@ function step(dt){
   if(state==='play'){
     updateBoss(dt);
     for(let i=shots.length-1;i>=0;i--){ const s=shots[i];
-      if(s.type==='wave'){ s.x+=s.vx*dt; if(s.x<L.arena.x0+12||s.x>L.arena.x1-12) shots.splice(i,1); }
+      if(s.type==='wave'){ s.x+=s.vx*dt; if(s.x<L.arena.x0+12||s.x>L.arena.x1-12||(s.life!=null&&(s.life-=dt)<=0)) shots.splice(i,1); }
       else if(s.type==='strike'){
-        if(s.t>0){ s.t-=dt; if(s.t<=0){ sfx.zap(); if(s.style===1) puff(s.x,groundY(s.x)-6,8,COL.persimmon,200,.35,4); } }
+        if(s.t>0){ s.t-=dt; if(s.t<=0){ sfx.zap(); if(s.style) puff(s.x,groundY(s.x)-6,8,COL.persimmon,200,.35,4); } }
         else{ s.hit-=dt; if(s.hit<=0) shots.splice(i,1); }
       }else{
         s.vy+=700*dt; s.y+=s.vy*dt; s.life-=dt; const g=groundY(s.x);
@@ -1404,6 +1698,10 @@ function step(dt){
   if(state==='finish'){ finT-=dt; if(finT<=0){ state='results'; showResults(); return; } }
   if(h.inv>0) h.inv-=dt; if(h.squash>0) h.squash-=dt; if(h.hurtLock>0) h.hurtLock-=dt;
   h.jbuf-=dt; h.coy-=dt; comboT-=dt; if(comboT<=0) combo=0;
+  if(h.star>0){ const was=h.star; h.star-=dt;
+    if(h.star<=0){ h.star=0; h.inv=Math.max(h.inv,1.2); sfx.starEnd(); }      // a moment's grace to get clear of whatever he was running through
+    else if(h.star<2&&Math.floor(was*4)!==Math.floor(h.star*4)) sfx.tick(); }
+  const run=h.star>0?STAR_RUN:RUN, acc=h.star>0?ACC*1.7:ACC;
 
   let dir = state==='finish' ? 1 : (input.right?1:0)-(input.left?1:0);
   if(h.hurtLock>0) dir=0;
@@ -1424,11 +1722,11 @@ function step(dt){
     const ang=h.plat?0:groundAng(h.x);
     if(dir){
       if(h.gsp*dir<0) h.gsp+=dir*BRAKE*dt;
-      else if(h.gsp*dir<RUN) h.gsp=dir*Math.min(RUN,h.gsp*dir+ACC*dt);
+      else if(h.gsp*dir<run) h.gsp=dir*Math.min(run,h.gsp*dir+acc*dt);
       h.face=dir;
     }else{ const f=FRIC*dt; h.gsp=Math.abs(h.gsp)<=f?0:h.gsp-Math.sign(h.gsp)*f; }
     h.gsp+=SLOPE*Math.sin(ang)*dt;
-    if(Math.abs(h.gsp)>RUN) h.gsp-=Math.sign(h.gsp)*DRAG*dt;
+    if(Math.abs(h.gsp)>run) h.gsp-=Math.sign(h.gsp)*DRAG*dt;
     h.gsp=clamp(h.gsp,-MAXS,MAXS);
     h.walk+=Math.abs(h.gsp)*dt/13;
 
@@ -1460,7 +1758,7 @@ function step(dt){
     }
   }else{
     h.vy=Math.min(h.vy+G*dt,1400);
-    if(dir){ if(h.vx*dir<RUN) h.vx+=dir*AIRACC*dt; h.face=dir; }
+    if(dir){ if(h.vx*dir<run) h.vx+=dir*AIRACC*dt; h.face=dir; }
     if(h.jumping&&!jumpHeld&&h.vy<-JCUT) h.vy=-JCUT;
     let nx=h.x+h.vx*dt, ny=h.y+h.vy*dt;
     if(nx<minX){ nx=minX; h.vx=0; }
@@ -1507,6 +1805,8 @@ function step(dt){
   const blaze=h.spd>=BLAZE;
   if(++tailTick%2===0){ tail.push({x:h.x,y:h.y}); if(tail.length>26) tail.shift(); }
   if(blaze&&tailTick%6===0) parts.push({x:h.x-h.face*8,y:h.y-R+(Math.random()-.5)*14,vx:-h.face*60,vy:-40,life:.35,max:.35,size:3,color:COL.paper});
+  if(h.star>0&&tailTick%5===0) parts.push({x:h.x-h.face*10,y:h.y-R+(Math.random()-.5)*24,vx:-h.face*40,vy:-90,life:.5,max:.5,size:7,color:tailTick%10?COL.mustard:COL.mint,star:true});
+  { const lp=path[path.length-1]; if(!lp||Math.abs(h.x-lp.x)+Math.abs(h.y-lp.y)>=6){ path.push({x:h.x,y:h.y,g:h.grounded}); if(path.length>40) path.shift(); } }
 
   if(state!=='play') return;
   const cx=h.x, cy=h.y-R;
@@ -1516,6 +1816,12 @@ function step(dt){
     if(s.got) continue; const dx=s.x-cx; if(dx>40) break; if(dx<-40) continue;
     const dy=s.y-cy; if(dx*dx+dy*dy<27*27){ s.got=true; got++; combo=comboT>0?combo+1:0; comboT=.7; sfx.spark(combo);
       puff(s.x,s.y,4,COL.mustard,120,.3,3); }
+  }
+  // Star Form gems
+  for(const m of L.gems){
+    if(m.got) continue; const dx=m.x-cx, dy=m.y-cy;
+    if(dx*dx+dy*dy<30*30){ m.got=true; h.star=STAR; sfx.star(); banner('Star Form',fight?'Run into the boss!':'Faster, and nothing can hurt him');
+      puff(m.x,m.y,14,COL.mint,240,.6,5); puff(m.x,m.y,10,COL.mustard,180,.5,4); }
   }
   // vents
   for(const v of L.vents){
@@ -1537,7 +1843,7 @@ function step(dt){
   // Drizzles
   for(const e of L.enemies){ if(!e.alive) continue;
     const dx=cx-e.x, dy=cy-e.y; if(dx*dx+dy*dy>=30*30) continue;
-    if(blaze) popEnemy(e);
+    if(blaze||h.star>0) popEnemy(e);
     else if(!h.grounded&&h.vy>0&&cy<e.y-2){ popEnemy(e); h.vy=jumpHeld?-760:-480; h.jumping=false; }
     else hurt(e.x);
   }
@@ -1549,14 +1855,21 @@ function step(dt){
   if(b&&!b.dead){
     if(!fight&&b.st==='wait'&&h.x>=L.arena.x0+70) startFight();
     if(b.st!=='dying'&&b.inv<=0){
-      const dx=cx-b.x, dy=cy-b.y;
+      const dx=cx-b.x, dy=cy-b.y, star=h.star>0&&b.kind>3;      // in Star Form a touch hurts a Chapter 2 boss
       if(b.kind===2){
         if(!h.grounded&&h.vy>0&&Math.abs(dx)<58&&h.y>b.y-36&&h.y<b.y+8){ hitBoss(b); h.vy=jumpHeld?-760:-480; h.jumping=false; }
+      }else if(b.kind===4){             // the robot is a tall box: its head is the only soft spot
+        if(Math.abs(dx)<50+R-6&&cy>b.fy-b.h-R+6){
+          if(star){ hitBoss(b); b.inv=1.5; }
+          else if(!h.grounded&&h.vy>0&&cy<b.fy-b.h+10){ hitBoss(b); h.vy=jumpHeld?-760:-520; h.jumping=false; }
+          else hurt(b.x);
+        }
       }else{
         const rr=b.r+R-6;
         if(dx*dx+dy*dy<rr*rr){
-          if(blaze) hitBoss(b);
-          else if(b.kind===1&&!h.grounded&&h.vy>0&&cy<b.y-b.r*.35){ hitBoss(b); h.vy=jumpHeld?-760:-520; h.jumping=false; }
+          if(star){ hitBoss(b); b.inv=1.5; }
+          else if(blaze&&b.kind<4) hitBoss(b);
+          else if((b.kind===1||(b.kind===5&&(b.st==='squat'||b.st==='tired')))&&!h.grounded&&h.vy>0&&cy<b.y-b.r*.35){ hitBoss(b); h.vy=jumpHeld?-760:-520; h.jumping=false; }
           else hurt(b.x);
         }
       }
@@ -1568,13 +1881,14 @@ function step(dt){
     else if(s.type==='strike'){
       if(s.t<=0){
         if(s.style===0){ if(Math.abs(h.x-s.x)<17&&h.y>s.top) hurt(s.x); }
-        else if(!blaze){ const g=groundY(s.x); if(Math.abs(h.x-s.x)<24&&Math.abs(h.y-g)<60) hurt(s.x); }   // a blazing comet shrugs shards off
+        else if(s.style===2||!blaze){ const g=groundY(s.x); if(Math.abs(h.x-s.x)<24&&Math.abs(h.y-g)<60) hurt(s.x); }   // a blazing comet shrugs shards off
       }
     }else{
       const dx=cx-s.x, dy=cy-s.y;
-      if(dx*dx+dy*dy<19*19){ shots.splice(i,1); if(blaze) puff(s.x,s.y,3,COL.paper,90,.25,2); else hurt(s.x); }
+      if(dx*dx+dy*dy<19*19){ shots.splice(i,1); if(blaze||h.star>0) puff(s.x,s.y,3,COL.paper,90,.25,2); else hurt(s.x); }
     }
   }
+  if(talkWait&&h.grounded){ startTalk(); return; }
   // exit
   if(h.x>=L.finish.x&&(!b||b.dead)) finishRun();
 }
@@ -1601,14 +1915,14 @@ function updateCam(dt){
 function makeSil(seed,period,shape,lo,hi){
   const r=rng(seed), out=[]; let x=0;
   if(shape===0){ while(x<period-260){ const w=130+r()*250; out.push({x,w,h:lo+r()*(hi-lo),sl:8+r()*16,step:r()>.45?{at:.15+r()*.5,w:.15+r()*.25,d:14+r()*26}:null}); x+=w+30+r()*150; } }
-  else if(shape===1){ while(x<period-90){ const w=36+r()*64; out.push({x,w,h:lo+r()*(hi-lo),lean:.3+r()*.4}); x+=w+16+r()*110; } }
+  else if(shape===1||shape===3){ while(x<period-90){ const w=36+r()*64; out.push({x,w,h:lo+r()*(hi-lo),lean:.3+r()*.4}); x+=w+16+r()*110; } }
   else{ while(x<period){ const w=340+r()*300; out.push({x,w,h:lo+r()*(hi-lo)}); x+=w*.6; } }
   return out;
 }
-const SIL=THEMES.map((t,i)=>({
-  far:makeSil(7+i*31,2000,t.shape,t.shape===1?150:70,t.shape===1?380:200),
-  mid:makeSil(21+i*17,1700,t.shape,t.shape===1?90:t.shape===2?80:50,t.shape===1?260:t.shape===2?170:150)
-}));
+const SIL=THEMES.map((t,i)=>{ const tall=t.shape===1||t.shape===3, round=t.shape===2||t.shape===4; return {
+  far:makeSil(7+i*31,2000,t.shape,tall?150:70,tall?380:200),
+  mid:makeSil(21+i*17,1700,t.shape,tall?90:round?80:50,tall?260:round?170:150)
+}; });
 const STARS=(()=>{ const r=rng(99), a=[]; for(let i=0;i<80;i++) a.push({x:r(),y:r(),s:1.2+r()*2.4,ph:r()*6.28}); return a; })();
 
 function drawSil(list,period,par,base,color){
@@ -1625,10 +1939,21 @@ function drawSil(list,period,par,base,color){
         ctx.lineTo(x+m.w,top); ctx.lineTo(x+m.w+m.sl,base+2);
       }else if(shape===1){
         ctx.moveTo(x-8,base+2); ctx.lineTo(x+m.w*m.lean*.5,top+m.h*.18); ctx.lineTo(x+m.w*m.lean,top); ctx.lineTo(x+m.w*(m.lean+.3),top+m.h*.12); ctx.lineTo(x+m.w+8,base+2);
+      }else if(shape===3){              // crystal spires: a tall shard with a short one leaning on it
+        const px=x+m.w*m.lean;
+        ctx.moveTo(x-6,base+2); ctx.lineTo(px-m.w*.18,top+m.h*.2); ctx.lineTo(px,top); ctx.lineTo(px+m.w*.22,top+m.h*.16); ctx.lineTo(x+m.w*.8,base+2);
+        ctx.lineTo(x+m.w*.7,base+2); ctx.lineTo(x+m.w*1.05,top+m.h*.55); ctx.lineTo(x+m.w*1.2,top+m.h*.62); ctx.lineTo(x+m.w*1.3,base+2);
       }else{
         ctx.moveTo(x-40,base+2); ctx.quadraticCurveTo(x+m.w/2,base-2*m.h,x+m.w+40,base+2);
       }
       ctx.closePath(); ctx.fill();
+      if(shape===3){                    // one lit facet
+        const px=x+m.w*m.lean; ctx.save(); ctx.fillStyle=COL.paper; ctx.globalAlpha=.1;
+        ctx.beginPath(); ctx.moveTo(px,top); ctx.lineTo(px+m.w*.22,top+m.h*.16); ctx.lineTo(x+m.w*.8,base+2); ctx.lineTo(px,base+2); ctx.closePath(); ctx.fill(); ctx.restore();
+      }else if(shape===4){              // pepperoni hills
+        ctx.save(); ctx.fillStyle=TH.dot; ctx.globalAlpha=.55;
+        circle(x+m.w*.32,base-m.h*.42,m.h*.12); circle(x+m.w*.62,base-m.h*.6,m.h*.1); circle(x+m.w*.6,base-m.h*.2,m.h*.09); ctx.restore();
+      }
     }
   }
   ctx.fillRect(0,base,VW,VH-base+4);
@@ -1657,6 +1982,13 @@ function drawSky(p){
     for(let j=-3;j<=3;j++) for(let i=-3;i<=3;i++){ const px=i*mr*.26+(j&1?mr*.13:0), py=j*mr*.26, dd=Math.hypot(px-mr*.3,py+mr*.25);
       if(Math.hypot(px,py)<mr*.86&&dd>mr*.5) circle(mx+px,my+py,mr*.035+dd*.035); }
     ctx.globalAlpha=1;
+  }
+  // a pizza for a moon, one slice gone
+  if(TH.pie){
+    const r=Math.min(44,VW*.075), px=VW*.76, py=Math.max(hz*.22,62/SC+r+6);
+    ctx.fillStyle='#c98a3c'; circle(px,py,r); ctx.fillStyle=TH.rim; circle(px,py,r*.84);
+    ctx.fillStyle=TH.strata; for(const [a,d,q] of [[.5,.5,.16],[2.3,.5,.15],[3.7,.45,.16],[5.4,.2,.13],[1.4,.12,.12]]) circle(px+Math.cos(a)*r*d,py+Math.sin(a)*r*d,r*q);
+    ctx.fillStyle=mix(TH.sky0[0],TH.sky1[0],p); ctx.beginPath(); ctx.moveTo(px,py); ctx.arc(px,py,r+2,-1.3,-.72); ctx.closePath(); ctx.fill();
   }
   // sunrise
   if(TH.sun){ const sy=hz+60-p*120; ctx.fillStyle=COL.mustard; circle(VW*.3,sy,64); ctx.fillStyle=COL.paper; circle(VW*.3,sy,44); }
@@ -1695,6 +2027,24 @@ function drawGround(){
   };
   for(let i=i0+1;i<=i1;i++){ if(PTS[i][2]){ span(s,i-1); s=i; } }
   span(s,i1);
+  if(TH.decor) drawDecor(x0,x1);
+}
+// Chapter 2 ground: crystals set in the rock, or cheese dripping off the crust with pepperoni underneath
+function drawDecor(x0,x1){
+  for(let k=Math.floor(x0/150);k*150<x1;k++){
+    const q=(Math.imul(k,2654435761)>>>0)/4294967296, x=k*150+q*90, g=x>PTS[0][0]?groundY(x):Infinity;
+    if(!isFinite(g)) continue;
+    if(TH.decor===1){
+      if(q<.25) continue;
+      const r=8+q*13, y=g+38+q*70;
+      ctx.fillStyle=TH.strata; ctx.beginPath(); ctx.moveTo(x,y-r*1.5); ctx.lineTo(x+r,y); ctx.lineTo(x,y+r*1.5); ctx.lineTo(x-r,y); ctx.closePath(); ctx.fill();
+      ctx.fillStyle=TH.rim; ctx.globalAlpha=.5; ctx.beginPath(); ctx.moveTo(x,y-r*1.5); ctx.lineTo(x+r,y); ctx.lineTo(x,y); ctx.closePath(); ctx.fill(); ctx.globalAlpha=1;
+    }else{
+      const n=8+q*22;
+      ctx.fillStyle=TH.rim; ctx.fillRect(x-4,g+1,8,n); circle(x,g+1+n,4.5);
+      if(q>.4){ const r=10+q*7, y=g+56+q*50; ctx.fillStyle='#8f2a1a'; circle(x+46,y,r); ctx.fillStyle='#b5341f'; circle(x+46,y,r-3.5); }
+    }
+  }
 }
 
 function star4(x,y,r,rot){
@@ -1718,7 +2068,7 @@ function drawProps(){
     ctx.fillStyle=COL.paper; for(let i=0;i<4;i++){ ctx.fillRect(f.x-92,f.y-150+i*40,22,8); ctx.fillRect(f.x+70,f.y-150+i*40,22,8); }
     ctx.fillStyle=COL.persimmon; ctx.fillRect(f.x-104,f.y-200,208,30);
     ctx.fillStyle=COL.ink; ctx.font='20px "Bowlby One","Arial Black",sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText(li===2?'HOME':'LEVEL '+(li+2),f.x,f.y-184);
+    ctx.fillText(li===2?'HOME':li===4?'ALL SAFE':'LEVEL '+(li+2),f.x,f.y-184);
   }
   // slabs
   for(const p of L.plats){ if(p.x+p.w<x0||p.x>x1||p.y>cam.y+VH+60) continue;
@@ -1775,6 +2125,35 @@ function drawProps(){
       for(let k=0;k<10;k++){ const ph=((reduceMotion?0:T*1.5)+k/10)%1, yy=g-440+ph*440; ctx.globalAlpha=.2+.55*ph;
         for(const ox of [-6,6]){ ctx.beginPath(); ctx.moveTo(wx+ox,yy); ctx.lineTo(wx+ox-2,yy+24); ctx.stroke(); } } }
     ctx.globalAlpha=1;
+  }
+  // the friend this level's boss is holding: Samir frozen in a crystal, Aron in a cage
+  if(L.arena.kind>3&&!freed){
+    const px=L.arena.x0+480, g=groundY(px);
+    if(px>x0-80&&px<x1+80){
+      if(L.arena.kind===4){
+        const shard=()=>{ ctx.beginPath(); ctx.moveTo(px-42,g); ctx.lineTo(px-54,g-72); ctx.lineTo(px-18,g-142); ctx.lineTo(px+24,g-130); ctx.lineTo(px+52,g-64); ctx.lineTo(px+40,g); ctx.closePath(); };
+        ctx.fillStyle=TH.slab; shard(); ctx.fill();
+        drawPal(ctx,px,g-22,1,-1,null,1.25);
+        ctx.fillStyle=TH.rim; ctx.globalAlpha=.42; shard(); ctx.fill();
+        ctx.globalAlpha=.8; ctx.strokeStyle=COL.paper; ctx.lineWidth=2; ctx.lineJoin='miter';
+        ctx.beginPath(); ctx.moveTo(px-18,g-142); ctx.lineTo(px-6,g-84); ctx.lineTo(px-42,g); ctx.moveTo(px-6,g-84); ctx.lineTo(px+52,g-64); ctx.moveTo(px-6,g-84); ctx.lineTo(px+24,g-130); ctx.stroke();
+        ctx.globalAlpha=1; ctx.strokeStyle=TH.rim; ctx.lineWidth=3; shard(); ctx.stroke();
+      }else{
+        const hop=reduceMotion?0:Math.abs(Math.sin(T*5))*5;
+        ctx.fillStyle=TH.slab; ctx.fillRect(px-46,g-8,92,8);
+        drawPal(ctx,px,g-8-hop,2,hero.x<px?-1:1,null,1.25);
+        ctx.fillStyle=TH.slab; for(let k=0;k<6;k++) ctx.fillRect(px-43+k*16.4,g-104,5,98);
+        ctx.fillRect(px-50,g-112,100,10); ctx.fillStyle=TH.rim; ctx.fillRect(px-50,g-112,100,4);
+      }
+    }
+  }
+  // Star Form gems
+  for(const m of L.gems){ if(m.got||m.x<x0||m.x>x1) continue;
+    const y=m.y+(reduceMotion?0:Math.sin(T*3+m.x)*4);
+    ctx.fillStyle=COL.mustard; ctx.globalAlpha=.3; star4(m.x,y,30+(reduceMotion?0:Math.sin(T*5)*3),reduceMotion?0:T*1.2); ctx.globalAlpha=1;
+    ctx.fillStyle=COL.mint; ctx.beginPath(); ctx.moveTo(m.x-9,y-14); ctx.lineTo(m.x+9,y-14); ctx.lineTo(m.x+16,y-4); ctx.lineTo(m.x,y+16); ctx.lineTo(m.x-16,y-4); ctx.closePath(); ctx.fill();
+    ctx.fillStyle=COL.paper; ctx.beginPath(); ctx.moveTo(m.x-9,y-14); ctx.lineTo(m.x+9,y-14); ctx.lineTo(m.x+5,y-4); ctx.lineTo(m.x-5,y-4); ctx.closePath(); ctx.fill();
+    ctx.fillStyle=COL.ink; ctx.globalAlpha=.22; ctx.beginPath(); ctx.moveTo(m.x+5,y-4); ctx.lineTo(m.x+16,y-4); ctx.lineTo(m.x,y+16); ctx.closePath(); ctx.fill(); ctx.globalAlpha=1;
   }
   // sparks
   ctx.fillStyle=COL.mustard;
@@ -1855,6 +2234,108 @@ function drawUmbra(b){
   ctx.fillStyle=COL.mustard; ctx.beginPath(); ctx.ellipse(0,0,20,low?9:5,0,0,6.2832); ctx.fill();
   ctx.fillStyle=COL.night; ctx.beginPath(); ctx.ellipse(look,0,4,low?8:4,0,0,6.2832); ctx.fill();
 }
+function drawRobot(b){
+  const cool=b.st==='cool', fl=b.flash>0, a=L.arena;
+  const aim=b.st==='sweep'||shots.some(s=>s.type==='strike'&&s.style===2&&s.t>0);
+  const body=fl?COL.paper:'#5a5f9c', dark=fl?COL.paper:'#34335f', lit=fl?COL.paper:TH.rim, leg=b.h-90, hy=-b.h;
+  ctx.translate(b.x,b.fy);
+  if(b.st==='sweep'){                   // where the floor laser is about to run
+    ctx.strokeStyle=COL.persimmon; ctx.lineWidth=3; ctx.setLineDash([10,10]); ctx.globalAlpha=.5+.5*clamp(1-b.t/.8,0,1);
+    ctx.beginPath(); ctx.moveTo(b.face*14,hy+15); ctx.lineTo(b.face*60,-3); ctx.lineTo((b.face>0?a.x1:a.x0)-b.x,-3); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
+  }
+  ctx.fillStyle=dark; ctx.fillRect(-36,-leg-6,22,leg+6); ctx.fillRect(14,-leg-6,22,leg+6);        // legs and feet
+  ctx.fillRect(-46,-10,38,10); ctx.fillRect(8,-10,38,10);
+  ctx.fillRect(-62,-leg-48,14,42); ctx.fillRect(48,-leg-48,14,42);                               // arms, with crystal fists
+  ctx.fillStyle=lit; ctx.beginPath(); for(const ax of [-55,55]){ ctx.moveTo(ax-10,-leg-8); ctx.lineTo(ax,-leg+8); ctx.lineTo(ax+10,-leg-8); ctx.lineTo(ax,-leg-16); } ctx.fill();
+  ctx.fillStyle=body; ctx.fillRect(-48,-leg-52,96,48);                                           // chest
+  ctx.fillStyle=dark; ctx.beginPath(); ctx.moveTo(48,-leg-4); ctx.lineTo(48,-leg-34); ctx.lineTo(14,-leg-4); ctx.closePath(); ctx.fill();
+  ctx.fillStyle=cool?COL.mint:COL.mustard; ctx.beginPath(); ctx.moveTo(0,-leg-42); ctx.lineTo(11,-leg-28); ctx.lineTo(0,-leg-14); ctx.lineTo(-11,-leg-28); ctx.closePath(); ctx.fill();
+  ctx.fillStyle=body; ctx.fillRect(-34,hy,68,38);                                                // head
+  ctx.fillStyle=dark; ctx.fillRect(-34,hy+29,68,9);
+  ctx.fillStyle=lit; ctx.beginPath(); ctx.moveTo(-7,hy); ctx.lineTo(0,hy-16); ctx.lineTo(7,hy); ctx.closePath(); ctx.fill();
+  if(cool){                             // powered down: eyes shut, steam rising, an arrow over its head
+    ctx.strokeStyle=COL.ink; ctx.lineWidth=4; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(-21,hy+15); ctx.lineTo(-7,hy+15); ctx.moveTo(7,hy+15); ctx.lineTo(21,hy+15); ctx.stroke();
+    ctx.fillStyle=COL.paper;
+    for(let k=0;k<3;k++){ const ph=((reduceMotion?.3:T*1.3)+k/3)%1; ctx.globalAlpha=(1-ph)*.7; circle(-40+k*40+Math.sin(k*2+T*3)*4,hy-8-ph*40,3+ph*6); }
+    ctx.globalAlpha=1; ctx.strokeStyle=COL.mint; ctx.lineWidth=4; ctx.lineJoin='round';
+    const ay=hy-44-(reduceMotion?0:Math.sin(T*6)*4); ctx.beginPath(); ctx.moveTo(-10,ay-9); ctx.lineTo(0,ay); ctx.lineTo(10,ay-9); ctx.stroke();
+  }else{
+    const look=clamp((hero.x-b.x)/120,-1,1)*3;
+    ctx.fillStyle=aim?COL.persimmon:COL.mustard; circle(-14,hy+15,aim?8:7); circle(14,hy+15,aim?8:7);
+    ctx.fillStyle=aim?COL.paper:COL.ink; circle(-14+look,hy+15,2.6); circle(14+look,hy+15,2.6);
+  }
+}
+function drawGorilla(b){
+  const tired=b.st==='tired', air=b.st==='leap'||b.st==='recoil', fl=b.flash>0;
+  if(b.st==='leap'){                    // the shadow: where it is about to land
+    const q=clamp((b.fy-52-b.y)/170,0,1), lock=b.air>=2*760/1700*.5;
+    ctx.fillStyle=COL.night; ctx.globalAlpha=.5; ctx.beginPath(); ctx.ellipse(b.lx,b.fy+3,78-22*q,10-3*q,0,0,6.2832); ctx.fill();
+    ctx.globalAlpha=1; ctx.strokeStyle=lock?COL.persimmon:COL.mustard; ctx.lineWidth=3; ctx.beginPath(); ctx.ellipse(b.lx,b.fy+3,78,10,0,0,6.2832); ctx.stroke();
+  }
+  let sx=1, sy=1;
+  if(b.sq>0){ const q=b.sq/.18; sy=1-.18*q; sx=1+.14*q; } else if(air){ sy=1.05; sx=.96; }
+  const wob=tired&&!reduceMotion?Math.sin(T*12)*1.5:0, fur=fl?COL.paper:COL.night, skin=fl?COL.paper:'#6a6296', fx=b.face*6;
+  ctx.translate(b.x+wob,b.y+52); ctx.scale(sx,sy); ctx.translate(0,-52);
+  ctx.strokeStyle=fur; ctx.lineWidth=28; ctx.lineCap='round'; ctx.beginPath();                    // arms: knuckles down, or thrown up in a leap
+  if(air){ ctx.moveTo(-34,-12); ctx.lineTo(-64,-50); ctx.moveTo(34,-12); ctx.lineTo(64,-50); }
+  else{ ctx.moveTo(-38,-12); ctx.lineTo(-58,38); ctx.moveTo(38,-12); ctx.lineTo(58,38); }
+  ctx.stroke();
+  ctx.fillStyle=fur; ctx.beginPath(); ctx.ellipse(0,8,50,44,0,0,6.2832); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(-22,46,20,8,0,0,6.2832); ctx.fill(); ctx.beginPath(); ctx.ellipse(22,46,20,8,0,0,6.2832); ctx.fill();
+  ctx.fillStyle=fl?COL.paper:'#34335f'; ctx.beginPath(); ctx.ellipse(0,16,27,22,0,0,6.2832); ctx.fill();   // chest
+  ctx.fillStyle=fur; circle(fx,-34,31); ctx.beginPath(); ctx.moveTo(fx-12,-60); ctx.lineTo(fx,-74); ctx.lineTo(fx+12,-60); ctx.closePath(); ctx.fill();
+  ctx.fillStyle=skin; ctx.beginPath(); ctx.ellipse(fx,-34,21,15,0,0,6.2832); ctx.fill(); ctx.beginPath(); ctx.ellipse(fx,-21,16,12,0,0,6.2832); ctx.fill();
+  ctx.strokeStyle=COL.ink; ctx.fillStyle=COL.ink; ctx.lineCap='round';
+  if(tired){                            // worn out: eyes crossed, tongue out, sweating
+    ctx.lineWidth=3; ctx.beginPath();
+    for(const ex of [-9,9]){ ctx.moveTo(fx+ex-4,-41); ctx.lineTo(fx+ex+4,-33); ctx.moveTo(fx+ex+4,-41); ctx.lineTo(fx+ex-4,-33); }
+    ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(fx,-17,7,5,0,0,6.2832); ctx.fill();
+    ctx.fillStyle=COL.persimmon; ctx.beginPath(); ctx.ellipse(fx+1,-13,4,5+(reduceMotion?0:Math.sin(T*10)),0,0,6.2832); ctx.fill();
+    ctx.fillStyle=COL.paper; circle(fx+38,-48+((reduceMotion?4:T*40)%16),3.5);
+  }else{
+    ctx.fillStyle=COL.paper; circle(fx-9,-37,5); circle(fx+9,-37,5);
+    ctx.fillStyle=COL.ink; circle(fx-9+b.face*1.5,-37,2.4); circle(fx+9+b.face*1.5,-37,2.4);
+    ctx.strokeStyle=fur; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(fx-19,-47); ctx.lineTo(fx-3,-42); ctx.moveTo(fx+19,-47); ctx.lineTo(fx+3,-42); ctx.stroke();
+    ctx.fillStyle=COL.ink; circle(fx-4,-25,1.8); circle(fx+4,-25,1.8);
+    ctx.strokeStyle=COL.ink; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(fx,-9,9,Math.PI*1.2,Math.PI*1.8); ctx.stroke();
+  }
+}
+/* Zuzu's friends are little comets like him. g is any 2D context, so the same drawing serves the world,
+   the chat bubbles and the ending. (x, y) is where the feet stand; ph is the walk cycle, or null to stand still. */
+function drawPal(g,x,y,who,face,ph,sc){
+  const P=PALS[who], dot=(cx,cy,rx,ry)=>{ g.beginPath(); g.ellipse(cx,cy,rx,ry,0,0,6.2832); g.fill(); };
+  g.save(); g.translate(x,y); g.scale(sc||1,sc||1); g.translate(0,-R);
+  g.fillStyle=P.c; g.beginPath();       // each has his own tuft: a flame, two prongs, a curl
+  if(who===0){ g.moveTo(-8,-R+7); g.quadraticCurveTo(-7,-R-9,0,-R-16); g.quadraticCurveTo(7,-R-5,8,-R+7); }
+  else if(who===1){ g.moveTo(-10,-R+7); g.lineTo(-8,-R-13); g.lineTo(-1,-R+1); g.lineTo(6,-R-15); g.lineTo(10,-R+7); }
+  else g.arc(0,-R-5,8.5,0,6.2832);
+  g.closePath(); g.fill();
+  g.fillStyle=P.f;
+  if(who===0){ g.beginPath(); g.moveTo(-4,-R+6); g.quadraticCurveTo(-3,-R-3,0,-R-8); g.quadraticCurveTo(4,-R-1,4,-R+6); g.closePath(); g.fill(); }
+  else if(who===2) dot(1,-R-5,3.5,3.5);
+  if(ph==null){ dot(-6,R-2,5.5,3.5); dot(6,R-2,5.5,3.5); }
+  else{ dot(Math.cos(ph)*8,R-2-Math.max(0,Math.sin(ph))*6,5.5,3.5); dot(-Math.cos(ph)*8,R-2-Math.max(0,-Math.sin(ph))*6,5.5,3.5); }
+  g.fillStyle=P.c; dot(0,0,R,R);
+  g.fillStyle=COL.paper; dot(face*4,0,9.5,8.5);
+  g.fillStyle=COL.ink; dot(face*4-3.4,-1.5,2.1,3.2); dot(face*4+4,-1.5,2.1,3.2);
+  g.restore();
+}
+// the friends Zuzu has with him: Samir once he is free, and through all of level 5; Aron once he is free
+function pals(){ return li===3?(freed?[1]:[]):li===4?(freed?[1,2]:[1]):[]; }
+let palSit=0;                    // 0..1: the friends settle onto the ground when Zuzu stops, even if he stopped right after a jump
+function drawPals(){
+  const list=pals(), n=path.length; if(!list.length||hero.hidden||!n) return;
+  const still=state==='talk'||state==='results'||(hero.grounded&&hero.spd<40);
+  palSit=clamp(palSit+(still?.1:-.25),0,1);
+  list.forEach((who,i)=>{
+    const k=Math.max(0,n-1-12*(i+1)), p=path[k], q=path[Math.min(k+2,n-1)];
+    let x=p.x, y=p.y;
+    if(palSit>0&&!p.g){ const g=groundY(x); if(isFinite(g)&&g>y&&g-y<400) y=lerp(y,g,palSit); }
+    if(joinT>0&&i===list.length-1&&state!=='title'){ const t=clamp(1-joinT/.7,0,1); x=lerp(joinAt.x,x,t); y=lerp(joinAt.y,y,t)-Math.sin(t*Math.PI)*46; }   // hopping over from where he was held
+    drawPal(ctx,x,y,who,q.x<p.x?-1:q.x>p.x?1:hero.face,p.g&&hero.spd>20?x/13:null,1);
+  });
+}
 function drawBoss(){
   const b=boss; if(!b||b.dead) return;
   if(b.x<cam.x-180||b.x>cam.x+VW+180) return;
@@ -1862,7 +2343,7 @@ function drawBoss(){
   ctx.save();
   if(dying) ctx.globalAlpha=clamp(b.t/1.3,0,1);
   else if(b.inv>0&&((b.inv*14|0)&1)) ctx.globalAlpha=.45;
-  if(b.kind===1) drawGrumble(b); else if(b.kind===2) drawSquall(b); else drawUmbra(b);
+  if(b.kind===1) drawGrumble(b); else if(b.kind===2) drawSquall(b); else if(b.kind===3) drawUmbra(b); else if(b.kind===4) drawRobot(b); else drawGorilla(b);
   ctx.restore();
   if(!dying&&fight){
     const n=b.max, w=14, g=5, tw=n*w+(n-1)*g, y=b.y-b.r-(b.kind===1?24:36);
@@ -1871,10 +2352,17 @@ function drawBoss(){
 }
 function drawShots(){
   for(const s of shots){
-    if(s.type==='wave'){
+    if(s.type==='wave'&&s.style===1){   // the robot's floor laser: a beam from its eyes to a spot that races along the ground
+      const ex=boss?boss.x:s.x, ey=boss?boss.fy-boss.h+15:s.y-135;
+      ctx.lineCap='round';
+      for(const o of [-14,14]){ ctx.strokeStyle=COL.persimmon; ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(ex+o,ey); ctx.lineTo(s.x,s.y-2); ctx.stroke();
+        ctx.strokeStyle=COL.paper; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(ex+o,ey); ctx.lineTo(s.x,s.y-2); ctx.stroke(); }
+      ctx.fillStyle=COL.mustard; star4(s.x,s.y-8,16,reduceMotion?0:T*9); ctx.fillStyle=COL.paper; circle(s.x,s.y-8,5);
+    }else if(s.type==='wave'){
       const d=s.vx>0?1:-1;
+      if(s.life!=null) ctx.globalAlpha=clamp(s.life/.2,0,1);
       ctx.fillStyle=TH.rim; ctx.beginPath(); ctx.moveTo(s.x-16*d,s.y+1); ctx.quadraticCurveTo(s.x-2*d,s.y-4,s.x+8*d,s.y-24); ctx.quadraticCurveTo(s.x+12*d,s.y-8,s.x+16*d,s.y+1); ctx.closePath(); ctx.fill();
-      ctx.fillStyle=COL.paper; circle(s.x+8*d,s.y-23,3);
+      ctx.fillStyle=COL.paper; circle(s.x+8*d,s.y-23,3); ctx.globalAlpha=1;
     }else if(s.type==='strike'){
       const g=groundY(s.x); if(!isFinite(g)) continue;
       const q=clamp(1-s.t/s.T0,0,1);
@@ -1889,6 +2377,19 @@ function drawShots(){
           ctx.strokeStyle=COL.mustard; ctx.lineWidth=11; path(); ctx.stroke();
           ctx.strokeStyle=COL.paper; ctx.lineWidth=4; path(); ctx.stroke();
           ctx.fillStyle=COL.paper; ctx.beginPath(); ctx.ellipse(s.x,g,30,8,0,0,6.2832); ctx.fill();
+        }
+      }else if(s.style===2){            // the robot's eye lasers: a thin aiming line, then the beam
+        const ex=boss?boss.x+s.eye*14:s.x, ey=boss?boss.fy-boss.h+15:g-135;
+        ctx.lineCap='round';
+        if(s.t>0){
+          ctx.strokeStyle=COL.persimmon; ctx.lineWidth=2; ctx.setLineDash([6,9]); ctx.globalAlpha=.35+.5*q;
+          ctx.beginPath(); ctx.moveTo(ex,ey); ctx.lineTo(s.x,g); ctx.stroke(); ctx.setLineDash([]);
+          ctx.lineWidth=3; ctx.globalAlpha=.45+.55*q; ctx.beginPath(); ctx.ellipse(s.x,g,32-10*q,9-3*q,0,0,6.2832); ctx.stroke(); ctx.globalAlpha=1;
+        }else{
+          ctx.strokeStyle=COL.persimmon; ctx.lineWidth=10; ctx.beginPath(); ctx.moveTo(ex,ey); ctx.lineTo(s.x,g); ctx.stroke();
+          ctx.strokeStyle=COL.paper; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(ex,ey); ctx.lineTo(s.x,g); ctx.stroke();
+          ctx.fillStyle=COL.persimmon; ctx.beginPath(); ctx.ellipse(s.x,g,30,9,0,0,6.2832); ctx.fill();
+          ctx.fillStyle=COL.paper; ctx.beginPath(); ctx.ellipse(s.x,g,18,5,0,0,6.2832); ctx.fill();
         }
       }else if(s.t>0){
         ctx.strokeStyle=COL.persimmon; ctx.lineWidth=3; ctx.globalAlpha=.4+.6*q; ctx.beginPath(); ctx.ellipse(s.x,g,34-14*q,9-3*q,0,0,6.2832); ctx.stroke(); ctx.globalAlpha=1;
@@ -1908,9 +2409,17 @@ function drawShots(){
 function drawHero(){
   const h=hero; if(h.hidden) return;
   const cx=h.x, cy=h.y-R, blaze=h.spd>=BLAZE;
-  const c1=blaze?COL.mustard:COL.persimmon, c2=blaze?COL.paper:COL.mustard;
+  const star=h.star>0, c1=star?COL.paper:blaze?COL.mustard:COL.persimmon, c2=star?COL.mint:blaze?COL.paper:COL.mustard;
   ctx.save();
   if(h.inv>0&&state==='play'&&((h.inv*12|0)&1)) ctx.globalAlpha=.4;
+  if(star){                             // Star Form: a spinning star behind him (it flickers as time runs out) and a ring that counts down
+    if(h.star>2||((h.star*8|0)&1)){
+      ctx.fillStyle=COL.mustard; ctx.globalAlpha=.9; star4(cx,cy,R*2.5,reduceMotion?0:T*2.4);
+      ctx.fillStyle=COL.paper; ctx.globalAlpha=.55; star4(cx,cy,R*1.8,reduceMotion?.6:-T*3.2);
+    }
+    ctx.globalAlpha=1; ctx.strokeStyle=COL.mint; ctx.lineWidth=3; ctx.lineCap='round';
+    ctx.beginPath(); ctx.arc(cx,cy,R+11,-Math.PI/2,-Math.PI/2+6.2832*h.star/STAR); ctx.stroke();
+  }
   const n=tail.length, k=.45+.55*clamp(h.spd/420,0,1);
   ctx.lineCap='round'; ctx.lineJoin='round';
   const tailPass=(color,r0,r1)=>{ ctx.strokeStyle=color;
@@ -1935,7 +2444,7 @@ function drawHero(){
   }else if(h.grounded){ ctx.beginPath(); ctx.ellipse(-6,R-2,5.5,3.5,0,0,6.2832); ctx.fill(); ctx.beginPath(); ctx.ellipse(6,R-2,5.5,3.5,0,0,6.2832); ctx.fill(); }
   else{ ctx.beginPath(); ctx.ellipse(-h.face*8,R-4,5.5,3.5,-h.face*.5,0,6.2832); ctx.fill(); ctx.beginPath(); ctx.ellipse(-h.face*1,R-1,5.5,3.5,-h.face*.3,0,6.2832); ctx.fill(); }
   ctx.fillStyle=c1; circle(0,0,R);
-  ctx.fillStyle=COL.paper; ctx.beginPath(); ctx.ellipse(h.face*4,0,9.5,8.5,0,0,6.2832); ctx.fill();
+  ctx.fillStyle=star?COL.mint:COL.paper; ctx.beginPath(); ctx.ellipse(h.face*4,0,9.5,8.5,0,0,6.2832); ctx.fill();
   const blink=(T%3.4)<.12;
   ctx.fillStyle=COL.ink;
   ctx.beginPath(); ctx.ellipse(h.face*4-3.4,-1.5,2.1,blink?.6:3.2,0,0,6.2832); ctx.fill();
@@ -1955,8 +2464,10 @@ function render(){
   for(const e of L.enemies){ if(e.alive&&e.x>cam.x-60&&e.x<cam.x+VW+60) drawDrizzle(e); }
   drawBoss();
   drawShots();
+  drawPals();
   drawHero();
-  for(const p of parts){ ctx.globalAlpha=clamp(p.life/p.max,0,1); ctx.fillStyle=p.color; circle(p.x,p.y,p.size*(.4+.6*p.life/p.max)); }
+  for(const p of parts){ ctx.globalAlpha=clamp(p.life/p.max,0,1); ctx.fillStyle=p.color;
+    if(p.star) star4(p.x,p.y,p.size*(.4+.6*p.life/p.max),p.life*7); else circle(p.x,p.y,p.size*(.4+.6*p.life/p.max)); }
   ctx.globalAlpha=1;
   // speed streaks while blazing
   if(hero.spd>=BLAZE&&!reduceMotion&&(state==='play'||state==='finish')){
@@ -1974,49 +2485,107 @@ function render(){
 
 /* ---------- chrome ---------- */
 const el={sparks:$('#hSparks'),total:$('#hTotal'),time:$('#hTime'),glow:[...document.querySelectorAll('#hGlow i')],speed:$('#speed'),bar:$('#speed i'),
-  title:$('#oTitle'),pause:$('#oPause'),end:$('#oEnd')};
+  title:$('#oTitle'),pause:$('#oPause'),end:$('#oEnd'),star:$('#star'),starT:$('#starT'),starBar:$('#star u i')};
 el.total.textContent='/'+L.sparks.length;
-let lastS=-1,lastT='',lastG=-1,lastB=null;
+let lastS=-1,lastT='',lastG=-1,lastB=null,lastSt=null,lastStT='';
 function hud(){
   if(got!==lastS){ lastS=got; el.sparks.textContent=String(got).padStart(3,'0'); }
   const t=fmtTime(runT); if(t!==lastT){ lastT=t; el.time.textContent=t; }
   if(hero.glow!==lastG){ lastG=hero.glow; el.glow.forEach((d,i)=>d.classList.toggle('on',i<hero.glow)); }
   el.bar.style.transform='scaleX('+clamp(hero.spd/MAXS,0,1).toFixed(3)+')';
   const b=hero.spd>=BLAZE; if(b!==lastB){ lastB=b; el.speed.classList.toggle('blaze',b); }
+  const st=hero.star>0&&state!=='title'&&state!=='results'; if(st!==lastSt){ lastSt=st; el.star.hidden=!st; }
+  if(st){ const v=hero.star.toFixed(1); if(v!==lastStT){ lastStT=v; el.starT.textContent=v; el.starBar.style.transform='scaleX('+(hero.star/STAR).toFixed(3)+')'; } }
 }
 function showOnly(which){ el.title.hidden=which!=='title'; el.pause.hidden=which!=='pause'; el.end.hidden=which!=='end'; if(which){ bannerT=0; bannerEl.classList.remove('on'); } }
 function syncChrome(){ document.body.classList.toggle('playing',state==='play'||state==='dead'||state==='finish'); }
 function syncTitle(){
-  $('#tJump').hidden=unlocked<2;
-  document.querySelectorAll('#tJump .chip').forEach(c=>{ c.disabled=+c.dataset.lv+1>unlocked; });
+  $('#tJump').hidden=unlocked<2; $('#tJump2').hidden=unlocked<4;      // Chapter 2 opens once Chapter 1 is finished
+  document.querySelectorAll('.jump .chip').forEach(c=>{ c.disabled=+c.dataset.lv+1>unlocked; });
   const bs=best.map((v,i)=>v!=null?(i+1)+' · '+fmtTime(v):null).filter(Boolean);
   $('#tBest').textContent=bs.length?'Best  '+bs.join('   '):'';
 }
 function showResults(){
-  const share=got/L.sparks.length, rank=rankFor(runT,share), last=li===2;
-  $('#eRank').textContent=rank;
-  $('#eHead').textContent=last?(rank==='S'?'Home with time to spare':rank==='C'?'Home, just as the sun came up':'Home before sunrise'):TH.name+' cleared';
+  const ch2=li>2, last=li===(ch2?4:2), lb=boardOf(li), tb=ch2?6:3;
+  const whole=last&&chain.length===(ch2?2:3), total=whole?chain.reduce((a,c)=>a+c.t,0):0;
+  let rank=rankFor(runT,got/L.sparks.length);
+  // the Chapter 2 rank counts both of its levels when they were run back to back
+  if(whole&&ch2) rank=rankFor(total,chain.reduce((a,c)=>a+c.g,0)/chain.reduce((a,c)=>a+c.n,0),LEVELS[3].par.map((p,i)=>p+LEVELS[4].par[i]));
+  $('#eRank').textContent=rank; $('#eRank').setAttribute('aria-label',whole&&ch2?'Chapter 2 rank':'Rank');
+  const head=$('#eHead');
+  head.textContent=li===4?'Chapter 2 complete':li===2?(rank==='S'?'Home with time to spare':rank==='C'?'Home, just as the sun came up':'Home before sunrise'):TH.name+' cleared';
+  $('#oEnd .card').classList.toggle('ch2',li===4);
+  if(li===4){ const t=document.createElement('span'); t.className='tease'; t.textContent='More adventures coming soon'; head.appendChild(t); drawTrio(); }
   $('#eTime').textContent=fmtTime(runT);
   $('#eSparks').textContent=got+' / '+L.sparks.length;
   $('#ePops').textContent=pops+' / '+L.enemies.length;
   $('#eFalls').textContent=String(falls);
-  const whole=last&&chain.length===3;
+  $('#eTotalL').textContent=ch2?'Chapter 2 run':'Whole run';
   $('#eTotalL').hidden=$('#eTotal').hidden=!whole;
-  if(whole) $('#eTotal').textContent=fmtTime(chain[0]+chain[1]+chain[2]);
+  if(whole) $('#eTotal').textContent=fmtTime(total);
   $('#eBest').textContent=best[li]!=null?'Best on this level '+fmtTime(best[li]):'';
-  $('#bNext').textContent=last?'Play again':'Next level';
-  board.now=[null,null,null,null]; boardAdd(li,runT); if(whole) boardAdd(3,chain[0]+chain[1]+chain[2]);
-  world.now=[null,null,null,null]; worldQueue(li,runT); if(whole) worldQueue(3,chain[0]+chain[1]+chain[2]);
-  board.view=whole?3:li; saveBoard(); renderBoard();
-  shareSet(whole?3:li,whole?chain[0]+chain[1]+chain[2]:runT);
+  $('#bNext').textContent=li===4?'Play again':li===2?'Chapter 2':'Next level';
+  board.now=blank(); boardAdd(lb,runT); if(whole) boardAdd(tb,total);
+  world.now=blank(); worldQueue(lb,runT); if(whole) worldQueue(tb,total);
+  board.view=whole?tb:lb; saveBoard(); renderBoard();
+  shareSet(whole?tb:lb,whole?total:runT);
   showOnly('end'); syncChrome(); $('#bNext').focus({preventScroll:true});
   if(!board.tag) openPick();
 }
+// the Chapter 2 ending picture: Zuzu, Samir and Aron side by side
+function drawTrio(){
+  const g=$('#eTrio').getContext('2d'); g.setTransform(2,0,0,2,0,0); g.clearRect(0,0,260,100);
+  g.fillStyle=COL.mustard;
+  for(const [x,y,r] of [[22,30,7],[238,24,8],[98,14,5],[168,18,6],[40,70,4],[224,66,5]]){ g.beginPath(); for(let i=0;i<8;i++){ const a=i*Math.PI/4, rr=i&1?r*.36:r; g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr); } g.closePath(); g.fill(); }
+  g.fillStyle=COL.mint; g.fillRect(34,93,192,4);
+  drawPal(g,74,93,1,1,null,1.7); drawPal(g,188,93,2,-1,null,1.7); drawPal(g,131,95,0,1,null,2.05);
+}
+
+/* rescue chats: after a Chapter 2 boss, Zuzu and the friend he saved talk in bubbles. A tap or a key shows the next one. */
+const talk={i:0,lines:null,at:0};
+function faceIcon(who){ const c=document.createElement('canvas'); c.width=80; c.height=88; const g=c.getContext('2d'); g.scale(2,2); drawPal(g,20,42,who,who?1:-1,null,.84); return c; }
+function startTalk(){
+  talkWait=false; state='talk'; talk.lines=TALK[li]; talk.i=0; talk.at=0;
+  $('#cSays').textContent=''; $('#oChat').hidden=false; syncChrome(); talkNext();
+}
+function talkNext(){
+  if(state!=='talk'||performance.now()-talk.at<350) return;      // a short beat, so mashing jump does not skip a line
+  talk.at=performance.now();
+  const ln=talk.lines[talk.i++]; if(!ln){ endTalk(); return; }
+  const [who,text,flag]=ln, row=document.createElement('div'), p=document.createElement('p'), name=document.createElement('b');
+  row.className='say'+(who===0?' me':' w'+who); name.textContent=PALS[who].name; p.appendChild(name); p.appendChild(document.createTextNode(text+(flag?'\u00a0':'')));      // the flag stays on the line with the last word
+  if(flag){                             // the Jamaican flag, drawn: gold cross, green above and below, black at the sides
+    const f=document.createElement('span');
+    f.innerHTML='<svg class="flag" viewBox="0 0 24 12" role="img" aria-label="the Jamaican flag"><rect width="24" height="12" fill="#009b3a"/><path d="M0 0 12 6 0 12zM24 0 12 6 24 12z" fill="#000"/><path d="M0 0 24 12M24 0 0 12" stroke="#fed100" stroke-width="2.4"/></svg>';
+    p.appendChild(f.firstChild);
+  }
+  row.appendChild(faceIcon(who)); row.appendChild(p); $('#cSays').appendChild(row); sfx.tick();
+  $('#cHint').textContent=talk.i<talk.lines.length?'Tap to go on':'Tap to run on';
+}
+function endTalk(){
+  if(state!=='talk') return;
+  state='play'; $('#oChat').hidden=true; syncChrome(); acc=0; input.jumpPressed=false;
+  banner(BOSS[L.arena.kind].done,'Run for the exit');
+}
+$('#oChat').addEventListener('click',e=>{ if(e.target.closest('#bSkip')) endTalk(); else talkNext(); });
 
 /* leaderboard panel: five rows, this run picked out, and a three-letter tag picker */
 const pick={open:false,l:[0,0,0],i:0}, slotEls=[...document.querySelectorAll('#bPick .slot b')];
+// the tabs show one chapter's boards at a time; the last tab (first, in Chapter 2) flips to the other chapter
+const TABS=[
+  [[0,'1','Level 1, Comet Canyon'],[1,'2','Level 2, Squall Steps'],[2,'3','Level 3, Sunrise Ridge'],[3,'All','Whole run, all three levels'],[4,'Ch2','Chapter 2 boards']],
+  [[0,'Ch1','Chapter 1 boards'],[4,'4','Level 4, Crystal Planet'],[5,'5','Level 5, Pizza World'],[6,'All','Chapter 2 run, levels 4 and 5']]
+];
 function renderBoard(){
   const ol=$('#bList'), v=board.view, useWorld=board.scope==='world'&&world.ok;
+  const tabs=$('#bTabs'), set=(v>3?'1':'0')+(unlocked>=4?'u':'');
+  if(tabs.dataset.set!==set){
+    tabs.dataset.set=set; tabs.textContent='';
+    for(const [b,t,label] of TABS[v>3?1:0]){
+      if(b===4&&v<4&&unlocked<4) continue;           // Chapter 2 stays out of sight until Chapter 1 is finished
+      const x=document.createElement('button'); x.dataset.b=b; x.textContent=t; x.setAttribute('aria-label',label); tabs.appendChild(x);
+    }
+  }
   let lines;
   if(useWorld){                                    // everyone's best time per tag, from the server
     const list=world.rows[v], now=world.now[v], isNow=r=>!!now&&r.n===now.tag&&Math.abs(r.t-now.t)<.0005;
@@ -2133,21 +2702,26 @@ function tipSetup(){
 }
 
 /* ---------- share and challenges ----------
-   A challenge travels in the link: #beat=2.ZUZ.51.20 is level 2 (or "all" for the whole run), the tag, and the time in seconds.
+   A challenge travels in the link: #beat=2.ZUZ.51.20 is level 2 (1 to 5, "all" for the whole Chapter 1 run, or "ch2" for the
+   Chapter 2 run), the tag, and the time in seconds.
    Nothing is sent anywhere; the link carries it all. */
-const BOARD_NAME=THEMES.map((t,i)=>'level '+(i+1)+', '+t.name).concat('the whole run');
+const lvName=i=>'level '+(i+1)+', '+THEMES[i].name;
+const BOARD_NAME=[lvName(0),lvName(1),lvName(2),'the whole run',lvName(3),lvName(4),'Chapter 2'];      // by board number
 let chal=null;                                  // {b, tag, t} from the link
 const shared={b:0,t:0};                         // what the results screen would share
 function readChallenge(){
-  const m=/^#beat=([1-3]|all)\.([A-Z]{3}|-)\.(\d{1,5}\.\d{2})$/.exec(location.hash);
-  chal=m?{b:m[1]==='all'?3:+m[1]-1,tag:m[2]==='-'?null:m[2],t:parseFloat(m[3])}:null;
+  const m=/^#beat=([1-5]|all|ch2)\.([A-Z]{3}|-)\.(\d{1,5}\.\d{2})$/.exec(location.hash);
+  chal=m?{b:m[1]==='all'?3:m[1]==='ch2'?6:boardOf(+m[1]-1),tag:m[2]==='-'?null:m[2],t:parseFloat(m[3])}:null;
   if(chal&&!(chal.t>0)) chal=null;
   const c=$('#tChal');
   $('#tLede').hidden=!!chal; c.hidden=!chal;
   if(chal) c.textContent=(chal.tag||'A friend')+' dares you: beat '+fmtTime(chal.t)+' on '+BOARD_NAME[chal.b]+'.';
   $('#bStart').textContent=chal?'Take the dare':'Start run';
 }
-function startFromTitle(){ if(chal&&chal.b<3){ chain=[]; startLevel(chal.b); } else startGame(); }
+function startFromTitle(){
+  const b=chal?chal.b:3;
+  if(b===3) startGame(); else { chain=[]; startLevel(b===6?3:b>3?b-1:b); }     // a dare starts on its own level; the Chapter 2 run starts on level 4
+}
 function shareSet(b,t){
   shared.b=b; shared.t=t;
   if(chal&&chal.b===b){                         // this run answers the dare
@@ -2157,7 +2731,7 @@ function shareSet(b,t){
 }
 function shareLink(){
   const t=(Math.floor(shared.t*100)/100).toFixed(2);
-  return location.origin+location.pathname+'#beat='+(shared.b===3?'all':shared.b+1)+'.'+(board.tag||'-')+'.'+t;
+  return location.origin+location.pathname+'#beat='+(shared.b===3?'all':shared.b===6?'ch2':shared.b>3?shared.b:shared.b+1)+'.'+(board.tag||'-')+'.'+t;
 }
 function shareFlash(msg){ const n=$('#eBest'); n.textContent=msg; n.classList.add('flash'); setTimeout(()=>n.classList.remove('flash'),1400); }
 async function shareRun(){
@@ -2165,7 +2739,7 @@ async function shareRun(){
   // the video link rides in the text. Copying falls back to one text with both links.
   const url=shareLink(),
     text=(VIDEO?'Watch how 9-year-old Zayn made the game: '+VIDEO+'\n\n':'')+
-      'I ran '+(shared.b<3?'level '+(shared.b+1)+' of Comet Canyon':'all of Comet Canyon')+' in '+fmtTime(shared.t)+'. Beat my time:';
+      'I ran '+(shared.b===3?'all of Comet Canyon':shared.b===6?'Chapter 2 of Comet Canyon':'level '+(shared.b>3?shared.b:shared.b+1)+' of Comet Canyon')+' in '+fmtTime(shared.t)+'. Beat my time:';
   if(navigator.share){
     try{ await navigator.share({title:'Comet Canyon',text,url}); return; }
     catch(e){ if(e&&e.name==='AbortError') return; }
@@ -2176,7 +2750,10 @@ async function shareRun(){
 $('#bShare').addEventListener('click',shareRun);
 addEventListener('hashchange',()=>{ readChallenge(); });
 
-function nextFromResults(){ if(li===2) startGame(); else startLevel(li+1); }
+function nextFromResults(){
+  if(li===4) startGame();                         // after the Chapter 2 ending: back to the very start
+  else{ if(li===2) chain=[]; startLevel(li+1); }  // level 3 leads on to Chapter 2, which keeps its own run time
+}
 function pause(){ if(state!=='play') return; state='pause'; showOnly('pause'); syncChrome(); $('#bResume').focus({preventScroll:true}); }
 function resume(){ if(state!=='pause') return; state='play'; showOnly(null); syncChrome(); acc=0; }
 // back to the title screen from the pause menu: the run is dropped, and the title shows level 1's opening scenery as it does on first load
@@ -2187,7 +2764,7 @@ function goHome(){
 }
 
 $('#bStart').addEventListener('click',()=>{ audioInit(); startFromTitle(); });
-document.querySelectorAll('#tJump .chip').forEach(c=>c.addEventListener('click',()=>{ audioInit(); chain=[]; startLevel(+c.dataset.lv); }));
+document.querySelectorAll('.jump .chip').forEach(c=>c.addEventListener('click',()=>{ audioInit(); chain=[]; startLevel(+c.dataset.lv); }));
 $('#bNext').addEventListener('click',()=>{ audioInit(); nextFromResults(); });
 $('#bRetry').addEventListener('click',()=>{ audioInit(); startLevel(li); });
 $('#bRestart').addEventListener('click',()=>{ audioInit(); startLevel(li); });
@@ -2200,7 +2777,7 @@ document.querySelectorAll('[data-music]').forEach(b=>b.addEventListener('click',
 
 $('#bTag').addEventListener('click',openPick);
 $('#bTagOk').addEventListener('click',()=>closePick(true));
-document.querySelectorAll('#bTabs button').forEach(b=>b.addEventListener('click',()=>{ board.view=+b.dataset.b; renderBoard(); }));
+$('#bTabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ board.view=+b.dataset.b; renderBoard(); } });
 document.querySelectorAll('.board h3 button').forEach(b=>b.addEventListener('click',()=>{ board.scope=b.dataset.s; renderBoard(); }));
 document.querySelectorAll('#bPick .slot button').forEach(btn=>{
   const k=+btn.dataset.i, d=+btn.dataset.d; let wait=0, rep=0;
@@ -2218,6 +2795,11 @@ addEventListener('keydown',e=>{
     if(/^Key[A-Z]$/.test(c)&&!e.metaKey&&!e.ctrlKey&&!e.altKey){ pick.l[pick.i]=c.charCodeAt(3)-65; pick.i=(pick.i+1)%3; drawPick(); sfx.tick(); }
     else if(c==='Enter'){ e.preventDefault(); closePick(true); }
     else if(c==='Escape'&&board.tag) closePick(false);
+    return;
+  }
+  if(state==='talk'){                                // a rescue chat: a key shows the next bubble, Escape skips
+    if(c==='Escape') endTalk();
+    else if(!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey){ e.preventDefault(); talkNext(); }
     return;
   }
   if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(c)) e.preventDefault();
@@ -2271,7 +2853,7 @@ function resize(){
   const portrait=W/H<.8;
   SC=Math.min(W/(portrait?540:720),H/380); VW=W/SC; VH=H/SC; ANCH=portrait?.54:.64;
   if(state==='title'){ snapCam(); camY0=cam.y; }
-  else if(state==='results'||state==='pause') snapCam();
+  else if(state==='results'||state==='pause'||state==='talk') snapCam();
 }
 addEventListener('resize',resize);
 
