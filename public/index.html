@@ -438,6 +438,7 @@ body.is-touch.playing .touch{display:flex}
     <div class="actions">
       <button class="btn" id="bResume">Keep running</button>
       <button class="btn quiet" id="bRestart">Restart level</button>
+      <button class="btn quiet" id="bHome">Home</button>
       <button class="tog" data-music aria-pressed="true">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3h10v11.2a2.8 2.8 0 1 1-2-2.7V7H9v9.2a2.8 2.8 0 1 1-2-2.7z" fill="currentColor"/></svg>
         <span>Music on</span>
@@ -2178,12 +2179,19 @@ addEventListener('hashchange',()=>{ readChallenge(); });
 function nextFromResults(){ if(li===2) startGame(); else startLevel(li+1); }
 function pause(){ if(state!=='play') return; state='pause'; showOnly('pause'); syncChrome(); $('#bResume').focus({preventScroll:true}); }
 function resume(){ if(state!=='pause') return; state='play'; showOnly(null); syncChrome(); acc=0; }
+// back to the title screen from the pause menu: the run is dropped, and the title shows level 1's opening scenery as it does on first load
+function goHome(){
+  if(state!=='pause') return;
+  chain=[]; loadLevel(0); resetWorld(); state='title'; placeHero(L.startX); hero.inv=0; snapCam(); camY0=cam.y;
+  showOnly('title'); syncChrome(); syncTitle(); readChallenge(); $('#bStart').focus({preventScroll:true});
+}
 
 $('#bStart').addEventListener('click',()=>{ audioInit(); startFromTitle(); });
 document.querySelectorAll('#tJump .chip').forEach(c=>c.addEventListener('click',()=>{ audioInit(); chain=[]; startLevel(+c.dataset.lv); }));
 $('#bNext').addEventListener('click',()=>{ audioInit(); nextFromResults(); });
 $('#bRetry').addEventListener('click',()=>{ audioInit(); startLevel(li); });
 $('#bRestart').addEventListener('click',()=>{ audioInit(); startLevel(li); });
+$('#bHome').addEventListener('click',goHome);
 $('#bResume').addEventListener('click',()=>{ audioInit(); resume(); });
 $('#bPause').addEventListener('click',()=>{ if(state==='play') pause(); else if(state==='pause') resume(); });
 $('#bSound').addEventListener('click',e=>{ audioInit(); A.muted=!A.muted; if(A.gain) A.gain.gain.value=A.muted?0:.2; e.currentTarget.setAttribute('aria-pressed',String(!A.muted)); });
