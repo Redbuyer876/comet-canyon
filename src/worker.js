@@ -1,6 +1,6 @@
 // Comet Canyon API. Runs only for /api/* (see run_worker_first in wrangler.jsonc); the game itself is static files in public/.
 //
-//   GET  /api/scores?season=1     the ten best tags on each board: { boards: [[{tag, ms}], ...x4] }
+//   GET  /api/scores?season=1     the ten best tags on each board: { boards: [[{tag, ms}], ...x7] }
 //   POST /api/scores              { season, board, tag, ms } -> { ok, place, boards }
 //   GET  /api/messages            the newest notes for Zayn: { messages: [{ name, body, at }] }
 //   POST /api/messages            { name, body } -> { ok: true, message }
@@ -9,8 +9,10 @@
 // impossible times, junk and floods; they are not proof of a real run.
 
 const SEASONS = [1, 2];                       // bump in step with SCORE_SEASON in public/index.html when level layouts change
+// Boards: 0, 1, 2 = levels 1 to 3, 3 = the whole Chapter 1 run, 4, 5 = levels 4 and 5, 6 = the Chapter 2 run.
 const BOARD_LIMITS = [                     // [fastest, slowest] believable time in ms
-  [20000, 1800000], [20000, 1800000], [20000, 1800000], [60000, 5400000]
+  [20000, 1800000], [20000, 1800000], [20000, 1800000], [60000, 5400000],
+  [50000, 4500000], [50000, 4500000], [100000, 9000000]      // Chapter 2 levels are two and a half times as long
 ];
 const TOP = 10;
 const NAME_MAX = 24, BODY_MAX = 200, SHOW_MESSAGES = 40;
@@ -120,7 +122,7 @@ async function boards(env, season) {
   const { results } = await env.DB.prepare(
     `SELECT board, tag, MIN(ms) AS ms FROM scores WHERE season = ?1 GROUP BY board, tag ORDER BY board, ms`
   ).bind(season).all();
-  const out = [[], [], [], []];
+  const out = BOARD_LIMITS.map(() => []);
   for (const r of results) if (out[r.board] && out[r.board].length < TOP) out[r.board].push({ tag: r.tag, ms: r.ms });
   return out;
 }
@@ -134,7 +136,7 @@ async function postScore(env, req) {
   if (!b) return fail('bad request');
   const season = +b.season, board = +b.board, ms = Math.round(+b.ms), tag = String(b.tag || '');
   if (!SEASONS.includes(season)) return fail('season');
-  if (!(board >= 0 && board <= 3 && Number.isInteger(board))) return fail('board');
+  if (!(Number.isInteger(board) && board >= 0 && board < BOARD_LIMITS.length)) return fail('board');
   if (!/^[A-Z]{3}$/.test(tag)) return fail('tag');
   if (BAD_TAGS.has(tag)) return refuse('tag not allowed');
   const [lo, hi] = BOARD_LIMITS[board];
