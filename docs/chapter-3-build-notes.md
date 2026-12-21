@@ -34,7 +34,8 @@ What was built from `docs/chapter-3-brief.md`, the choices made where the brief 
   - `floes`: two drifting ice slabs across a gap too wide to jump in one go; they swing towards each other, so a player waits on one for the next to come close.
   Level 6 uses terraces and bridges; level 7 uses floes, plus a bridge and one set of terraces.
 - **Look.** Jamaica: a warm morning sky turning to day, a big sun, layered green mountains with palm silhouettes, a green ground with grass tufts and the odd gold flower, a gold stripe under the path. The flag's green and gold are used as those accents. Snow Planet: snow drifts and leaning ice slabs, a ringed mint planet in the sky, falling snow drawn over everything, a snowy edge with icicles under it.
-- **Music.** Level 6 is a sunny tune with its chords on the off-beat; level 7 is a slow, twinkly minor tune of bells. Both are new and original (`SONGS.lv5`, `SONGS.lv6`). The bosses use the existing boss theme, as Chapter 2's did.
+- **Little spiders (added after review, at the owner's request).** In Jamaica every other Drizzle walker is a little spider instead: a small copy of the Big Creepy Spider. It creeps about slowly, then scurries at Samir once he is within about 480 px, at 200 px/s (a Drizzle walks at 55, Samir runs at 520). It never runs off a ledge or up a wall. Hop over it, stomp it, or Blaze or Star Form through it; touching it otherwise takes a glow point. Level 6 has 13 of them and 14 Drizzle walkers. They count toward "Drizzles popped" on the results screen.
+- **Music.** Level 6 is a steel-drum calypso (changed after review): a steel-pan lead (the `pan` voice), a bouncing bass and chord strums on the off-beats (`chop`); level 7 is a slow, twinkly minor tune of bells. Both are new and original (`SONGS.lv5`, `SONGS.lv6`). The bosses use the existing boss theme, as Chapter 2's did.
 - **Title and preview text.** "Five levels, five bosses" became "Seven levels, seven bosses", and "help him save his friends" became "help him save his friends and his family", since Chapter 3 saves family. The app manifest (`public/manifest.webmanifest`) still said "three levels and three storm bosses" from before Chapter 2, so it now says the same as the link preview.
 
 ## Numbers to tune
@@ -50,6 +51,7 @@ What was built from `docs/chapter-3-brief.md`, the choices made where the brief 
 | Snow Riddler: throws before the hat comes off, time bare | kind 7: `b.n>=3`, `b.t=2.2-rage*.05` | 3, 2.2 s down to 1.8 s |
 | Snow Riddler: rolling snowball speed | kind 7: `vx:b.face*360*PACE3` | about 430 px/s |
 | Snowmen: how long they last, hop speed, most at once | `shots` type `mini`: `life:6`, `130*PACE3`, `alive+i<3` | 6 s, about 155 px/s, 3 |
+| Little spiders: chase speed | `SPIDERLING` | 200 px/s |
 | Star Form length and speed | `STAR`, `STAR_RUN` | 8 s, 760 (unchanged) |
 | Par times (S, A, B) | third argument of `makeLevel` | 240, 312, 445 s for both levels, as Chapter 2 |
 | Believable times on the World boards | `BOARD_LIMITS` in `src/worker.js` | 50 s to 75 min per level, 100 s to 150 min for the run (as Chapter 2) |
