@@ -1333,7 +1333,7 @@ function makeSong(o){
     else lead[bi*16+k]=cur={m:pitch(tk),n:1};
   }));
   const chords=o.chords.split(' ').map(c=>{ let i=1, r=PC[c[0].toLowerCase()]; if(c[1]==='#'){ r++; i=2; } else if(c[1]==='b'){ r--; i=2; } return {r:(r+12)%12,min:c[i]==='m'}; });
-  return {sd:60/o.bpm/4,len,lead,chords,bass:o.bass,arp:o.arp,drums:o.drums,wave:o.wave||'square',lv:o.lv||1,bv:o.bv||.36,echo:o.echo||0,up:o.up||0};
+  return {sd:60/o.bpm/4,len,lead,chords,bass:o.bass,arp:o.arp,drums:o.drums,wave:o.wave||'square',lv:o.lv||1,bv:o.bv||.36,echo:o.echo||0,up:o.up||0,pan:!!o.pan,chop:o.chop||null};
 }
 const SONGS={
   /* title and results: slow and starry */
@@ -1442,25 +1442,25 @@ const SONGS={
     'e6 . c6 . g5 . e5 . g5 . bb5 . c6 - - .',
     'f5 a5 c6 f6 . c6 . a5 f5 a5 c6 f6 . c6 . a5',
     'g5 - e5 - c5 - e5 - g5 - c6 - . . . .']}),
-  /* level 6, Jamaica: sunny and swaying, the chords on the off-beat */
-  lv5:makeSong({bpm:146,echo:.28,chords:'G G C C D D G G Em Em C C A A D D',
-    bass:'r..r..R.r..r.R..',arp:'..0...2...0...3.',drums:'k...s..hk.h.s..h',lead:[
-    'b4 . d5 . g5 - - . f#5 . g5 . d5 - - .',
-    'b4 . d5 . g5 - a5 . b5 - a5 . g5 - - .',
-    'c5 . e5 . g5 - - . e5 . g5 . c6 - - .',
-    'c6 . b5 . a5 . g5 . e5 - - - . . d5 e5',
-    'f#5 . a5 . d6 - - . c6 . a5 . f#5 - - .',
-    'a5 . f#5 . d5 . f#5 . a5 - - - . . b5 c6',
-    'd6 - b5 . g5 - b5 . d6 - - . b5 . g5 .',
-    'g5 . a5 . b5 . d6 . g5 - - - . . . .',
-    'e5 - - g5 b5 - - e6 - - b5 . g5 . e5 .',
-    'e5 . g5 . b5 . d6 . b5 - g5 - e5 - - .',
-    'c5 - - e5 g5 - - c6 - - g5 . e5 . c5 .',
-    'c6 . b5 . a5 . g5 . e5 . g5 . a5 - - .',
-    'a4 . c#5 . e5 . a5 . c#6 - - . a5 . e5 .',
-    'e5 . a5 . c#6 . e6 . c#6 - a5 - e5 - - .',
-    'd5 - f#5 - a5 - d6 - c6 - a5 - f#5 - d5 -',
-    'a5 . f#5 . d5 . f#5 . a5 - - - . . . .']}),
+  /* level 6, Jamaica: a sunny steel-drum calypso. Steel-pan lead, a bouncing 3-3-2 bass, chord strums on the off-beats. */
+  lv5:makeSong({bpm:124,pan:true,lv:1.25,echo:.22,bv:.4,chords:'C F G C C F G C F F C C G G C C',
+    bass:'r..R..r.r..R..r.',arp:'................',chop:'..x...x...x.x.x.',drums:'k.hsk.h.k.hsk.hh',lead:[
+    'e5 . . g5 . . c6 . e6 . . c6 . . g5 .',
+    'f5 . . a5 . . c6 . a5 . . f5 . . c5 .',
+    'g5 . . b5 . . d6 . f6 . e6 . d6 . b5 .',
+    'c6 . e6 . g6 . e6 . c6 - - . . . g5 a5',
+    'e5 . . g5 . . c6 . e6 . . d6 . . c6 .',
+    'a5 . . c6 . . f6 . e6 . . d6 . . c6 .',
+    'b5 . . d6 . . g6 . f6 . d6 . b5 . g5 .',
+    'c6 - . . g5 . e5 . c5 - . . . . . .',
+    'a5 . a5 . c6 . a5 . f5 . . a5 . . c6 .',
+    'd6 . c6 . a5 . f5 . a5 - . . . . . .',
+    'g5 . g5 . e6 . c6 . g5 . . e5 . . g5 .',
+    'c6 . b5 . c6 . e6 . g6 - . . . . e6 f6',
+    'g6 . . f6 . . d6 . b5 . . d6 . . f6 .',
+    'e6 . d6 . b5 . g5 . b5 . d6 . g6 . . .',
+    'e6 . . d6 . . c6 . g5 . . e5 . . g5 .',
+    'c6 . . . e6 . . . c6 - - . . . . .']}),
   /* level 7, Snow Planet: cold and twinkly, a slow minor waltz of bells over a steady beat */
   lv6:makeSong({bpm:132,wave:'triangle',lv:1.2,echo:.45,up:12,chords:'Dm Dm Bb Bb F F C C Dm Dm Gm Gm Bb C A A',
     bass:'r.......R...r...',arp:'0.2.3.4.3.2.0.2.',drums:'k.....h.s...h.h.',lead:[
@@ -1523,9 +1523,19 @@ function kick(t){
   g.gain.setValueAtTime(.5,t); g.gain.exponentialRampToValueAtTime(.0001,t+.15);
   o.connect(g); g.connect(M.out); o.start(t); o.stop(t+.17);
 }
+// a steel-drum note: a bright strike that rings and fades, made of a few sine partials
+function pan(t,f,vol){
+  const c=A.ctx, g=c.createGain(), d=.55;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.006); g.gain.exponentialRampToValueAtTime(.0008,t+d);
+  g.connect(M.out); if(M.send) g.connect(M.send);
+  for(const [m,a] of [[1,1],[2,.42],[3.01,.12],[4.2,.06]]){
+    const o=c.createOscillator(), og=c.createGain(); o.type='sine'; o.frequency.setValueAtTime(f*m,t); og.gain.value=a;
+    o.connect(og); og.connect(g); o.start(t); o.stop(t+d+.02); }
+}
 function playStep(S,step,t){
   const k=step&15, ch=S.chords[(step>>4)%S.chords.length], sd=S.sd;
-  const ld=S.lead[step]; if(ld) voice(t,hz(ld.m),ld.n*sd*.92,S.wave,.2*S.lv,true);
+  const ld=S.lead[step]; if(ld){ if(S.pan) pan(t,hz(ld.m),.2*S.lv); else voice(t,hz(ld.m),ld.n*sd*.92,S.wave,.2*S.lv,true); }
+  if(S.chop&&S.chop[k]==='x') for(const iv of [0,ch.min?3:4,7]) voice(t,hz((ch.r>7?48:60)+ch.r+iv),sd*.55,'square',.03,false);   // an off-beat chord strum
   const b=S.bass[k];
   if(b!=='.'&&b!=='-'){ let n=1; while(k+n<16&&S.bass[k+n]==='-') n++;
     voice(t,hz(43+(ch.r+5)%12+(b==='R'?12:0)),n*sd*.9,'triangle',S.bv,false); }
