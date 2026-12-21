@@ -827,8 +827,8 @@ function pieces(b){
     terraces(n){ for(let i=0;i<n;i++){ a=flat(260); trail(a+50,a+210,52); if(i===1) walker(a+70,a+200); line(24,-60); } a=flat(300); trail(a+40,a+260,60); },
     // a plank bridge over a gap: the planks touch, so a runner crosses without a jump, but each one drops soon after it is stood on
     bridge(n){ a=pit(n*150); for(let i=0;i<n;i++) plat(a+4+i*150,142,0,2,{ref:a-4,crumble:true}); },
-    // ice floes: two drifting slabs across a gap too wide to jump in one go. Wait on a floe for the next one to come close.
-    floes(){ a=pit(900); plat(a+130,130,0,0,{ref:a-4,mx:70,per:3.8}); plat(a+520,130,0,0,{ref:a-4,mx:70,per:3.8}); arc(a+60,a+330,a-4,64,40,4); arc(a+450,a+840,a-4,64,40,5); },
+    // ice floes: two drifting slabs across a gap too wide to jump in one go. They swing towards each other; wait on a floe for the next one to come close.
+    floes(){ a=pit(800); plat(a+130,130,0,0,{ref:a-4,mx:70,per:3.8}); plat(a+460,130,0,0,{ref:a-4,mx:70,per:3.8}); arc(a+60,a+300,a-4,64,40,4); arc(a+400,a+760,a-4,64,40,5); },
     // the run-in, a lantern, the arena and the way out
     boss(kind){ a=curve(700,200); gate(a+30); trail(a+120,a+640,60); a=flat(480); lantern(a+170); b.arena(kind);
       a=flat(900); b.finish(a+440); trail(a+90,a+360,60); flat(800); }
@@ -1101,12 +1101,12 @@ const LEVELS = [
     k.bridge(4); a=flat(400); walker(a+160,a+360); k.climb(900,280); k.rest();
     k.stair(); k.slide(1100,440); k.trench(); k.rest();
     k.terraces(4); k.drift(); k.rest(); k.road(true); k.rollers(2,85,true);
-    k.bridge(5); k.lift(); a=flat(440); shower(a+220,150); row(a+160,a+280,a+160,34,3); k.hop(260); k.rest();
+    k.bridge(5); flat(300); k.lift(); a=flat(440); shower(a+220,150); row(a+160,a+280,a+160,34,3); k.hop(260); k.rest();
     k.rest(); k.dip(760,120); k.crumble(4); a=flat(520); walker(a+200,a+440); k.slide(1000,360); k.ramp(340,50); k.rest();
     k.starRun(); k.rest();
     k.terraces(3); k.garden(); k.climb(900,300,true); k.rest();
     k.slide(1400,560); k.leap(); k.rest(600);
-    k.rollers(2,80,true); k.bridge(4); k.hop(240,true); k.drift(); k.rest();
+    k.rollers(2,80,true); k.bridge(4); flat(260); k.hop(240,true); k.drift(); k.rest();
     k.road(); k.lift(); flat(480); k.stair({crumble:true}); k.rest();
     k.slide(1000,400); k.trench(); k.rest(); k.terraces(3); k.climb(900,300); k.rest();
     k.garden(); k.bridge(6); a=flat(520); walker(a+200,a+440); k.slide(900,300); k.ramp(300,40); k.rest();
@@ -1120,7 +1120,7 @@ const LEVELS = [
   makeLevel(6,[240,312,445],b=>{
     const k=pieces(b), {flat,trail,row,walker,shower}=b; let a;
     flat(700); flat(780); trail(320,720);
-    k.rollers(2,75,true); k.floes(); k.hop(260,true); k.rest();
+    k.rollers(2,75,true); k.floes(); flat(260); k.hop(260,true); k.rest();
     k.road(true); k.slide(1000,340); k.ramp(300,40); k.rest();
     k.garden(); k.floes(); k.rest(); k.climb(900,280); k.rest();
     k.slide(1200,420); k.trench(); k.rest(); k.bridge(4); a=flat(520); walker(a+200,a+440);
@@ -1173,6 +1173,7 @@ try{
   for(let i=0;i<7;i++){ const v=parseFloat(localStorage.getItem('comet-canyon-best-'+i)); if(v>0) best[i]=v; }
 }catch(e){}
 if((best[2]!=null||beatCh1)&&unlocked<4){ unlocked=4; save('comet-canyon-unlocked',unlocked); }      // finished Chapter 1 before Chapter 2 existed
+if(best[4]!=null&&unlocked<6){ unlocked=6; save('comet-canyon-unlocked',unlocked); }                 // finished level 5 before Chapter 3 existed
 function save(k,v){ try{ localStorage.setItem(k,String(v)); }catch(e){} }
 
 /* ---------- leaderboard: the ten fastest runs per level and for the whole run, kept on this device ----------
