@@ -341,6 +341,17 @@ a.btn[hidden]{display:none}
   .actions:has(.jump:not([hidden])) .tiprow{display:flex}
   #oTitle .card:has(.jump:not([hidden])) .lede:not(.chal){display:none}
 }
+/* upright phones once the Chapter 3 row shows: three rows of level buttons need the room, so the story line steps aside
+   (as it does on sideways phones), then the Chip in line under Start run (the top-right Chip in button stays), then the key help */
+@media (max-width:599px) and (max-height:899px){
+  #oTitle .card:has(#tJump3:not([hidden])) .lede:not(.chal){display:none}
+}
+@media (max-width:599px) and (min-width:351px) and (max-height:760px){
+  .actions:has(#tJump3:not([hidden])) .tiprow{display:none}
+}
+@media (max-width:599px) and (max-height:600px){
+  #oTitle .card:has(#tJump3:not([hidden])) .keys{display:none}
+}
 @media (max-width:380px){
   #bTipTitle i{display:none}
   .hud{gap:9px;padding:8px 10px}

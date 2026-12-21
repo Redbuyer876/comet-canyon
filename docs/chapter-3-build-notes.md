@@ -24,6 +24,7 @@ What was built from `docs/chapter-3-brief.md`, the choices made where the brief 
 - **Finish signs.** Level 6 says "LEVEL 7". Level 7 says "HOME", because the Chapter 3 ending is Zuzu at home.
 - **The Chapter 3 ending.** A flat house (plum walls, persimmon roof, lit windows) under the stars, with Zuzu between Ali and Ra Ra. The heading, teaser, rank and buttons work as in Chapter 2. "Play again" goes back to level 1.
 - **Getting to Chapter 3.** The title screen shows a Chapter 3 row (levels 6 and 7) once level 5 has been finished. Players who finished level 5 before Chapter 3 existed get it too (from their saved level 5 best time), as Chapter 2 did for Chapter 1. On the level 5 results screen the main button now says "Chapter 3" instead of "Play again".
+- **Room on the title screen.** On upright phones, a third row of level buttons pushed the title into the top bar. Once the Chapter 3 row shows, the story line steps aside (as it already did on sideways phones for Chapter 2), and on phones up to 760 px tall the Chip in line under Start run does too (the top-right Chip in button stays). On very short phones the key help steps aside as well. Nothing changes for players who have not unlocked Chapter 3.
 - **Chapter 3 run.** Levels 6 and 7 played back to back, started from level 6. Its own board (9) and dare link (`#beat=ch3...`). The rank on the ending counts both levels, as Chapter 2's does.
 - **Leaderboard tabs.** One chapter at a time, as before. Chapter 1: `1 2 3 All Ch2`. Chapter 2: `Ch1 4 5 All Ch3`. Chapter 3: `Ch2 6 7 All`. A chapter's tab stays hidden until the chapter before it is finished.
 - **Locked dares.** A Chapter 3 dare (`#beat=6...`, `#beat=7...` or `#beat=ch3...`) opened before Chapter 3 is unlocked shows the dare, then a second line, "Finish Chapter 2 to unlock this dare." The button says "Start run" and starts a normal run from level 1. Once Chapter 3 is unlocked the same link works as a normal dare. Chapter 2 dares stay open to everyone, as before.
@@ -34,7 +35,7 @@ What was built from `docs/chapter-3-brief.md`, the choices made where the brief 
   Level 6 uses terraces and bridges; level 7 uses floes, plus a bridge and one set of terraces.
 - **Look.** Jamaica: a warm morning sky turning to day, a big sun, layered green mountains with palm silhouettes, a green ground with grass tufts and the odd gold flower, a gold stripe under the path. The flag's green and gold are used as those accents. Snow Planet: snow drifts and leaning ice slabs, a ringed mint planet in the sky, falling snow drawn over everything, a snowy edge with icicles under it.
 - **Music.** Level 6 is a sunny tune with its chords on the off-beat; level 7 is a slow, twinkly minor tune of bells. Both are new and original (`SONGS.lv5`, `SONGS.lv6`). The bosses use the existing boss theme, as Chapter 2's did.
-- **Title and preview text.** "Five levels, five bosses" became "Seven levels, seven bosses", and "help him save his friends" became "help him save his friends and his family", since Chapter 3 saves family.
+- **Title and preview text.** "Five levels, five bosses" became "Seven levels, seven bosses", and "help him save his friends" became "help him save his friends and his family", since Chapter 3 saves family. The app manifest (`public/manifest.webmanifest`) still said "three levels and three storm bosses" from before Chapter 2, so it now says the same as the link preview.
 
 ## Numbers to tune
 
@@ -55,7 +56,7 @@ What was built from `docs/chapter-3-brief.md`, the choices made where the brief 
 
 ## Sizes
 
-Levels 6 and 7 finish at 70,750 and 69,650 px, measured to the finish sign as in the Chapter 2 notes' table of `L.finish.x` (Chapter 2: 69,886 and 69,706). They have 583 and 538 sparks (Chapter 2: 551 and 529). Each has 21 lanterns, the last one right before the arena.
+Levels 6 and 7 are 72,010 and 70,510 px long, measured the same way as the Chapter 2 notes (Chapter 2: 71,146 and 70,966). They have 583 and 538 sparks (Chapter 2: 551 and 529). Each has 21 lanterns, the last one right before the arena.
 
 ## Before this goes live
 

@@ -1,7 +1,7 @@
 {
   "name": "Comet Canyon",
   "short_name": "Comet Canyon",
-  "description": "Run Zuzu the comet home through three levels and three storm bosses before the sun comes up.",
+  "description": "Run Zuzu the comet home before the sun comes up, then help him save his friends and his family. Seven levels and seven bosses.",
   "start_url": "/",
   "scope": "/",
   "display": "fullscreen",
