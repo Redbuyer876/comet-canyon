@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comet Canyon</title>
-<meta name="description" content="Comet Canyon: run Zuzu the comet home before the sun comes up, then help him save his friends and his family. Seven levels and seven bosses. Free to play in your browser.">
+<meta name="description" content="Comet Canyon: run Zuzu the comet home before the sun comes up, then help him save his friends and his family. Eight levels and eight bosses. Free to play in your browser.">
 <meta name="theme-color" content="#17163a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Comet Canyon">
 <meta property="og:title" content="Comet Canyon">
-<meta property="og:description" content="Run Zuzu the comet home before the sun comes up, then help him save his friends and his family. Seven levels and seven bosses. Free to play in your browser.">
+<meta property="og:description" content="Run Zuzu the comet home before the sun comes up, then help him save his friends and his family. Eight levels and eight bosses. Free to play in your browser.">
 <meta property="og:url" content="https://playcometcanyon.com/">
 <meta property="og:image" content="https://playcometcanyon.com/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -476,7 +476,7 @@ body.is-touch.playing .touch{display:flex}
   <button class="tog tip" id="bTipTitle" data-tip><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.5 2.9 10.6a4.4 4.4 0 0 1 6.2-6.3l.9.9.9-.9a4.4 4.4 0 0 1 6.2 6.3z" fill="currentColor"/></svg><span><i>Chip in </i><b>$1</b></span></button>
   <div class="card">
     <h1>Comet Canyon</h1>
-    <p class="lede" id="tLede">Zuzu fell out of the night sky. Run him home before the sun comes up, then help him save his friends and his family. Seven levels, seven bosses.</p>
+    <p class="lede" id="tLede">Zuzu fell out of the night sky. Run him home before the sun comes up, then help him save his friends and his family. Eight levels, eight bosses.</p>
     <p class="lede chal" id="tChal" hidden></p>
     <dl class="keys key-only">
       <dt>Run</dt><dd>Arrow keys or A / D</dd>
@@ -512,6 +512,10 @@ body.is-touch.playing .touch{display:flex}
         <button class="chip" data-lv="5" aria-label="Chapter 3, level 6, Jamaica">6</button>
         <button class="chip" data-lv="6" aria-label="Chapter 3, level 7, Snow Planet">7</button>
       </div>
+      <div class="jump" id="tJump4" hidden>
+        <span>Chapter 4</span>
+        <button class="chip" data-lv="7" aria-label="Chapter 4, level 8, Green Hell">8</button>
+      </div>
     </div>
     <span class="best" id="tBest"></span>
   </div>
@@ -541,7 +545,7 @@ body.is-touch.playing .touch{display:flex}
       <dl class="stats">
         <dt>Time</dt><dd id="eTime"></dd>
         <dt>Sparks</dt><dd id="eSparks"></dd>
-        <dt>Drizzles popped</dt><dd id="ePops"></dd>
+        <dt id="ePopsL">Drizzles popped</dt><dd id="ePops"></dd>
         <dt>Burnouts</dt><dd id="eFalls"></dd>
         <dt id="eTotalL">Whole run</dt><dd id="eTotal"></dd>
       </dl>
@@ -687,7 +691,12 @@ const THEMES = [
   { name:'Snow Planet',
     sky0:['#0e1236','#152052','#1d3068','#2a4680','#3e6296','#5a82aa'], sky1:['#141a44','#1e2a5e','#2c3e78','#40588e','#5a76a4','#7e9cbc'],
     far:['#5a74a8','#7a92bc'], mid:['#34508a','#46629a'], deep:'#16264a', dot:'#1e3160', strata:'#8fb8e8', rim:'#f7edda', slab:'#3a5c92',
-    shape:6, star:[.9,.6], moon:false, sun:false, ringed:true, snow:true, decor:4 }
+    shape:6, star:[.9,.6], moon:false, sun:false, ringed:true, snow:true, decor:4 },
+  // Chapter 4
+  { name:'Green Hell',
+    sky0:['#040807','#07110c','#0b1c12','#102a18','#183c1c','#26521e'], sky1:['#050908','#09150e','#0f2414','#18361a','#264c1c','#40641c'],
+    far:['#12301f','#1a3a20'], mid:['#081a10','#0c2212'], deep:'#050e08', dot:'#0c2010', strata:'#3f8f2a', rim:'#9be23c', slab:'#1d3a24',
+    shape:7, star:[.3,.12], moon:false, sun:false, eyeMoon:true, slime:true, decor:5 }
 ];
 const BOSS = [null,
   { name:'Old Grumble',   hp:4, hint:'Jump the shockwaves. Stomp his head.', done:'Storm broken' },
@@ -698,7 +707,9 @@ const BOSS = [null,
   { name:'The Big Gorilla',   hp:10, hint:'Watch the shadow. Stomp its head when it is worn out.', done:'Aron is free' },
   // Chapter 3: as many hit points as Chapter 2, a little quicker (BOSS_PACE3). Each holds two of the family.
   { name:'The Big Creepy Spider', hp:10, hint:'Dodge the webs. Stomp it when it drops down.',            done:'Grandma and Grandpa are free' },
-  { name:'The Snow Riddler',      hp:10, hint:'Dodge the snowballs. Stomp his head when his hat is off.', done:'Ali and Ra Ra are free' }
+  { name:'The Snow Riddler',      hp:10, hint:'Dodge the snowballs. Stomp his head when his hat is off.', done:'Ali and Ra Ra are free' },
+  // Chapter 4: the Giant Green Blob holds nobody. It is after Zuzu.
+  { name:'The Giant Green Blob',  hp:10, hint:'Dodge the slime. Stomp it when it lands flat.',           done:'The Giant Green Blob is beaten' }
 ];
 /* The friends and family. Each has a body colour from the palette (c), a second colour for feet and trim (f),
    and a chat bubble colour (b, text in t). Ali and Ra Ra share Zuzu's orange; Ali wears a mustard bow, Ra Ra a moustache. */
@@ -727,6 +738,7 @@ function fmtTime(t){ const m=Math.floor(t/60), s=t-m*60; return m+':'+(s<10?'0':
 const R=15, G=2000, ACC=560, BRAKE=2400, FRIC=460, RUN=520, MAXS=1100, SLOPE=900, DRAG=70;
 const JUMP=700, JCUT=260, AIRACC=720, BLAZE=800, STEEP=2.1, TOL=1.0, STEP=1/120;
 const STAR=8, STAR_RUN=760;
+const GOO=230;                                  // the fastest anyone can wade through a slime bog (the player runs at 520)
 const SPIDERLING=200;                           // how fast Jamaica's little spiders scurry at the player (a Drizzle walks at 55; the player runs at 520)                     // Star Form: how long it lasts, and Zuzu's running speed while it does
 
 /* ---------- terrain lookup ---------- */
@@ -751,7 +763,7 @@ function groundAng(x){ const i=seg(x), a=PTS[i], b=PTS[i+1]; if(b[2]) return 0; 
 // Terrain calls return the x where that piece starts, so props can be placed relative to it.
 function makeLevel(idx,par,script){
   const pts=[[-700,0]]; let X=-700, Y=0;
-  const d={sparks:[],plats:[],en:[],thorns:[],vents:[],gates:[],lanterns:[],gems:[],arena:null,finish:0};
+  const d={sparks:[],plats:[],en:[],thorns:[],vents:[],gates:[],lanterns:[],gems:[],goo:[],arena:null,finish:0};
   const to=(x,y,gap)=>{ pts.push(gap?[x,y,1]:[x,y]); X=x; Y=y; };
   const row=(x0,x1,ref,up,n)=>{ for(let i=0;i<n;i++) d.sparks.push({x:lerp(x0,x1,n===1?.5:i/(n-1)),ref,up}); };
   const b={
@@ -772,6 +784,7 @@ function makeLevel(idx,par,script){
     gate(x,dir){ d.gates.push({x,dir:dir||1}); },
     lantern(x){ d.lanterns.push({x}); },
     gem(x,up){ d.gems.push({x,up}); },
+    goo(x0,x1){ d.goo.push({x0,x1}); },
     arena(kind){ const x0=X;
       if(kind===3){ b.curve(420,220); b.flat(60); b.curve(420,-220); b.gate(x0+60,1); b.gate(X-60,-1); }
       else if(kind>3){ b.flat(960); d.gems.push({x:x0+300,up:96,arena:true}); }       // a wider floor, with a Star Form gem a jump up
@@ -787,13 +800,14 @@ function makeLevel(idx,par,script){
     sparks:d.sparks.map(s=>({x:s.x,y:gy(s.ref==null?s.x:s.ref)-s.up,got:false,ph:s.x*.05})).sort((p,q)=>p.x-q.x),
     plats:d.plats.map(p=>{ const y=gy(p.ref)-p.up; return {x0:p.x,x:p.x,w:p.w,y0:y,y,mx:p.mx,my:p.my,per:p.per,ph:(p.x*.013)%6.2832,crumble:p.crumble,ct:0,falling:false,vy:0,rt:0,px:p.x,py:y,dx:0,dy:0}; }),
     enemies:d.en.map(e=>e.kind===0
-      ? {kind:idx===5&&(nWalk++&1)?3:0,x0:e.x0,x1:e.x1,x:(e.x0+e.x1)/2,y:0,dir:-1,alive:true,ph:e.x0}
+      ? {kind:idx===5&&(nWalk++&1)?3:idx===7?4:0,x0:e.x0,x1:e.x1,x:(e.x0+e.x1)/2,y:0,dir:-1,alive:true,ph:e.x0,up:0,vy:0,air:false,sq:0}      // Green Hell: every walker is a hopping blob
       : {kind:e.kind,x:e.x,by:gy(e.x)-e.up,y:gy(e.x)-e.up,amp:e.amp,alive:true,ph:e.x,cd:1}),
     thorns:d.thorns.map(t=>({x:t.x,y:gy(t.x)})),
     vents:d.vents.map(v=>({x:v.x,y:gy(v.x),t:0})),
     gates:d.gates.map(g=>({x:g.x,y:gy(g.x),dir:g.dir,cool:0})),
     lanterns:d.lanterns.map(l=>({x:l.x,y:gy(l.x),lit:false})),
     gems:d.gems.map(m=>({x:m.x,y:gy(m.x)-m.up,arena:!!m.arena,got:false})),
+    goo:d.goo.map(g=>({x0:g.x0,x1:g.x1,y:gy(g.x0+1)})),
     arena:d.arena,
     finish:{x:d.finish,y:gy(d.finish)}
   };
@@ -803,7 +817,7 @@ function makeLevel(idx,par,script){
 /* Course pieces for Chapter 2. Each is a stretch that Chapter 1 lays out by hand (a ramp over a gap, a slab stair,
    a trench with a vent...), wrapped up so the two long levels can be laid out by name. */
 function pieces(b){
-  const {flat,line,curve,bump,pit,trail,arc,row,plat,walker,hover,shower,thorn,vent,gate,lantern,gem}=b; let a,c,e;
+  const {flat,line,curve,bump,pit,trail,arc,row,plat,walker,hover,shower,thorn,vent,gate,lantern,gem,goo}=b; let a,c,e;
   const cr={crumble:true};
   const k={
     rest(n){ a=flat(n||560); lantern(a+210); },
@@ -841,6 +855,9 @@ function pieces(b){
     bridge(n){ a=pit(n*150); for(let i=0;i<n;i++) plat(a+4+i*150,142,0,2,{ref:a-4,crumble:true}); },
     // ice floes: two drifting slabs across a gap too wide to jump in one go. They swing towards each other; wait on a floe for the next one to come close.
     floes(){ a=pit(800); plat(a+130,130,0,0,{ref:a-4,mx:70,per:3.8}); plat(a+460,130,0,0,{ref:a-4,mx:70,per:3.8}); arc(a+60,a+300,a-4,64,40,4); arc(a+400,a+760,a-4,64,40,5); },
+    // Chapter 4. A slime bog: a sticky pool on flat ground that slows a runner to a wade. Star Form runs straight over it.
+    // There is clear ground on both sides, so the jump after a bog always has a run-up. foe: 1 a blob floating over it, 2 one that drips.
+    bog(n,foe){ a=flat(n+500); goo(a+250,a+250+n); trail(a+290,a+210+n,64); if(foe===1) hover(a+250+n/2,122,22); if(foe===2) shower(a+250+n/2,150); },
     // the run-in, a lantern, the arena and the way out
     boss(kind){ a=curve(700,200); gate(a+30); trail(a+120,a+640,60); a=flat(480); lantern(a+170); b.arena(kind);
       a=flat(900); b.finish(a+440); trail(a+90,a+360,60); flat(800); }
@@ -1148,6 +1165,28 @@ const LEVELS = [
     k.hop(260,true); k.lift(); a=flat(440); shower(a+220,150); row(a+160,a+280,a+160,34,3); k.climb(900,280,true); k.rest();
     k.terraces(3); k.rollers(2,85,true);
     k.boss(7);
+  }),
+
+  /* 8 · Green Hell: a dark, slimy planet of bogs and hopping green blobs. Boss: the Giant Green Blob. */
+  makeLevel(7,[240,312,445],b=>{
+    const k=pieces(b), {flat,trail,row,walker,shower}=b; let a;
+    flat(700); flat(780); trail(320,720);
+    k.rollers(2,75,true); k.bog(400); k.hop(240); k.rest();
+    k.slide(900,300); k.ramp(260,30); k.bog(500,1); k.rest();
+    k.stair(); k.drift(); k.rest(); k.climb(900,280,true); k.rest();
+    k.garden(); k.bog(400,2); k.crumble(3); a=flat(520); walker(a+200,a+440); k.rest();
+    k.slide(1200,420); k.trench(); k.rest(); k.road(true); k.rollers(2,85,true);
+    k.bridge(5); flat(300); k.lift(); a=flat(440); shower(a+220,150); row(a+160,a+280,a+160,34,3); k.bog(600,1); k.rest();
+    k.starRun(); k.rest();
+    k.terraces(3); k.bog(400,2); k.hop(260,true); k.rest(); k.slide(1400,560); k.leap(); k.rest(600);
+    k.rollers(2,80,true); k.floes(); flat(260); k.bog(500,1); k.rest();
+    k.road(); k.lift(); flat(480); k.stair({crumble:true}); k.rest();
+    k.climb(1000,320,true); k.rest(); k.garden(); k.bridge(4); a=flat(520); walker(a+200,a+440); k.rest();
+    k.slide(1000,400); k.trench(); k.rest(); k.bog(600,2); k.drift(); flat(420); k.drift(); k.rest();
+    k.road(true); k.hop(240,true); k.bog(400,1); k.rest();
+    k.slide(1100,440); k.leap(); k.rest(600); k.crumble(4); a=flat(520); walker(a+200,a+440); k.climb(900,300); k.rest();
+    k.terraces(3); k.bog(500,2); k.rollers(1,80,true);
+    k.boss(8);
   })
 ];
 
@@ -1160,7 +1199,7 @@ let got=0, pops=0, falls=0, cp=-1;
 let boss=null, fight=false, minX=20, maxX=L.end-60;
 const shots=[];
 let chain=[];                 // {t, g, n}: time, sparks got and sparks there, for each level of a chapter played straight through from its first level
-let unlocked=1; const best=[null,null,null,null,null,null,null];
+let unlocked=1; const best=[null,null,null,null,null,null,null,null];
 const hero={x:L.startX,y:0,vx:0,vy:0,gsp:0,spd:0,grounded:true,plat:null,face:1,inv:0,glow:3,jbuf:0,coy:0,jumping:false,
   squash:0,hurtLock:0,safeY:0,walk:0,hidden:false,star:0};
 const tail=[]; let tailTick=0;
@@ -1179,20 +1218,21 @@ try{
   mineStale=localStorage.getItem('comet-canyon-season')!==String(SCORE_SEASON);
   if(mineStale){
     beatCh1=parseFloat(localStorage.getItem('comet-canyon-best-2'))>0;   // keep Chapter 2 open for players who finished Chapter 1
-    for(let i=0;i<7;i++) localStorage.removeItem('comet-canyon-best-'+i);
+    for(let i=0;i<8;i++) localStorage.removeItem('comet-canyon-best-'+i);
   }
-  const u=parseInt(localStorage.getItem('comet-canyon-unlocked'),10); if(u>=1&&u<=7) unlocked=u;
-  for(let i=0;i<7;i++){ const v=parseFloat(localStorage.getItem('comet-canyon-best-'+i)); if(v>0) best[i]=v; }
+  const u=parseInt(localStorage.getItem('comet-canyon-unlocked'),10); if(u>=1&&u<=8) unlocked=u;
+  for(let i=0;i<8;i++){ const v=parseFloat(localStorage.getItem('comet-canyon-best-'+i)); if(v>0) best[i]=v; }
 }catch(e){}
 if((best[2]!=null||beatCh1)&&unlocked<4){ unlocked=4; save('comet-canyon-unlocked',unlocked); }      // finished Chapter 1 before Chapter 2 existed
 if(best[4]!=null&&unlocked<6){ unlocked=6; save('comet-canyon-unlocked',unlocked); }                 // finished level 5 before Chapter 3 existed
+if(best[6]!=null&&unlocked<8){ unlocked=8; save('comet-canyon-unlocked',unlocked); }                 // finished level 7 before Chapter 4 existed
 function save(k,v){ try{ localStorage.setItem(k,String(v)); }catch(e){} }
 
 /* ---------- leaderboard: the ten fastest runs per level and for the whole run, kept on this device ----------
    Boards: 0, 1, 2 = levels 1 to 3, 3 = the whole Chapter 1 run, 4, 5 = levels 4 and 5, 6 = the Chapter 2 run,
-   7, 8 = levels 6 and 7, 9 = the Chapter 3 run. */
-const NB=10, blank=()=>new Array(NB).fill(null), boardOf=i=>i<3?i:i<5?i+1:i+2, levelOf=b=>b<3?b:b<7?b-1:b-2;
-const chOf=i=>i<3?1:i<5?2:3;                    // the chapter a level index is in
+   7, 8 = levels 6 and 7, 9 = the Chapter 3 run, 10 = level 8. (11 and 12 are kept for levels 9 and 10, 13 for the Chapter 4 run.) */
+const NB=11, blank=()=>new Array(NB).fill(null), boardOf=i=>i<3?i:i<5?i+1:i<7?i+2:i+3, levelOf=b=>b<3?b:b<7?b-1:b<10?b-2:b-3;
+const chOf=i=>i<3?1:i<5?2:i<7?3:4;                    // the chapter a level index is in
 const BOARD_KEY='comet-canyon-board', isTag=s=>typeof s==='string'&&/^[A-Z]{3}$/.test(s);
 const board={tag:null,rows:blank().map(()=>[]),view:0,now:blank()};
 (()=>{
@@ -1207,7 +1247,7 @@ const board={tag:null,rows:blank().map(()=>[]),view:0,now:blank()};
     }
   }
   // best times from before the leaderboard existed still count
-  for(let i=0;i<7;i++){ const r=board.rows[boardOf(i)]; if(!r.length&&best[i]!=null) r.push({n:null,t:best[i]}); }
+  for(let i=0;i<8;i++){ const r=board.rows[boardOf(i)]; if(!r.length&&best[i]!=null) r.push({n:null,t:best[i]}); }
   if(mineStale){ saveBoard(); save('comet-canyon-season',SCORE_SEASON); }
 })();
 function saveBoard(){ save(BOARD_KEY,JSON.stringify({tag:board.tag,rows:board.rows})); }
@@ -1317,7 +1357,8 @@ const sfx={
   spit(){ tone(520,.16,'square',.2,180); hiss(.08,.2); },                       // the spider spits a web
   splat(){ hiss(.12,.3); tone(140,.12,'triangle',.4,90); },                     // a web or a snowball lands
   toss(){ tone(260,.18,'triangle',.3,620); },                                   // the Snow Riddler throws
-  magic(){ [988,1175,1397,1175].forEach((f,i)=>tone(f,.12,'triangle',.3,null,i*.07)); }   // his hat makes a snowman
+  magic(){ [988,1175,1397,1175].forEach((f,i)=>tone(f,.12,'triangle',.3,null,i*.07)); },  // his hat makes a snowman
+  squelch(){ tone(170,.16,'sine',.45,60); hiss(.07,.18); }                     // slime
 };
 
 /* ---------- music: a small step sequencer with one original theme per place ----------
@@ -1334,7 +1375,7 @@ function makeSong(o){
     else lead[bi*16+k]=cur={m:pitch(tk),n:1};
   }));
   const chords=o.chords.split(' ').map(c=>{ let i=1, r=PC[c[0].toLowerCase()]; if(c[1]==='#'){ r++; i=2; } else if(c[1]==='b'){ r--; i=2; } return {r:(r+12)%12,min:c[i]==='m'}; });
-  return {sd:60/o.bpm/4,len,lead,chords,bass:o.bass,arp:o.arp,drums:o.drums,wave:o.wave||'square',lv:o.lv||1,bv:o.bv||.36,echo:o.echo||0,up:o.up||0,pan:!!o.pan,chop:o.chop||null};
+  return {sd:60/o.bpm/4,len,lead,chords,bass:o.bass,arp:o.arp,drums:o.drums,wave:o.wave||'square',lv:o.lv||1,bv:o.bv||.36,echo:o.echo||0,up:o.up||0,pan:!!o.pan,chop:o.chop||null,creep:!!o.creep};
 }
 const SONGS={
   /* title and results: slow and starry */
@@ -1481,6 +1522,26 @@ const SONGS={
     'g5 . c6 . e6 . g6 - e6 - c6 - g5 - - -',
     'a5 - c#6 - e6 - a6 - g6 - e6 - c#6 - - -',
     'e6 - - - c#6 - - - a5 - - - . . . .']}),
+  /* level 8, Green Hell: slow and creepy. A low tune that keeps slipping a half-step sour, a heartbeat drum,
+     and a second voice a shade out of tune under the lead (creep). */
+  lv7:makeSong({bpm:100,wave:'triangle',creep:true,lv:1.15,bv:.5,echo:.5,chords:'Em Em F F Em Em Bb B Em Em C C Am Am F# B',
+    bass:'r.......r.....R.',arp:'0.....3.....2...',drums:'k..k........h...',lead:[
+    'e4 - - - . . g4 - f#4 - - - . . . .',
+    'e4 - - - . . bb4 - a4 - - - . . . .',
+    'f4 - - - . . a4 - g#4 - - - . . . .',
+    'c5 - b4 - bb4 - a4 - f4 - - - . . . .',
+    'e5 - - - . . g5 - f#5 - - - . . . .',
+    'e5 - d#5 - e5 - b4 - g4 - - - . . . .',
+    'bb4 - - - d5 - - - f5 - e5 - d5 - - -',
+    'd#5 - - - b4 - - - f#4 - - - . . . .',
+    'e4 . e4 . g4 . e4 . bb4 - - - a4 - - -',
+    'e4 . e4 . g4 . e4 . c5 - - - b4 - - -',
+    'c5 . c5 . d#5 . c5 . g5 - - - f#5 - - -',
+    'e5 - d#5 - d5 - c#5 - c5 - - - . . . .',
+    'a4 - - - c5 - - - e5 - - - a5 - - -',
+    'g#5 - - - e5 - - - c5 - - - . . . .',
+    'f#4 - a#4 - c#5 - f#5 - e5 - c#5 - a#4 - - -',
+    'b4 - - - - - - - . . . . b3 . b3 .']}),
   /* storm bosses: fast and tense */
   boss:makeSong({bpm:172,echo:.18,bv:.27,lv:1.15,chords:'Em Em C D Em Em C B',
     bass:'rrRrrrRrrrRrrrRr',arp:'0.2.0.2.0.2.0.2.',drums:'k.h.s.hkk.h.s.hs',lead:[
@@ -1535,7 +1596,8 @@ function pan(t,f,vol){
 }
 function playStep(S,step,t){
   const k=step&15, ch=S.chords[(step>>4)%S.chords.length], sd=S.sd;
-  const ld=S.lead[step]; if(ld){ if(S.pan) pan(t,hz(ld.m),.2*S.lv); else voice(t,hz(ld.m),ld.n*sd*.92,S.wave,.2*S.lv,true); }
+  const ld=S.lead[step]; if(ld){ if(S.pan) pan(t,hz(ld.m),.2*S.lv); else voice(t,hz(ld.m),ld.n*sd*.92,S.wave,.2*S.lv,true);
+    if(S.creep) voice(t,hz(ld.m-12)*1.02,ld.n*sd*.92,'sine',.13*S.lv,true); }        // Green Hell: a low double of the tune, a shade out of tune
   if(S.chop&&S.chop[k]==='x') for(const iv of [0,ch.min?3:4,7]) voice(t,hz((ch.r>7?48:60)+ch.r+iv),sd*.55,'square',.03,false);   // an off-beat chord strum
   const b=S.bass[k];
   if(b!=='.'&&b!=='-'){ let n=1; while(k+n<16&&S.bass[k+n]==='-') n++;
@@ -1606,7 +1668,8 @@ function makeBoss(){
   else if(k===4){ b.x=a.x1-200; b.h=150; b.r=75; b.y=fy-75; }      // h: how tall the robot stands right now
   else if(k===5){ b.x=a.x1-200; b.r=52; b.y=fy-52; b.lx=b.x; b.air=0; }     // lx: where the gorilla's leap will land
   else if(k===6){ b.x=a.x1-220; b.r=46; b.hy=fy-185; b.y=b.hy; b.lx=b.x; }   // hy: how high the spider hangs on its thread; lx: where a drop lands
-  else { b.x=a.x1-200; b.h=170; b.r=85; b.y=fy-85; b.hat=1; }              // the Snow Riddler: h is his height without the hat; hat 0 while it is off
+  else if(k===7){ b.x=a.x1-200; b.h=170; b.r=85; b.y=fy-85; b.hat=1; }      // the Snow Riddler: h is his height without the hat; hat 0 while it is off
+  else { b.x=a.x1-200; b.r=58; b.y=fy-58; b.lx=b.x; b.air=0; b.flat=0; }   // the Giant Green Blob: lx is where its leap lands; flat goes 0..1 as it spreads out on the floor
   return b;
 }
 function startFight(){
@@ -1625,7 +1688,8 @@ function hitBoss(b){
   else if(b.kind===4){ b.st='dash'; b.tx=hero.x<(a.x0+a.x1)/2?a.x1-110:a.x0+110; }
   else if(b.kind===5){ b.st='recoil'; b.vy=-620; b.vx=(b.x<hero.x?-1:1)*330; }
   else if(b.kind===6) b.st='climb';                  // the spider scurries back up its thread
-  else { b.st='dash'; b.hat=1; b.tx=hero.x<(a.x0+a.x1)/2?a.x1-110:a.x0+110; }   // the Snow Riddler grabs his hat and slides away
+  else if(b.kind===7){ b.st='dash'; b.hat=1; b.tx=hero.x<(a.x0+a.x1)/2?a.x1-110:a.x0+110; }   // the Snow Riddler grabs his hat and slides away
+  else { b.st='recoil'; b.vy=-560; b.vx=(b.x<hero.x?-1:1)*340; }                // the blob springs away
 }
 // a Chapter 2 boss is beaten: its prisoner is free, and the chat starts once Zuzu is back on his feet
 function setFree(){
@@ -1640,7 +1704,7 @@ function updateBoss(dt){
   if(b.st==='dying'){
     b.t-=dt; if(Math.random()<.45) puff(b.x+(Math.random()-.5)*80,b.y+(Math.random()-.5)*60,2,b.kind===3?COL.plum:COL.cloud,160,.5,7);
     if(b.t<=0){ b.dead=true; fight=false; minX=20; maxX=L.end-60;
-      if(b.kind>3) setFree(); else banner(BOSS[b.kind].done,li===2?'Run home':'Run for the exit'); }
+      if(b.kind>3&&b.kind<8) setFree(); else banner(BOSS[b.kind].done,li===2?'Run home':'Run for the exit'); }
     return;
   }
   const rage=b.max-b.hp;
@@ -1764,7 +1828,7 @@ function updateBoss(dt){
       if(b.y>=rest){ b.y=rest; b.vy=0; b.sq=.18; shake=.25; sfx.thud(); puff(b.x,b.fy,10,COL.paper,170,.4,5); b.st='rest'; b.t=2-rage*.05; } }
     else if(b.st==='rest'){ b.t-=dt; b.y=rest; if(b.t<=0) b.st='climb'; }
     else if(b.st==='climb'){ b.y-=280*dt; if(b.y<=b.hy){ b.y=b.hy; b.st='hang'; b.cd=.7; b.n=0; } }
-  }else{                                // The Snow Riddler: throws snowballs, and his hat makes snowmen. While the hat is off, his head can be stomped.
+  }else if(b.kind===7){                 // The Snow Riddler: throws snowballs, and his hat makes snowmen. While the hat is off, his head can be stomped.
     const p2=b.hp*2<=b.max;             // second half of the fight: a big snowball that rolls along the floor, and two snowmen at a time
     b.h+=clamp((b.st==='bare'?100:170)-b.h,-300*dt,300*dt); b.r=b.h/2; b.y=b.fy-b.r;
     if(b.st==='wait'){ if(fight){ b.st='throw'; b.cd=1.2; b.n=0; } }
@@ -1791,6 +1855,49 @@ function updateBoss(dt){
       for(let i=0;i<n&&alive+i<3;i++) shots.push({type:'mini',x:b.hx,y:b.fy-50,vx:b.face*(60+i*70),vy:-340,life:6,hop:.35});
       puff(b.hx,b.fy-30,12,COL.paper,200,.5,5); b.hat=0; b.st='bare'; b.t=2.2-rage*.05; } }
     else if(b.st==='bare'){ b.t-=dt; if(b.t<=0){ b.hat=1; b.st='throw'; b.cd=.8; b.n=0; sfx.magic(); } }
+  }else{                                // The Giant Green Blob: spits slime, buds off little blobs, then leaps to squash Zuzu and lands flat. Stomp it while it is flat.
+    const p2=b.hp*2<=b.max, AIR=2*800/1700;       // second half of the fight: three globs at a time, and every landing sends slime waves along the floor
+    b.flat+=clamp((b.st==='flat'?1:0)-b.flat,-5*dt,8*dt); b.r=58-22*b.flat;
+    const rest=b.fy-b.r, lim=x=>clamp(x,a.x0+80,a.x1-80);
+    if(b.st==='wait'){ b.y=rest; if(fight){ b.st='spit'; b.cd=1.2; b.n=0; } }
+    else if(b.st==='spit'){
+      b.y=rest; const d=h.x-b.x; b.face=d<0?-1:1;
+      if(Math.abs(d)>200) b.x=lim(b.x+b.face*(50+rage*5)*dt);
+      b.cd-=dt;
+      if(b.cd<=0){
+        if(b.n>=2){ b.st='bud'; b.t=.7; sfx.charge(); }
+        else{
+          // a glob of slime where Zuzu stands and one where he is heading; each flies over and lands on a marked spot
+          const lead=clamp((h.grounded?h.gsp:h.vx)*.45,-200,200);
+          const xs=p2?[h.x,h.x-130,h.x+130]:[h.x,h.x+(Math.abs(lead)>60?lead:b.face*90)];
+          for(const x of xs) if(x>a.x0+20&&x<a.x1-20) shots.push({type:'strike',style:5,x,t:.75/PACE3,T0:.75/PACE3,hit:.2,sx:b.x+b.face*30,sy:b.y-20});
+          sfx.spit(); b.n++; b.cd=1.05-rage*.03;
+        }
+      }
+    }
+    else if(b.st==='bud'){ b.y=rest; b.t-=dt; if(b.t<=0){        // a lump swells on its side and drops off as a little blob
+      const alive=shots.filter(s=>s.type==='mini').length;
+      for(let i=0;i<1&&alive+i<2;i++) shots.push({type:'mini',g:1,x:lim(b.x+b.face*56),y:b.fy-50,vx:b.face*(60+i*70),vy:-340,life:6,hop:.35});
+      sfx.squelch(); puff(b.x+b.face*56,b.fy-40,10,TH.rim,190,.45,5); b.st='rear'; b.t=.7; } }
+    else if(b.st==='rear'){ b.y=rest; b.t-=dt; b.face=h.x<b.x?-1:1;      // it stretches up tall: a leap is coming
+      if(b.t<=0){ b.lx=lim(h.x); b.vy=-800; b.air=0; b.st='leap'; sfx.leap(); } }
+    else if(b.st==='leap'||b.st==='recoil'){
+      b.air+=dt; b.vy+=1700*dt; b.y+=b.vy*dt;
+      if(b.st==='leap'){
+        // the landing spot follows Zuzu for the first half of the leap, then it is locked in. Its shadow shows where.
+        if(b.air<AIR*.5) b.lx+=clamp(lim(h.x)-b.lx,-220*dt,220*dt);
+        b.x+=clamp((b.lx-b.x)/Math.max(AIR-b.air,dt)*dt,-1000*dt,1000*dt);
+      }else b.x=lim(b.x+b.vx*dt);
+      if(b.y>=rest&&b.vy>0){
+        b.y=rest; b.vy=0; b.sq=.18; shake=.25; sfx.thud(); sfx.squelch(); puff(b.x,b.fy,12,TH.rim,190,.45,5);
+        if(b.st==='leap'){
+          if(Math.abs(h.x-b.x)<80&&h.y>b.fy-70) hurt(b.x);      // squashed
+          if(p2){ const sp=(300+rage*10)*BOSS_PACE; shots.push({type:'wave',x:b.x-70,y:b.fy,vx:-sp,life:.6},{type:'wave',x:b.x+70,y:b.fy,vx:sp,life:.6}); }
+          b.st='flat'; b.t=2.1-rage*.05;
+        }else{ b.st='spit'; b.cd=.8; b.n=0; }
+      }
+    }
+    else if(b.st==='flat'){ b.y=rest; b.t-=dt; if(b.t<=0){ b.st='spit'; b.cd=.7; b.n=0; } }
   }
 }
 
@@ -1804,7 +1911,7 @@ function snapCam(){ cam.x=camTargetX(); cam.y=camTargetY(); }
 function loadLevel(i){ li=i; L=LEVELS[i]; TH=THEMES[i]; PTS=L.pts; segCache=0; el.total.textContent='/'+L.sparks.length; document.body.classList.toggle('samir',meOf(i)===1); }
 function resetWorld(){
   L.sparks.forEach(s=>s.got=false);
-  L.enemies.forEach(e=>{ e.alive=true; e.cd=1+(e.ph%9)/9; if(e.kind===0||e.kind===3){ e.x=(e.x0+e.x1)/2; e.dir=-1; e.chase=false; } });
+  L.enemies.forEach(e=>{ e.alive=true; e.cd=1+(e.ph%9)/9; if(e.kind===0||e.kind>2){ e.x=(e.x0+e.x1)/2; e.dir=-1; e.chase=false; e.up=0; e.vy=0; e.air=false; e.sq=0; } });
   L.lanterns.forEach(l=>l.lit=false);
   L.gates.forEach(g=>g.cool=0);
   L.vents.forEach(v=>v.t=0);
@@ -1838,13 +1945,13 @@ function hurt(srcX){
   h.vx=(h.x<srcX?-1:1)*260; h.vy=-430;
   puff(h.x,h.y-R,8,COL.paper,160,.4,3);
 }
-function popEnemy(e){ e.alive=false; pops++; sfx.pop(); puff(e.x,e.y,12,COL.cloud,170,.5,7); puff(e.x,e.y,6,TH.rim,220,.4,3); }
+function popEnemy(e){ e.alive=false; pops++; sfx.pop(); puff(e.x,e.y,12,TH.slime?TH.rim:COL.cloud,170,.5,7); puff(e.x,e.y,6,TH.slime?TH.strata:TH.rim,220,.4,3); }
 function finishRun(){
   state='finish'; finT=1.4; sfx.finish();
   if(best[li]==null||runT<best[li]){ best[li]=runT; save('comet-canyon-best-'+li,runT); }
-  const k=li-[0,0,3,5][chOf(li)];                 // place in its chapter
+  const k=li-[0,0,3,5,7][chOf(li)];               // place in its chapter
   if(chain.length>=k){ chain[k]={t:runT,g:got,n:L.sparks.length}; chain.length=k+1; }
-  if(li<6&&unlocked<li+2){ unlocked=li+2; save('comet-canyon-unlocked',unlocked); }
+  if(li<LEVELS.length-1&&unlocked<li+2){ unlocked=li+2; save('comet-canyon-unlocked',unlocked); }
   puff(L.finish.x,L.finish.y-80,24,COL.mustard,300,.9,5);
 }
 function rankFor(t,share,p){
@@ -1856,6 +1963,7 @@ function rankFor(t,share,p){
 }
 
 /* ---------- simulation ---------- */
+function inGoo(x){ for(const g of L.goo) if(x>g.x0&&x<g.x1) return true; return false; }
 function onLand(vy){ hero.squash=.12; hero.jumping=false; if(vy>420) puff(hero.x,hero.y,5,TH.strata,90,.3,4); }
 function detach(nx,ny,ang){ const h=hero; h.grounded=false; h.vx=h.gsp*Math.cos(ang); h.vy=h.gsp*Math.sin(ang); h.x=nx; h.y=ny; h.coy=.1; h.jumping=false; }
 
@@ -1880,6 +1988,12 @@ function step(dt){
       const nx=clamp(e.x+e.dir*(e.chase?SPIDERLING:40)*dt,e.x0-180,e.x1+180), g0=groundY(e.x), g1=groundY(nx);
       if(isFinite(g1)&&Math.abs(g1-g0)<24) e.x=nx; else if(!e.chase) e.dir=-e.dir;
       e.y=groundY(e.x)-10; }
+    else if(e.kind===4){                // a green blob: it squats, then hops, back and forth along its patch
+      if(e.sq>0) e.sq-=dt;
+      if(e.air){ e.vy+=1400*dt; e.up-=e.vy*dt; e.x+=e.dir*95*dt; if(e.x>e.x1){ e.x=e.x1; e.dir=-1; } if(e.x<e.x0){ e.x=e.x0; e.dir=1; }
+        if(e.up<=0&&e.vy>0){ e.up=0; e.vy=0; e.air=false; e.cd=.5; e.sq=.15; } }
+      else{ e.cd-=dt; if(e.cd<=0){ e.air=true; e.vy=-400; } }
+      e.y=groundY(e.x)-14-e.up; }
     else{
       e.y=e.by+Math.sin(T*2.2+e.ph)*e.amp;
       if(e.kind===2&&state==='play'&&Math.abs(e.x-hero.x)<640){ e.cd-=dt; if(e.cd<=0){ e.cd=1.7; shots.push({type:'drop',x:e.x,y:e.y+16,vy:40,life:4}); } }
@@ -1902,14 +2016,14 @@ function step(dt){
       if(s.type==='wave'){ s.x+=s.vx*dt; if(s.x<L.arena.x0+12||s.x>L.arena.x1-12||(s.life!=null&&(s.life-=dt)<=0)) shots.splice(i,1); }
       else if(s.type==='strike'){
         if(s.t>0){ s.t-=dt; if(s.t<=0){
-          if(s.style>2){ sfx.splat(); puff(s.x,groundY(s.x)-6,8,COL.paper,200,.35,4); }     // a web or a snowball lands
+          if(s.style>2){ sfx.splat(); puff(s.x,groundY(s.x)-6,8,s.style===5?TH.rim:COL.paper,200,.35,4); }     // a web or a snowball lands
           else{ sfx.zap(); if(s.style) puff(s.x,groundY(s.x)-6,8,COL.persimmon,200,.35,4); } } }
         else{ s.hit-=dt; if(s.hit<=0) shots.splice(i,1); }
       }else if(s.type==='mini'){              // a little snowman from the Snow Riddler's hat: it hops after Zuzu, then melts away
         s.life-=dt; s.vy+=1400*dt; s.y+=s.vy*dt; s.x=clamp(s.x+s.vx*dt,L.arena.x0+30,L.arena.x1-30);
         const g=groundY(s.x);
         if(s.y>=g){ s.y=g; s.vy=0; s.vx=0; s.hop-=dt; if(s.hop<=0){ s.hop=.5; s.vy=-300; s.vx=(hero.x<s.x?-1:1)*130*PACE3; } }
-        if(s.life<=0){ puff(s.x,s.y-16,8,COL.paper,120,.4,4); shots.splice(i,1); }
+        if(s.life<=0){ puff(s.x,s.y-16,8,s.g?TH.rim:COL.paper,120,.4,4); shots.splice(i,1); }
       }else{
         s.vy+=700*dt; s.y+=s.vy*dt; s.life-=dt; const g=groundY(s.x);
         if(s.y>=g||s.life<=0){ if(s.y>=g) puff(s.x,g,3,TH.rim,70,.25,2); shots.splice(i,1); }
@@ -1952,6 +2066,9 @@ function step(dt){
     h.gsp+=SLOPE*Math.sin(ang)*dt;
     if(Math.abs(h.gsp)>run) h.gsp-=Math.sign(h.gsp)*DRAG*dt;
     h.gsp=clamp(h.gsp,-MAXS,MAXS);
+    if(!h.plat&&h.star<=0&&inGoo(h.x)){                // wading through a slime bog
+      if(Math.abs(h.gsp)>GOO+60&&state==='play'){ sfx.squelch(); puff(h.x,h.y,8,TH.rim,150,.4,4); }
+      h.gsp=clamp(h.gsp,-GOO,GOO); if(h.gsp&&tailTick%16===0) puff(h.x,h.y,2,TH.rim,70,.3,3); }
     h.walk+=Math.abs(h.gsp)*dt/13;
 
     if(h.plat){
@@ -2099,7 +2216,7 @@ function step(dt){
         if(dx*dx+dy*dy<rr*rr){
           if(star){ hitBoss(b); b.inv=1.5; }
           else if(blaze&&b.kind<4) hitBoss(b);
-          else if((b.kind===1||(b.kind===5&&(b.st==='squat'||b.st==='tired'))||(b.kind===6&&b.st==='rest'))&&!h.grounded&&h.vy>0&&cy<b.y-b.r*.35){ hitBoss(b); h.vy=jumpHeld?-760:-520; h.jumping=false; }
+          else if((b.kind===1||(b.kind===5&&(b.st==='squat'||b.st==='tired'))||(b.kind===6&&b.st==='rest')||(b.kind===8&&b.st==='flat'))&&!h.grounded&&h.vy>0&&cy<b.y-b.r*.35){ hitBoss(b); h.vy=jumpHeld?-760:-520; h.jumping=false; }
           else hurt(b.x);
         }
       }
@@ -2119,7 +2236,7 @@ function step(dt){
     }else if(s.type==='mini'){
       const dx=cx-s.x, dy=cy-(s.y-18);
       if(dx*dx+dy*dy<(18+R-4)*(18+R-4)){
-        const pop=()=>{ shots.splice(i,1); sfx.pop(); puff(s.x,s.y-16,10,COL.paper,170,.45,6); };
+        const pop=()=>{ shots.splice(i,1); sfx.pop(); puff(s.x,s.y-16,10,s.g?TH.rim:COL.paper,170,.45,6); };
         if(blaze||h.star>0) pop();
         else if(!h.grounded&&h.vy>0&&cy<s.y-24){ pop(); h.vy=jumpHeld?-760:-480; h.jumping=false; }
         else hurt(s.x);
@@ -2156,11 +2273,11 @@ function updateCam(dt){
 function makeSil(seed,period,shape,lo,hi){
   const r=rng(seed), out=[]; let x=0;
   if(shape===0){ while(x<period-260){ const w=130+r()*250; out.push({x,w,h:lo+r()*(hi-lo),sl:8+r()*16,step:r()>.45?{at:.15+r()*.5,w:.15+r()*.25,d:14+r()*26}:null}); x+=w+30+r()*150; } }
-  else if(shape===1||shape===3){ while(x<period-90){ const w=36+r()*64; out.push({x,w,h:lo+r()*(hi-lo),lean:.3+r()*.4}); x+=w+16+r()*110; } }
+  else if(shape===1||shape===3||shape===7){ while(x<period-90){ const w=36+r()*64; out.push({x,w,h:lo+r()*(hi-lo),lean:.3+r()*.4}); x+=w+16+r()*110; } }
   else{ while(x<period){ const w=340+r()*300; out.push({x,w,h:lo+r()*(hi-lo)}); x+=w*.6; } }
   return out;
 }
-const SIL=THEMES.map((t,i)=>{ const sh=t.shape, tall=sh===1||sh===3, round=sh===2||sh===4, mtn=sh===5;
+const SIL=THEMES.map((t,i)=>{ const sh=t.shape, tall=sh===1||sh===3||sh===7, round=sh===2||sh===4, mtn=sh===5;
   if(sh===6) return { far:makeSil(7+i*31,2000,2,80,170), mid:makeSil(21+i*17,1700,1,60,170) };     // snow drifts behind, icy slabs in front
   return {
   far:makeSil(7+i*31,2000,sh,tall?150:mtn?130:70,tall?380:mtn?290:200),
@@ -2198,6 +2315,10 @@ function drawSil(list,period,par,base,color){
         ctx.lineTo(x+m.w*.7,base+2); ctx.lineTo(x+m.w*1.05,top+m.h*.55); ctx.lineTo(x+m.w*1.2,top+m.h*.62); ctx.lineTo(x+m.w*1.3,base+2);
       }else if(shape===5){              // Jamaica: green mountains with soft peaks
         ctx.moveTo(x-60,base+2); ctx.lineTo(x+m.w*.44,top+m.h*.08); ctx.quadraticCurveTo(x+m.w*.5,top-m.h*.05,x+m.w*.56,top+m.h*.08); ctx.lineTo(x+m.w+60,base+2);
+      }else if(shape===7){              // Green Hell: crooked claws of rock, hooked over at the top
+        const px=x+m.w*m.lean;
+        ctx.moveTo(x-12,base+2); ctx.lineTo(x+m.w*.18,top+m.h*.45); ctx.quadraticCurveTo(px-m.w*.15,top+m.h*.04,px+m.w*.8,top);
+        ctx.quadraticCurveTo(px+m.w*.3,top+m.h*.22,x+m.w*.78,top+m.h*.5); ctx.lineTo(x+m.w+12,base+2);
       }else if(shape===6&&par>.2){      // Snow Planet: icy slabs leaning out of the snow
         ctx.moveTo(x,base+2); ctx.lineTo(x+m.w*.12,top+m.h*.14); ctx.lineTo(x+m.w*m.lean*1.4,top); ctx.lineTo(x+m.w,top+m.h*.3); ctx.lineTo(x+m.w*.92,base+2);
       }else{
@@ -2211,6 +2332,15 @@ function drawSil(list,period,par,base,color){
         ctx.save(); ctx.fillStyle=COL.paper; ctx.globalAlpha=.16; ctx.beginPath(); ctx.moveTo(x+m.w*m.lean*1.4,top); ctx.lineTo(x+m.w,top+m.h*.3); ctx.lineTo(x+m.w*.92,base+2); ctx.lineTo(x+m.w*m.lean*1.4,base+2); ctx.closePath(); ctx.fill(); ctx.restore();
       }else if(shape===6){              // snow drifts catch the light on top
         ctx.save(); ctx.fillStyle=COL.paper; ctx.globalAlpha=.18; ctx.beginPath(); ctx.ellipse(x+m.w/2,base-m.h*.95,m.w*.32,m.h*.18,0,Math.PI,0); ctx.fill(); ctx.restore();
+      }
+      if(shape===7){                    // slime hanging off each hook, and on the near ones a pair of eyes that blink
+        const tx=x+m.w*m.lean+m.w*.8, dl=14+m.h*.12+(reduceMotion?0:Math.sin(T*1.1+m.x)*4);
+        ctx.save(); ctx.fillStyle=TH.strata; ctx.globalAlpha=par>.2?.8:.4; ctx.fillRect(tx-2,top,4,dl); circle(tx,top+dl,4); ctx.restore(); ctx.fillStyle=color;
+        if(par>.2&&(m.h|0)%2===0&&(reduceMotion||Math.sin(T*.8+m.x*.7)<.92)){
+          const ex=x+m.w*.5, ey=top+m.h*.62; ctx.save(); ctx.fillStyle='#d9f27a';
+          for(const o of [-8,8]){ ctx.beginPath(); ctx.ellipse(ex+o,ey,5,3.2,o<0?.3:-.3,0,6.2832); ctx.fill(); }
+          ctx.fillStyle=COL.night; ctx.fillRect(ex-9,ey-3,2,6); ctx.fillRect(ex+7,ey-3,2,6); ctx.restore(); ctx.fillStyle=color;
+        }
       }
       if(shape===3){                    // one lit facet
         const px=x+m.w*m.lean; ctx.save(); ctx.fillStyle=COL.paper; ctx.globalAlpha=.1;
@@ -2270,6 +2400,18 @@ function drawSky(p){
     ctx.fillStyle=mix(TH.sky0[2],TH.sky1[2],p); ctx.globalAlpha=.3; ctx.beginPath(); ctx.ellipse(px+r*.25,py-r*.3,r*.55,r*.16,-.3,0,6.2832); ctx.fill(); ctx.globalAlpha=1;
     ring(0,Math.PI);
   }
+  // Green Hell's moon is an eye, and it watches Zuzu
+  if(TH.eyeMoon){
+    const r=Math.min(42,VW*.075), mx=VW*.74, my=Math.max(hz*.23,62/SC+r+10);
+    const blink=!reduceMotion&&(T%7)<.18, look=clamp((hero.x-cam.x)/VW-.5,-.5,.5)*r*.7;
+    ctx.fillStyle=TH.rim; ctx.globalAlpha=.1; circle(mx,my,r*1.9); ctx.globalAlpha=.14; circle(mx,my,r*1.4); ctx.globalAlpha=1;
+    ctx.fillStyle='#d9f27a'; ctx.beginPath(); ctx.ellipse(mx,my,r*1.25,blink?r*.08:r*.78,0,0,6.2832); ctx.fill();
+    if(!blink){
+      ctx.fillStyle=TH.strata; circle(mx+look,my,r*.56); ctx.fillStyle=COL.night; ctx.beginPath(); ctx.ellipse(mx+look,my,r*.16,r*.5,0,0,6.2832); ctx.fill();
+      ctx.strokeStyle='#8a2c2c'; ctx.lineWidth=1.5; ctx.lineCap='round'; ctx.beginPath();      // tired red veins
+      for(const [a,b,c,d] of [[-1.15,-.1,-.75,-.3],[-1.1,.2,-.8,.35],[1.15,.05,.8,.3],[1.05,-.25,.82,-.38]]){ ctx.moveTo(mx+a*r,my+b*r); ctx.lineTo(mx+c*r,my+d*r); } ctx.stroke();
+    }
+  }
   // sunrise
   if(TH.sun){ const sy=hz+60-p*120; ctx.fillStyle=COL.mustard; circle(VW*.3,sy,64); ctx.fillStyle=COL.paper; circle(VW*.3,sy,44); }
   drawSil(SIL[li].far,2000,.1,hz,mix(TH.far[0],TH.far[1],p));
@@ -2328,6 +2470,17 @@ function drawDecor(x0,x1){
       if(q>.6){ ctx.fillStyle=COL.paper; ctx.beginPath(); ctx.ellipse(x+34,g,16,7,0,Math.PI,0); ctx.fill(); }
       continue;
     }
+    if(TH.decor===5){                   // Green Hell: slime oozing off the edge of the ground, and eyes in the dark rock underneath
+      const n=12+q*30+(reduceMotion?0:Math.sin(T*1.2+k)*4);
+      ctx.fillStyle=TH.rim; ctx.fillRect(x-4,g+1,8,n); circle(x,g+1+n,5.5);
+      if(q>.5){ ctx.fillRect(x+15,g+1,5,n*.45); circle(x+17.5,g+1+n*.45,3.5); }
+      if(q<.34&&(reduceMotion||Math.sin(T*.9+k*2.1)<.9)){
+        const ex=x+56, ey=g+70+q*200; ctx.fillStyle='#d9f27a';
+        for(const o of [-8,8]){ ctx.beginPath(); ctx.ellipse(ex+o,ey,5.5,3.4,o<0?.3:-.3,0,6.2832); ctx.fill(); }
+        ctx.fillStyle=COL.night; ctx.fillRect(ex-9,ey-3,2,6); ctx.fillRect(ex+7,ey-3,2,6);
+      }
+      continue;
+    }
     if(TH.decor===1){
       if(q<.25) continue;
       const r=8+q*13, y=g+38+q*70;
@@ -2363,6 +2516,16 @@ function drawProps(){
     ctx.fillStyle=COL.persimmon; ctx.fillRect(f.x-104,f.y-200,208,30);
     ctx.fillStyle=COL.ink; ctx.font='20px "Bowlby One","Arial Black",sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.fillText(li===2||li===6?'HOME':li===4?'ALL SAFE':'LEVEL '+(li+2),f.x,f.y-184);
+  }
+  // slime bogs: a sticky pool on the path, bubbling
+  for(const g of L.goo){ if(g.x1<x0||g.x0>x1) continue;
+    const w=g.x1-g.x0, n=Math.round(w/50), top=i=>g.y-7-(i&1?3:0)-(reduceMotion?0:Math.sin(T*2+i*1.7+g.x0)*2.5);
+    ctx.fillStyle=TH.strata; ctx.fillRect(g.x0-6,g.y-2,w+12,12);
+    ctx.fillStyle=TH.rim; ctx.beginPath(); ctx.moveTo(g.x0-12,g.y+3);
+    for(let i=0;i<n;i++){ const xa=g.x0+i*w/n, xb=g.x0+(i+1)*w/n; ctx.quadraticCurveTo((xa+xb)/2,top(i)-5,xb,i===n-1?g.y+3:top(i)+3); }
+    ctx.lineTo(g.x1+12,g.y+3); ctx.closePath(); ctx.fill();
+    for(let i=0;i<n;i+=2){ const ph=((reduceMotion?.4:T*.6)+i*.37+g.x0*.01)%1, bx=g.x0+(i+.5)*w/n;      // bubbles swell and pop
+      ctx.fillStyle=TH.rim; circle(bx,g.y-9-ph*6,2+ph*6); ctx.fillStyle=COL.paper; ctx.globalAlpha=.5*(1-ph); circle(bx-1-ph*2,g.y-11-ph*7,1+ph*1.6); ctx.globalAlpha=1; }
   }
   // slabs
   for(const p of L.plats){ if(p.x+p.w<x0||p.x>x1||p.y>cam.y+VH+60) continue;
@@ -2421,7 +2584,7 @@ function drawProps(){
     ctx.globalAlpha=1;
   }
   // who this level's boss is holding: Samir frozen in a crystal, Aron in a cage, Grandma and Grandpa in a web, Ali and Ra Ra in a block of ice
-  if(L.arena.kind>3&&!freed){
+  if(L.arena.kind>3&&L.arena.kind<8&&!freed){
     const px=L.arena.x0+480, g=groundY(px);
     if(px>x0-120&&px<x1+120){
       if(L.arena.kind===6){
@@ -2488,8 +2651,32 @@ function drawSpiderling(e){
   ctx.fillStyle=COL.ink; circle(x-3+f*2.3,y+1,1.3); circle(x+4+f*2.3,y+1,1.3);
   ctx.fillStyle=COL.paper; ctx.beginPath(); ctx.moveTo(x-3,y+8); ctx.lineTo(x-1.5,y+12); ctx.lineTo(x,y+8); ctx.moveTo(x+3,y+8); ctx.lineTo(x+1.5,y+12); ctx.lineTo(x,y+8); ctx.fill();
 }
+// Green Hell's blobs: slime with slit eyes and teeth. kind 4 hops along the ground, 1 floats, 2 floats and drips.
+function drawBlob(e,sc){
+  const x=e.x, y=e.y, hop=e.kind===4, wob=reduceMotion?0:Math.sin(T*5+e.ph)*1.2;
+  let sx=1, sy=1;
+  if(hop){ if(e.air){ sy=1+clamp(Math.abs(e.vy)/1500,0,.25); sx=1/sy; } else if(e.sq>0){ const q=e.sq/.15; sy=1-.3*q; sx=1+.3*q; } else if(e.cd<.18){ sy=.8; sx=1.18; } }
+  if(e.kind===2){ const q=clamp(1-e.cd/1.7,0,1); ctx.fillStyle=TH.rim; ctx.fillRect(x-2,y+10,4,4+q*6); circle(x,y+15+q*6,2+q*4.5); }      // the next drip swelling underneath
+  else if(e.kind===1){ ctx.fillStyle=TH.rim;
+    for(let k=0;k<3;k++){ const ph=((reduceMotion?.4:T*1.1)+k*.37)%1; ctx.globalAlpha=1-ph; circle(x-9+k*9,y+14+ph*22,2.6-ph); } ctx.globalAlpha=1; }
+  ctx.save(); ctx.translate(x,y+14); ctx.scale(sx*(sc||1),sy*(sc||1)); ctx.translate(0,-14);
+  const body=()=>{ ctx.beginPath(); ctx.moveTo(-18,12); ctx.quadraticCurveTo(-21,-17+wob,0,-18+wob); ctx.quadraticCurveTo(21,-17+wob,18,12);
+    ctx.quadraticCurveTo(12,18,6,12); ctx.quadraticCurveTo(0,19,-6,12); ctx.quadraticCurveTo(-12,18,-18,12); ctx.closePath(); ctx.fill(); };
+  ctx.fillStyle=TH.strata; ctx.save(); ctx.translate(0,3); body(); ctx.restore();
+  ctx.fillStyle=TH.rim; body();
+  ctx.fillStyle=COL.paper; ctx.globalAlpha=.55; ctx.beginPath(); ctx.ellipse(-9,-10+wob,4.5,2.4,-.6,0,6.2832); ctx.fill(); ctx.globalAlpha=1;
+  const fd=(hop?e.dir:(hero.x<x?-1:1))*2;
+  ctx.fillStyle=COL.paper; circle(-5+fd,-3+wob,4.2); circle(6+fd,-3+wob,4.2);
+  ctx.fillStyle=COL.ink; ctx.beginPath(); ctx.ellipse(-5+fd*1.4,-3+wob,1.3,3.3,0,0,6.2832); ctx.ellipse(6+fd*1.4,-3+wob,1.3,3.3,0,0,6.2832); ctx.fill();
+  ctx.strokeStyle=COL.ink; ctx.lineWidth=2.2; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(-10+fd,-10+wob); ctx.lineTo(-2+fd,-7+wob); ctx.moveTo(11+fd,-10+wob); ctx.lineTo(3+fd,-7+wob); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-7+fd,4+wob); ctx.lineTo(8+fd,4+wob); ctx.quadraticCurveTo(.5+fd,13+wob,-7+fd,4+wob); ctx.fill();
+  ctx.fillStyle=COL.paper; ctx.beginPath(); for(const t of [-3.5,.5,4.5]){ ctx.moveTo(t+fd-2,4+wob); ctx.lineTo(t+fd,7.5+wob); ctx.lineTo(t+fd+2,4+wob); } ctx.fill();
+  ctx.restore();
+}
 function drawDrizzle(e){
   if(e.kind===3){ drawSpiderling(e); return; }
+  if(TH.slime){ drawBlob(e); return; }
   const x=e.x, y=e.y, wob=reduceMotion?0:Math.sin(T*6+e.ph)*1.2;
   const c1=e.kind===2?'#9f98c4':COL.cloud, c2=e.kind===2?'#6a6296':COL.cloudShade;
   if(e.kind===2){ const q=clamp(1-e.cd/1.7,0,1); ctx.fillStyle=TH.rim; circle(x,y+13+q*4,2+q*4.5); }
@@ -2742,12 +2929,54 @@ function drawBoss(){
   if(dying) ctx.globalAlpha=clamp(b.t/1.3,0,1);
   else if(b.inv>0&&((b.inv*14|0)&1)) ctx.globalAlpha=.45;
   if(b.kind===1) drawGrumble(b); else if(b.kind===2) drawSquall(b); else if(b.kind===3) drawUmbra(b); else if(b.kind===4) drawRobot(b); else if(b.kind===5) drawGorilla(b);
-  else if(b.kind===6) drawSpider(b); else drawRiddler(b);
+  else if(b.kind===6) drawSpider(b); else if(b.kind===7) drawRiddler(b); else drawBigBlob(b);
   ctx.restore();
   if(!dying&&fight){
     const n=b.max, w=14, g=5, tw=n*w+(n-1)*g, y=b.kind===7?b.fy-b.h-(b.hat?64:20)-22:b.y-b.r-(b.kind===1?24:36);
     for(let i=0;i<n;i++){ ctx.fillStyle=i<b.hp?COL.persimmon:'rgba(247,237,218,.28)'; ctx.fillRect(b.x-tw/2+i*(w+g),y,w,6); }
   }
+}
+// The Giant Green Blob: a mound of slime with a mouth full of teeth. It stretches up before a leap and spreads out flat when it lands.
+function drawBigBlob(b){
+  const fl=b.flash>0, flat=b.flat, air=b.st==='leap'||b.st==='recoil', f=b.face, spent=b.st==='flat';
+  if(b.st==='leap'){                    // the shadow: where it is about to land
+    const q=clamp((b.fy-58-b.y)/190,0,1), lock=b.air>=2*800/1700*.5;
+    ctx.fillStyle=COL.night; ctx.globalAlpha=.5; ctx.beginPath(); ctx.ellipse(b.lx,b.fy+3,84-24*q,10-3*q,0,0,6.2832); ctx.fill();
+    ctx.globalAlpha=1; ctx.strokeStyle=lock?COL.persimmon:COL.mustard; ctx.lineWidth=3; ctx.beginPath(); ctx.ellipse(b.lx,b.fy+3,84,10,0,0,6.2832); ctx.stroke();
+  }
+  let sx=1+.5*flat, sy=b.r/58;
+  if(b.sq>0){ const q=b.sq/.18; sy*=1-.2*q; sx*=1+.16*q; }
+  else if(b.st==='rear'){ const q=clamp(1-b.t/.7,0,1); sy*=1+.3*q; sx*=1-.16*q; }
+  else if(air){ sy*=1.1; sx*=.93; }
+  const wob=reduceMotion?0:Math.sin(T*4)*2, c1=fl?COL.paper:'#86d335', c2=fl?COL.paper:TH.strata;
+  ctx.translate(b.x,b.y+b.r); ctx.scale(sx,sy);
+  const body=()=>{ ctx.beginPath(); ctx.moveTo(-66,0); ctx.bezierCurveTo(-78,-70+wob,-44,-118,0,-116); ctx.bezierCurveTo(44,-118,78,-70-wob,66,0);
+    for(let i=0;i<6;i++){ const xa=66-i*22, xb=xa-22; ctx.quadraticCurveTo((xa+xb)/2,i&1?4:11,xb,0); } ctx.closePath(); ctx.fill(); };
+  ctx.fillStyle=c2; ctx.save(); ctx.translate(0,6); ctx.scale(1.04,1); body(); ctx.restore();
+  ctx.fillStyle=c1; body();
+  if(b.st==='bud'){ const q=clamp(1-b.t/.7,0,1); ctx.fillStyle=c1; circle(f*62,-34,8+20*q); }       // the lump that becomes a little blob
+  if(!fl){ ctx.fillStyle=c2; ctx.globalAlpha=.55; circle(-40,-30,9); circle(38,-22,7); circle(-22,-92,6); circle(46,-58,5); ctx.globalAlpha=1;       // bubbles inside
+    ctx.fillStyle=COL.paper; ctx.globalAlpha=.5; ctx.beginPath(); ctx.ellipse(-34,-88,14,6,-.7,0,6.2832); ctx.fill(); ctx.globalAlpha=1; }
+  const fx=f*8, ey=-70;
+  if(spent){                            // flat out: eyes crossed, tongue out
+    ctx.strokeStyle=COL.ink; ctx.lineWidth=5; ctx.lineCap='round'; ctx.beginPath();
+    for(const ex of [-22,22]){ ctx.moveTo(fx+ex-8,ey-8); ctx.lineTo(fx+ex+8,ey+8); ctx.moveTo(fx+ex+8,ey-8); ctx.lineTo(fx+ex-8,ey+8); } ctx.stroke();
+    ctx.fillStyle=COL.ink; ctx.beginPath(); ctx.ellipse(fx,-34,16,9,0,0,6.2832); ctx.fill();
+    ctx.fillStyle=COL.persimmon; ctx.beginPath(); ctx.ellipse(fx+3,-28,8,9+(reduceMotion?0:Math.sin(T*10)*1.5),0,0,6.2832); ctx.fill();
+  }else{
+    const open=(b.st==='spit'&&b.cd<.3)||b.st==='rear'||air;
+    ctx.fillStyle=fl?COL.ink:COL.mustard; for(const ex of [-22,22]){ ctx.beginPath(); ctx.ellipse(fx+ex,ey,13,11,ex<0?.25:-.25,0,6.2832); ctx.fill(); }
+    ctx.fillStyle=COL.ink; ctx.beginPath(); ctx.ellipse(fx-22+f*4,ey,3.2,9,0,0,6.2832); ctx.ellipse(fx+22+f*4,ey,3.2,9,0,0,6.2832); ctx.fill();
+    ctx.strokeStyle=COL.ink; ctx.lineWidth=7; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(fx-40,ey-22); ctx.lineTo(fx-10,ey-10); ctx.moveTo(fx+40,ey-22); ctx.lineTo(fx+10,ey-10); ctx.stroke();
+    const mh=open?26:15; ctx.fillStyle=COL.ink; ctx.beginPath(); ctx.moveTo(fx-36,-46); ctx.quadraticCurveTo(fx,-52,fx+36,-46); ctx.quadraticCurveTo(fx+30,-46+mh*1.5,fx,-46+mh*1.6); ctx.quadraticCurveTo(fx-30,-46+mh*1.5,fx-36,-46); ctx.fill();
+    ctx.fillStyle=COL.paper; ctx.beginPath();
+    for(let i=0;i<5;i++){ const tx=fx-28+i*14; ctx.moveTo(tx-6,-47); ctx.lineTo(tx,-36); ctx.lineTo(tx+6,-47); }
+    for(let i=0;i<4;i++){ const tx=fx-21+i*14; ctx.moveTo(tx-5,-46+mh*1.45); ctx.lineTo(tx,-46+mh*1.45-9); ctx.lineTo(tx+5,-46+mh*1.45); }
+    ctx.fill();
+  }
+  ctx.scale(1/sx,1/sy);
+  if(spent){ ctx.strokeStyle=COL.mint; ctx.lineWidth=4; ctx.lineJoin='round'; ctx.lineCap='round'; const ay=-2*b.r-56-(reduceMotion?0:Math.sin(T*6)*4);
+    ctx.beginPath(); ctx.moveTo(-10,ay-9); ctx.lineTo(0,ay); ctx.lineTo(10,ay-9); ctx.stroke(); }
 }
 function drawShots(){
   for(const s of shots){
@@ -2761,6 +2990,9 @@ function drawShots(){
       const rot=reduceMotion?0:s.x/20;
       ctx.fillStyle='#aebfe0'; circle(s.x-2,s.y-18,21); ctx.fillStyle=COL.paper; circle(s.x,s.y-21,20);
       ctx.strokeStyle='#aebfe0'; ctx.lineWidth=3; ctx.lineCap='round'; ctx.beginPath(); ctx.arc(s.x,s.y-21,12,rot,rot+1.6); ctx.stroke();
+    }else if(s.type==='mini'&&s.g){             // a little blob off the Giant Green Blob, shrinking away as its time runs out
+      const m=clamp(s.life/1.2,0,1);
+      ctx.globalAlpha=.4+.6*m; drawBlob({x:s.x,y:s.y-14,kind:4,dir:hero.x<s.x?-1:1,air:s.vy!==0,vy:s.vy,sq:0,cd:s.vy===0&&s.hop<.12?0:1,ph:s.x},.55+.45*m); ctx.globalAlpha=1;
     }else if(s.type==='mini'){                  // a little snowman from the hat, melting as its time runs out
       const m=clamp(s.life/1.2,0,1), sq=s.vy===0&&s.hop<.12?.85:1;
       ctx.save(); ctx.translate(s.x,s.y); ctx.scale(1/sq*(m<1?1+(1-m)*.3:1),sq*(.45+.55*m)); ctx.globalAlpha=.4+.6*m;
@@ -2803,20 +3035,20 @@ function drawShots(){
           ctx.fillStyle=COL.paper; ctx.beginPath(); ctx.ellipse(s.x,g,18,5,0,0,6.2832); ctx.fill();
         }
       }else if(s.style>2){              // a web glob or a snowball: a ring marks where it will land, and it flies over in an arc
-        const web=s.style===3;
+        const web=s.style===3, goo=s.style===5, lite=goo?TH.rim:COL.paper, dark=goo?TH.strata:'#aebfe0';
         if(s.t>0){
-          ctx.strokeStyle=web?COL.paper:COL.mint; ctx.lineWidth=3; ctx.globalAlpha=.4+.6*q; ctx.beginPath(); ctx.ellipse(s.x,g,32-10*q,9-3*q,0,0,6.2832); ctx.stroke(); ctx.globalAlpha=1;
+          ctx.strokeStyle=web?COL.paper:goo?TH.rim:COL.mint; ctx.lineWidth=3; ctx.globalAlpha=.4+.6*q; ctx.beginPath(); ctx.ellipse(s.x,g,32-10*q,9-3*q,0,0,6.2832); ctx.stroke(); ctx.globalAlpha=1;
           const px=lerp(s.sx,s.x,q), py=lerp(s.sy,g-9,q)-Math.sin(q*Math.PI)*80;
           if(web){ ctx.fillStyle=COL.paper; circle(px,py,8); ctx.strokeStyle=COL.paper; ctx.lineWidth=2; ctx.beginPath();
             for(let i=0;i<5;i++){ const a=i*1.26+T*4; ctx.moveTo(px,py); ctx.lineTo(px+Math.cos(a)*14,py+Math.sin(a)*14); } ctx.stroke();
             ctx.globalAlpha=.5; ctx.beginPath(); ctx.moveTo(s.sx,s.sy); ctx.quadraticCurveTo((s.sx+px)/2,Math.min(s.sy,py)-30,px,py); ctx.stroke(); ctx.globalAlpha=1; }
-          else{ ctx.fillStyle='#aebfe0'; circle(px-1,py+1,10); ctx.fillStyle=COL.paper; circle(px,py,9); }
+          else{ ctx.fillStyle=dark; circle(px-1,py+1,10); ctx.fillStyle=lite; circle(px,py,9); if(goo){ circle(px-(s.x-s.sx>0?9:-9),py-4,5); } }
         }else{
           const k=clamp(1-s.hit/.2,0,1);
           if(web){ ctx.strokeStyle=COL.paper; ctx.lineWidth=2.5; ctx.beginPath();
             for(let i=0;i<7;i++){ const a=Math.PI+i*Math.PI/6; ctx.moveTo(s.x,g-2); ctx.lineTo(s.x+Math.cos(a)*34,g-2+Math.sin(a)*30); }
             ctx.moveTo(s.x-22,g-2); ctx.quadraticCurveTo(s.x,g-26,s.x+22,g-2); ctx.stroke(); }
-          else{ ctx.fillStyle=COL.paper; ctx.globalAlpha=1-k*.6; ctx.beginPath(); ctx.ellipse(s.x,g-3,20+14*k,7+4*k,0,Math.PI,0); ctx.fill(); ctx.globalAlpha=1;
+          else{ ctx.fillStyle=lite; ctx.globalAlpha=1-k*.6; ctx.beginPath(); ctx.ellipse(s.x,g-3,20+14*k,7+4*k,0,Math.PI,0); ctx.fill(); ctx.globalAlpha=1;
             for(const o of [-1,1]) circle(s.x+o*(18+18*k),g-8-10*k,3.5); }
         }
       }else if(s.t>0){
@@ -2909,6 +3141,15 @@ function render(){
       ctx.globalAlpha=.35+.4*f.s; circle(x,y,1.2+1.8*f.s); }
     ctx.globalAlpha=1;
   }
+  // Green Hell: glowing spores drift up through a low green mist
+  if(TH.slime){
+    ctx.setTransform(k,0,0,k,0,0); const t=reduceMotion?0:T, sw=VW+40, sh=VH+40;
+    ctx.fillStyle=TH.rim;
+    for(let i=0;i<3;i++){ ctx.globalAlpha=.05; ctx.beginPath(); ctx.ellipse(((i*.41*VW+t*(9+i*5)-cam.x*.15)%(VW*1.6)+VW*1.6)%(VW*1.6)-VW*.3,VH*(.72+i*.1),VW*.5,VH*.09,0,0,6.2832); ctx.fill(); }
+    for(let i=0;i<FLAKES.length;i+=2){ const f=FLAKES[i], x=((f.x*sw-cam.x*.3*f.s+Math.sin(t*.7+f.w)*14)%sw+sw)%sw-20, y=((f.y*sh-t*(12+16*f.s)-cam.y*.3*f.s)%sh+sh)%sh-20;
+      ctx.globalAlpha=(.2+.3*f.s)*(reduceMotion?1:.6+.4*Math.sin(t*2+f.w)); circle(x,y,1+1.4*f.s); }
+    ctx.globalAlpha=1;
+  }
   // speed streaks while blazing
   if(hero.spd>=BLAZE&&!reduceMotion&&(state==='play'||state==='finish')){
     ctx.setTransform(k,0,0,k,0,0); ctx.fillStyle=COL.paper; ctx.globalAlpha=.22;
@@ -2940,13 +3181,13 @@ function hud(){
 function showOnly(which){ el.title.hidden=which!=='title'; el.pause.hidden=which!=='pause'; el.end.hidden=which!=='end'; if(which){ bannerT=0; bannerEl.classList.remove('on'); } }
 function syncChrome(){ document.body.classList.toggle('playing',state==='play'||state==='dead'||state==='finish'); }
 function syncTitle(){
-  $('#tJump').hidden=unlocked<2; $('#tJump2').hidden=unlocked<4; $('#tJump3').hidden=unlocked<6;      // each chapter opens once the one before is finished
+  $('#tJump').hidden=unlocked<2; $('#tJump2').hidden=unlocked<4; $('#tJump3').hidden=unlocked<6; $('#tJump4').hidden=unlocked<8;      // each chapter opens once the one before is finished
   document.querySelectorAll('.jump .chip').forEach(c=>{ c.disabled=+c.dataset.lv+1>unlocked; });
   const bs=best.map((v,i)=>v!=null?(i+1)+' · '+fmtTime(v):null).filter(Boolean);
   $('#tBest').textContent=bs.length?'Best  '+bs.join('   '):'';
 }
 function showResults(){
-  const ch=chOf(li), last=li===2||li===4||li===6, lb=boardOf(li), tb=[0,3,6,9][ch], first=[0,0,3,5][ch];
+  const ch=chOf(li), last=li===2||li===4||li===6, lb=boardOf(li), tb=[0,3,6,9,13][ch], first=[0,0,3,5,7][ch];
   const whole=last&&chain.length===(ch===1?3:2), total=whole?chain.reduce((a,c)=>a+c.t,0):0;
   let rank=rankFor(runT,got/L.sparks.length);
   // the Chapter 2 and Chapter 3 ranks count both of the chapter's levels when they were run back to back
@@ -2960,13 +3201,13 @@ function showResults(){
     $('#eTrio').setAttribute('aria-label',li===4?'Zuzu, Samir and Aron together':'Zuzu at home with his mom Ali and his dad Ra Ra'); }
   $('#eTime').textContent=fmtTime(runT);
   $('#eSparks').textContent=got+' / '+L.sparks.length;
-  $('#ePops').textContent=pops+' / '+L.enemies.length;
+  $('#ePops').textContent=pops+' / '+L.enemies.length; $('#ePopsL').textContent=TH.slime?'Blobs popped':'Drizzles popped';
   $('#eFalls').textContent=String(falls);
   $('#eTotalL').textContent=ch>1?'Chapter '+ch+' run':'Whole run';
   $('#eTotalL').hidden=$('#eTotal').hidden=!whole;
   if(whole) $('#eTotal').textContent=fmtTime(total);
   $('#eBest').textContent=best[li]!=null?'Best on this level '+fmtTime(best[li]):'';
-  $('#bNext').textContent=li===6?'Play again':li===4?'Chapter 3':li===2?'Chapter 2':'Next level';
+  $('#bNext').textContent=li===LEVELS.length-1?'Play again':li===6?'Chapter 4':li===4?'Chapter 3':li===2?'Chapter 2':'Next level';
   board.now=blank(); boardAdd(lb,runT); if(whole) boardAdd(tb,total);
   world.now=blank(); worldQueue(lb,runT); if(whole) worldQueue(tb,total);
   board.view=whole?tb:lb; saveBoard(); renderBoard();
@@ -3033,15 +3274,16 @@ const pick={open:false,l:[0,0,0],i:0}, slotEls=[...document.querySelectorAll('#b
 const TABS=[
   [[0,'1','Level 1, Comet Canyon'],[1,'2','Level 2, Squall Steps'],[2,'3','Level 3, Sunrise Ridge'],[3,'All','Whole run, all three levels'],[4,'Ch2','Chapter 2 boards']],
   [[0,'Ch1','Chapter 1 boards'],[4,'4','Level 4, Crystal Planet'],[5,'5','Level 5, Pizza World'],[6,'All','Chapter 2 run, levels 4 and 5'],[7,'Ch3','Chapter 3 boards']],
-  [[4,'Ch2','Chapter 2 boards'],[7,'6','Level 6, Jamaica'],[8,'7','Level 7, Snow Planet'],[9,'All','Chapter 3 run, levels 6 and 7']]
+  [[4,'Ch2','Chapter 2 boards'],[7,'6','Level 6, Jamaica'],[8,'7','Level 7, Snow Planet'],[9,'All','Chapter 3 run, levels 6 and 7'],[10,'Ch4','Chapter 4 boards']],
+  [[7,'Ch3','Chapter 3 boards'],[10,'8','Level 8, Green Hell']]
 ];
 function renderBoard(){
   const ol=$('#bList'), v=board.view, useWorld=board.scope==='world'&&world.ok;
-  const c=v<4?0:v<7?1:2, tabs=$('#bTabs'), set=c+(unlocked>=4?'u':'')+(unlocked>=6?'v':'');
+  const c=v<4?0:v<7?1:v<10?2:3, tabs=$('#bTabs'), set=c+(unlocked>=4?'u':'')+(unlocked>=6?'v':'')+(unlocked>=8?'w':'');
   if(tabs.dataset.set!==set){
     tabs.dataset.set=set; tabs.textContent='';
     for(const [b,t,label] of TABS[c]){
-      if((b===4&&c===0&&unlocked<4)||(b===7&&c===1&&unlocked<6)) continue;      // a chapter's boards stay out of sight until the chapter before is finished
+      if((b===4&&c===0&&unlocked<4)||(b===7&&c===1&&unlocked<6)||(b===10&&c===2&&unlocked<8)) continue;      // a chapter's boards stay out of sight until the chapter before is finished
       const x=document.createElement('button'); x.dataset.b=b; x.textContent=t; x.setAttribute('aria-label',label); tabs.appendChild(x);
     }
   }
@@ -3161,22 +3403,22 @@ function tipSetup(){
 }
 
 /* ---------- share and challenges ----------
-   A challenge travels in the link: #beat=2.ZUZ.51.20 is level 2 (1 to 7, "all" for the whole Chapter 1 run, "ch2" for the
+   A challenge travels in the link: #beat=2.ZUZ.51.20 is level 2 (1 to 8, "all" for the whole Chapter 1 run, "ch2" for the
    Chapter 2 run or "ch3" for the Chapter 3 run), the tag, and the time in seconds.
-   Nothing is sent anywhere; the link carries it all. A Chapter 3 dare waits until Chapter 3 is unlocked; Chapter 2 dares are open to anyone. */
+   Nothing is sent anywhere; the link carries it all. A Chapter 3 or 4 dare waits until its chapter is unlocked; Chapter 2 dares are open to anyone. */
 const lvName=i=>'level '+(i+1)+', '+THEMES[i].name;
-const BOARD_NAME=[lvName(0),lvName(1),lvName(2),'the whole run',lvName(3),lvName(4),'Chapter 2',lvName(5),lvName(6),'Chapter 3'];      // by board number
+const BOARD_NAME=[lvName(0),lvName(1),lvName(2),'the whole run',lvName(3),lvName(4),'Chapter 2',lvName(5),lvName(6),'Chapter 3',lvName(7)];      // by board number
 let chal=null;                                  // {b, tag, t} from the link
 const shared={b:0,t:0};                         // what the results screen would share
 function readChallenge(){
-  const m=/^#beat=([1-7]|all|ch2|ch3)\.([A-Z]{3}|-)\.(\d{1,5}\.\d{2})$/.exec(location.hash);
+  const m=/^#beat=([1-8]|all|ch2|ch3)\.([A-Z]{3}|-)\.(\d{1,5}\.\d{2})$/.exec(location.hash);
   chal=m?{b:m[1]==='all'?3:m[1]==='ch2'?6:m[1]==='ch3'?9:boardOf(+m[1]-1),tag:m[2]==='-'?null:m[2],t:parseFloat(m[3])}:null;
   if(chal&&!(chal.t>0)) chal=null;
-  if(chal) chal.locked=chal.b>=7&&unlocked<6;   // a Chapter 3 dare respects the lock
+  if(chal){ chal.need=chal.b>=10?3:chal.b>=7?2:0; chal.locked=unlocked<[0,0,6,8][chal.need]; }   // a Chapter 3 or 4 dare respects the lock
   const c=$('#tChal');
   $('#tLede').hidden=!!chal; c.hidden=!chal;
   if(chal){ c.textContent=(chal.tag||'A friend')+' dares you: beat '+fmtTime(chal.t)+' on '+BOARD_NAME[chal.b]+'.';
-    if(chal.locked){ const n=document.createElement('span'); n.className='lock'; n.textContent='Finish Chapter 2 to unlock this dare.'; c.appendChild(n); } }
+    if(chal.locked){ const n=document.createElement('span'); n.className='lock'; n.textContent='Finish Chapter '+chal.need+' to unlock this dare.'; c.appendChild(n); } }
   $('#bStart').textContent=chal&&!chal.locked?'Take the dare':'Start run';
 }
 function startFromTitle(){
@@ -3213,8 +3455,8 @@ $('#bShare').addEventListener('click',shareRun);
 addEventListener('hashchange',()=>{ readChallenge(); });
 
 function nextFromResults(){
-  if(li===6) startGame();                         // after the Chapter 3 ending: back to the very start
-  else{ if(li===2||li===4) chain=[]; startLevel(li+1); }  // level 3 leads on to Chapter 2 and level 5 to Chapter 3; each chapter keeps its own run time
+  if(li===LEVELS.length-1) startGame();           // after the last level there is: back to the very start
+  else{ if(li===2||li===4||li===6) chain=[]; startLevel(li+1); }  // level 3 leads on to Chapter 2, level 5 to Chapter 3 and level 7 to Chapter 4; each chapter keeps its own run time
 }
 function pause(){ if(state!=='play') return; state='pause'; showOnly('pause'); syncChrome(); $('#bResume').focus({preventScroll:true}); }
 function resume(){ if(state!=='pause') return; state='play'; showOnly(null); syncChrome(); acc=0; }

@@ -1,6 +1,6 @@
 // Comet Canyon API. Runs only for /api/* (see run_worker_first in wrangler.jsonc); the game itself is static files in public/.
 //
-//   GET  /api/scores?season=1     the ten best tags on each board: { boards: [[{tag, ms}], ...x10] }
+//   GET  /api/scores?season=1     the ten best tags on each board: { boards: [[{tag, ms}], ...x11] }
 //   POST /api/scores              { season, board, tag, ms } -> { ok, place, boards }
 //   GET  /api/messages            the newest notes for Zayn: { messages: [{ name, body, at }] }
 //   POST /api/messages            { name, body } -> { ok: true, message }
@@ -10,11 +10,12 @@
 
 const SEASONS = [1, 2];                       // bump in step with SCORE_SEASON in public/index.html when level layouts change
 // Boards: 0, 1, 2 = levels 1 to 3, 3 = the whole Chapter 1 run, 4, 5 = levels 4 and 5, 6 = the Chapter 2 run,
-// 7, 8 = levels 6 and 7, 9 = the Chapter 3 run.
+// 7, 8 = levels 6 and 7, 9 = the Chapter 3 run, 10 = level 8.
 const BOARD_LIMITS = [                     // [fastest, slowest] believable time in ms
   [20000, 1800000], [20000, 1800000], [20000, 1800000], [60000, 5400000],
   [50000, 4500000], [50000, 4500000], [100000, 9000000],     // Chapter 2 levels are two and a half times as long
-  [50000, 4500000], [50000, 4500000], [100000, 9000000]      // Chapter 3 levels are as long as Chapter 2's
+  [50000, 4500000], [50000, 4500000], [100000, 9000000],     // Chapter 3 levels are as long as Chapter 2's
+  [50000, 4500000]                                           // Chapter 4: level 8, as long again
 ];
 const TOP = 10;
 const NAME_MAX = 24, BODY_MAX = 200, SHOW_MESSAGES = 40;
